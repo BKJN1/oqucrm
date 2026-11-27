@@ -1,1 +1,20 @@
-{}
+{
+  "title": "Settings",
+  "description": "Your profile, language and security",
+  "profile": "Profile",
+  "profileDesc": "Your name and phone number shown to colleagues",
+  "fullName": "Full name",
+  "account": "Account",
+  "accountDesc": "Assigned by the administrator",
+  "organization": "Organization",
+  "languageTitle": "Interface language",
+  "languageDesc": "Used across the whole app",
+  "password": "Change password",
+  "passwordDesc": "Use at least 8 characters",
+  "newPassword": "New password",
+  "confirmPassword": "Confirm new password",
+  "changePassword": "Update password",
+  "passwordChanged": "Password updated",
+  "passwordMismatch": "Passwords do not match",
+  "passwordTooShort": "At least 8 characters"
+}

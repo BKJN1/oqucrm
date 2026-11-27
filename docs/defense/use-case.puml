@@ -1,0 +1,76 @@
+@startuml use-case
+title OquCRM: use-case diagram
+
+left to right direction
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #F4FAFA
+  BorderColor #1F6F6B
+}
+
+actor "Client (Telegram)" as Client
+actor "Manager" as Manager
+actor "Head of Sales" as Head
+actor "Admin" as Admin
+actor "AI Service" as AI
+actor "Telegram" as TG
+
+' Generalization: Head and Admin inherit Manager's use cases
+Manager <|-- Head
+Manager <|-- Admin
+
+rectangle "OquCRM" {
+  usecase "Write to bot" as UC_WriteBot
+  usecase "Reply to client" as UC_Reply
+  usecase "Get AI reply suggestion" as UC_AIReply
+  usecase "Create deal from chat" as UC_CreateDeal
+  usecase "Move deal in pipeline" as UC_MoveDeal
+  usecase "Manage contacts" as UC_Contacts
+  usecase "Manage tasks" as UC_Tasks
+  usecase "Search records" as UC_Search
+  usecase "Mark attendance" as UC_Attendance
+  usecase "Register payment" as UC_Payment
+  usecase "View analytics dashboard" as UC_Dashboard
+  usecase "Ask analytics question" as UC_Ask
+  usecase "Manage users and roles" as UC_Users
+  usecase "Configure pipeline stages" as UC_Stages
+  usecase "View audit log" as UC_Audit
+  usecase "Switch language" as UC_Lang
+  usecase "Log in" as UC_Login
+}
+
+' Primary actors
+Client --> UC_WriteBot
+
+Manager --> UC_Reply
+Manager --> UC_CreateDeal
+Manager --> UC_MoveDeal
+Manager --> UC_Contacts
+Manager --> UC_Tasks
+Manager --> UC_Search
+Manager --> UC_Attendance
+Manager --> UC_Payment
+Manager --> UC_Dashboard
+Manager --> UC_Ask
+Manager --> UC_Lang
+Manager --> UC_Login
+
+' Admin-only use cases (RLS: admin tables and audit log)
+Admin --> UC_Users
+Admin --> UC_Stages
+Admin --> UC_Audit
+
+' Secondary actors
+UC_WriteBot --> TG
+UC_Reply --> TG
+UC_AIReply --> AI
+UC_CreateDeal --> AI
+UC_Ask --> AI
+
+' Extend: optional behaviour added to Reply to client
+UC_AIReply .> UC_Reply : <<extend>>
+
+' Include: mandatory sub-step (a payment must be linked to a contact or deal)
+UC_Payment .> UC_Search : <<include>>
+
+@enduml

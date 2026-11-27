@@ -1,31 +1,9 @@
-"use client";
-
 /**
- * AI UI contract. Owned by the AI work package — these are STUBS with the final props.
- * Other features import from "@/components/ai" and must not change these signatures.
+ * AI UI contract. Other features import from "@/components/ai" - names and props are FINAL.
+ * Each component lives in its own "use client" file; this barrel only re-exports them.
  */
-
-/** Button in the inbox composer: streams a suggested reply in the client's language into the composer. */
-export function AiReplyButton(_props: { conversationId: string; onText: (fullText: string) => void; disabled?: boolean }) {
-  return null;
-}
-
-/** Side panel in the inbox: extracts course / age / budget / time from the chat and offers "Create deal". */
-export function AiExtractDealPanel(_props: { conversationId: string; contactId: string }) {
-  return null;
-}
-
-/** Small hot/warm/cold badge for a conversation (reads cached ai_insights; may trigger analysis). */
-export function AiLeadBadge(_props: { conversationId: string; compact?: boolean }) {
-  return null;
-}
-
-/** Contact card block: 3-bullet summary + churn risk explanation. */
-export function AiContactSummary(_props: { contactId: string }) {
-  return null;
-}
-
-/** Dashboard box: ask analytics in natural language (mapped to predefined safe queries). */
-export function AiAskAnalytics() {
-  return null;
-}
+export { AiReplyButton } from "./reply-button";
+export { AiExtractDealPanel } from "./extract-panel";
+export { AiLeadBadge } from "./lead-badge";
+export { AiContactSummary } from "./contact-summary";
+export { AiAskAnalytics } from "./ask-analytics";

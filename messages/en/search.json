@@ -1,1 +1,16 @@
-{}
+{
+  "title": "Search",
+  "pageDescription": "Contacts, deals, courses and groups",
+  "inputPlaceholder": "Search by name, phone, e-mail, title…",
+  "typeToSearch": "Start typing to search contacts, deals, courses and groups",
+  "searching": "Searching…",
+  "noResults": "No results for “{q}”",
+  "noResultsHint": "Check the spelling or try a shorter query",
+  "seeAll": "See all results for “{q}”",
+  "error": "Search failed. Try again.",
+  "all": "All",
+  "resultsCount": "{count, plural, one {# result} other {# results}}",
+  "entity": { "contact": "Contacts", "deal": "Deals", "course": "Courses", "group": "Groups" },
+  "navigate": "navigate",
+  "open": "open"
+}

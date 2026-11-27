@@ -10,5 +10,6 @@
   "tooShort": "Too short",
   "mustBePositive": "Must be a positive number",
   "aiUnavailable": "AI is unavailable right now",
-  "telegramNotStarted": "The client hasn't started the bot yet"
+  "telegramNotStarted": "The client hasn't started the bot yet",
+  "selfAction": "You cannot do this to your own account"
 }

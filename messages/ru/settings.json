@@ -1,1 +1,20 @@
-{}
+{
+  "title": "Настройки",
+  "description": "Ваш профиль, язык и безопасность",
+  "profile": "Профиль",
+  "profileDesc": "Имя и телефон, которые видят коллеги",
+  "fullName": "Полное имя",
+  "account": "Учётная запись",
+  "accountDesc": "Назначается администратором",
+  "organization": "Организация",
+  "languageTitle": "Язык интерфейса",
+  "languageDesc": "Применяется во всём приложении",
+  "password": "Смена пароля",
+  "passwordDesc": "Не менее 8 символов",
+  "newPassword": "Новый пароль",
+  "confirmPassword": "Повторите новый пароль",
+  "changePassword": "Обновить пароль",
+  "passwordChanged": "Пароль обновлён",
+  "passwordMismatch": "Пароли не совпадают",
+  "passwordTooShort": "Не менее 8 символов"
+}

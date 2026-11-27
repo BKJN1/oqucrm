@@ -1,1 +1,103 @@
-{}
+{
+  "title": "Contacts",
+  "subtitle": "{count, plural, one {# contact} other {# contacts}}",
+  "searchPlaceholder": "Search by name, phone or email…",
+  "new": "New contact",
+  "export": "Export CSV",
+  "empty": "No contacts found",
+  "tags": "Tags",
+  "tag": "Tag",
+  "reset": "Reset",
+  "prev": "Previous",
+  "next": "Next",
+  "pageOf": "Page {page} of {pages}",
+  "openChat": "Open chat",
+  "info": "Contact details",
+  "aiSummary": "AI summary",
+  "noTags": "No tags yet",
+  "removeTag": "Remove tag {name}",
+  "addTag": "Add tag…",
+  "newTag": "New tag",
+  "tagName": "Tag name",
+  "createTag": "Create tag",
+  "fields": {
+    "fullName": "Full name",
+    "source": "Source",
+    "telegram": "Telegram username",
+    "birthDate": "Birth date",
+    "ownerMe": "Me (default)"
+  },
+  "form": {
+    "createTitle": "New contact",
+    "editTitle": "Edit contact",
+    "description": "Fill in the contact details. Only the name is required."
+  },
+  "import": {
+    "button": "Import CSV",
+    "title": "Import contacts from CSV",
+    "hint": "The first row must contain the column names. Only full_name is required; source and status default to other / lead.",
+    "upload": "Import",
+    "close": "Close",
+    "done": "{count, plural, one {# contact imported} other {# contacts imported}}",
+    "skipped": "{count, plural, one {# row skipped} other {# rows skipped}}",
+    "lineError": "Line {line}: {error}",
+    "badFile": "Invalid file: it needs a full_name column, at most 1000 rows and 2 MB",
+    "errors": {
+      "fullNameRequired": "name is empty",
+      "invalidEmail": "invalid email",
+      "invalidSource": "unknown source",
+      "invalidStatus": "unknown status"
+    }
+  },
+  "bulk": {
+    "selected": "{count} selected",
+    "changeStatus": "Change status…",
+    "assignOwner": "Assign owner…",
+    "addTag": "Add tag…",
+    "clear": "Clear",
+    "statusChanged": "Status updated",
+    "ownerAssigned": "Owner assigned",
+    "tagAdded": "Tag added",
+    "confirmDelete": "{count, plural, one {Delete # contact?} other {Delete # contacts?}}"
+  },
+  "tabs": {
+    "timeline": "Timeline",
+    "deals": "Deals",
+    "tasks": "Tasks",
+    "notes": "Notes",
+    "groups": "Groups",
+    "payments": "Payments"
+  },
+  "timeline": {
+    "empty": "No activity yet",
+    "kind": { "note": "Note", "message": "Message", "task": "Task", "payment": "Payment" }
+  },
+  "dealsTab": { "empty": "No deals for this contact" },
+  "tasksTab": {
+    "placeholder": "New task for this contact…",
+    "due": "Due",
+    "add": "Add task",
+    "empty": "No tasks yet"
+  },
+  "notesTab": {
+    "placeholder": "Write a note…",
+    "add": "Add note",
+    "empty": "No notes yet"
+  },
+  "groupsTab": {
+    "empty": "Not a member of any group",
+    "group": "Group",
+    "course": "Course",
+    "teacher": "Teacher",
+    "schedule": "Schedule",
+    "lessonsLeft": "Lessons left"
+  },
+  "paymentsTab": {
+    "empty": "No payments yet",
+    "date": "Date",
+    "amount": "Amount",
+    "method": "Method",
+    "group": "Group",
+    "lessons": "Lessons"
+  }
+}

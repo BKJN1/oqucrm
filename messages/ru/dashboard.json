@@ -1,1 +1,35 @@
-{}
+{
+  "greeting": "Здравствуйте, {name}",
+  "subtitle": "Обзор продаж и обучения",
+  "period": { "7d": "7 дней", "30d": "30 дней", "month": "Этот месяц", "custom": "Свой период", "from": "С", "to": "По", "apply": "Применить" },
+  "kpi": {
+    "newLeads": "Новые лиды",
+    "conversion": "Конверсия лид → оплата",
+    "revenue": "Выручка",
+    "trials": "Записей на пробное",
+    "overdueTasks": "Просроченные задачи",
+    "unreadChats": "Непрочитанные чаты"
+  },
+  "kpiHint": { "deals": "{won} из {total} сделок", "avgDeal": "Средняя сделка {amount}", "now": "прямо сейчас" },
+  "charts": {
+    "funnel": "Воронка продаж",
+    "funnelDesc": "Сделки, созданные за период, по этапам",
+    "leadsPerDay": "Новые лиды по дням",
+    "leadsBySource": "Лиды по источникам",
+    "revenueByCourse": "Выручка по курсам",
+    "leaderboard": "Лучшие менеджеры",
+    "leaderboardDesc": "Выигранные сделки за период",
+    "deals": "Сделки",
+    "leads": "Лиды",
+    "revenue": "Выручка",
+    "won": "Выиграно"
+  },
+  "myTasksToday": "Мои задачи на сегодня",
+  "noTasks": "На сегодня задач нет",
+  "overdue": "Просрочено",
+  "recentConversations": "Последние диалоги",
+  "noConversations": "Диалогов пока нет",
+  "noChartData": "Нет данных за период",
+  "aiTitle": "Спросите об аналитике",
+  "viewAll": "Смотреть все"
+}

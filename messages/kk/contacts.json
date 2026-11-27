@@ -1,1 +1,103 @@
-{}
+{
+  "title": "Байланыстар",
+  "subtitle": "{count, plural, one {# байланыс} other {# байланыс}}",
+  "searchPlaceholder": "Аты, телефон немесе email бойынша іздеу…",
+  "new": "Жаңа байланыс",
+  "export": "CSV экспорттау",
+  "empty": "Байланыстар табылмады",
+  "tags": "Тегтер",
+  "tag": "Тег",
+  "reset": "Тазалау",
+  "prev": "Алдыңғы",
+  "next": "Келесі",
+  "pageOf": "{pages} беттің {page}-беті",
+  "openChat": "Чатты ашу",
+  "info": "Байланыс деректері",
+  "aiSummary": "AI қорытындысы",
+  "noTags": "Тегтер әлі жоқ",
+  "removeTag": "{name} тегін өшіру",
+  "addTag": "Тег қосу…",
+  "newTag": "Жаңа тег",
+  "tagName": "Тег атауы",
+  "createTag": "Тег жасау",
+  "fields": {
+    "fullName": "Аты-жөні",
+    "source": "Дереккөз",
+    "telegram": "Telegram username",
+    "birthDate": "Туған күні",
+    "ownerMe": "Мен (әдепкі)"
+  },
+  "form": {
+    "createTitle": "Жаңа байланыс",
+    "editTitle": "Байланысты өңдеу",
+    "description": "Байланыс деректерін толтырыңыз. Тек аты міндетті."
+  },
+  "import": {
+    "button": "CSV импорттау",
+    "title": "Байланыстарды CSV-ден импорттау",
+    "hint": "Бірінші жолда баған атаулары болуы керек. Тек full_name міндетті; дереккөз бен мәртебе әдепкіде other / lead.",
+    "upload": "Импорттау",
+    "close": "Жабу",
+    "done": "{count, plural, one {# байланыс импортталды} other {# байланыс импортталды}}",
+    "skipped": "{count, plural, one {# жол өткізілді} other {# жол өткізілді}}",
+    "lineError": "{line}-жол: {error}",
+    "badFile": "Файл жарамсыз: full_name бағаны, ең көбі 1000 жол және 2 МБ қажет",
+    "errors": {
+      "fullNameRequired": "аты бос",
+      "invalidEmail": "email қате",
+      "invalidSource": "белгісіз дереккөз",
+      "invalidStatus": "белгісіз мәртебе"
+    }
+  },
+  "bulk": {
+    "selected": "Таңдалды: {count}",
+    "changeStatus": "Мәртебені өзгерту…",
+    "assignOwner": "Жауаптыны тағайындау…",
+    "addTag": "Тег қосу…",
+    "clear": "Таңдауды алу",
+    "statusChanged": "Мәртебе жаңартылды",
+    "ownerAssigned": "Жауапты тағайындалды",
+    "tagAdded": "Тег қосылды",
+    "confirmDelete": "{count, plural, one {# байланысты өшіру керек пе?} other {# байланысты өшіру керек пе?}}"
+  },
+  "tabs": {
+    "timeline": "Тарих",
+    "deals": "Мәмілелер",
+    "tasks": "Тапсырмалар",
+    "notes": "Жазбалар",
+    "groups": "Топтар",
+    "payments": "Төлемдер"
+  },
+  "timeline": {
+    "empty": "Әзірге әрекет жоқ",
+    "kind": { "note": "Жазба", "message": "Хабарлама", "task": "Тапсырма", "payment": "Төлем" }
+  },
+  "dealsTab": { "empty": "Бұл байланыстың мәмілелері жоқ" },
+  "tasksTab": {
+    "placeholder": "Байланыс бойынша жаңа тапсырма…",
+    "due": "Мерзімі",
+    "add": "Тапсырма қосу",
+    "empty": "Тапсырмалар әлі жоқ"
+  },
+  "notesTab": {
+    "placeholder": "Жазба жазыңыз…",
+    "add": "Жазба қосу",
+    "empty": "Жазбалар әлі жоқ"
+  },
+  "groupsTab": {
+    "empty": "Ешқандай топта жоқ",
+    "group": "Топ",
+    "course": "Курс",
+    "teacher": "Оқытушы",
+    "schedule": "Кесте",
+    "lessonsLeft": "Қалған сабақтар"
+  },
+  "paymentsTab": {
+    "empty": "Төлемдер әлі жоқ",
+    "date": "Күні",
+    "amount": "Сомасы",
+    "method": "Тәсілі",
+    "group": "Топ",
+    "lessons": "Сабақтар"
+  }
+}

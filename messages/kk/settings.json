@@ -1,1 +1,20 @@
-{}
+{
+  "title": "Баптаулар",
+  "description": "Профиліңіз, тіл және қауіпсіздік",
+  "profile": "Профиль",
+  "profileDesc": "Әріптестер көретін аты-жөніңіз бен телефоныңыз",
+  "fullName": "Толық аты-жөні",
+  "account": "Тіркелгі",
+  "accountDesc": "Әкімші тағайындайды",
+  "organization": "Ұйым",
+  "languageTitle": "Интерфейс тілі",
+  "languageDesc": "Бүкіл қолданбада қолданылады",
+  "password": "Құпиясөзді өзгерту",
+  "passwordDesc": "Кемінде 8 таңба",
+  "newPassword": "Жаңа құпиясөз",
+  "confirmPassword": "Жаңа құпиясөзді қайталаңыз",
+  "changePassword": "Құпиясөзді жаңарту",
+  "passwordChanged": "Құпиясөз жаңартылды",
+  "passwordMismatch": "Құпиясөздер сәйкес келмейді",
+  "passwordTooShort": "Кемінде 8 таңба"
+}

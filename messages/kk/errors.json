@@ -10,5 +10,6 @@
   "tooShort": "Тым қысқа",
   "mustBePositive": "Оң сан болуы керек",
   "aiUnavailable": "AI қазір қолжетімсіз",
-  "telegramNotStarted": "Клиент әлі ботты іске қоспаған"
+  "telegramNotStarted": "Клиент әлі ботты іске қоспаған",
+  "selfAction": "Бұл әрекетті өз аккаунтыңызға жасауға болмайды"
 }

@@ -1,1 +1,103 @@
-{}
+{
+  "title": "Контакты",
+  "subtitle": "{count, plural, one {# контакт} few {# контакта} many {# контактов} other {# контакта}}",
+  "searchPlaceholder": "Поиск по имени, телефону или email…",
+  "new": "Новый контакт",
+  "export": "Экспорт CSV",
+  "empty": "Контакты не найдены",
+  "tags": "Теги",
+  "tag": "Тег",
+  "reset": "Сбросить",
+  "prev": "Назад",
+  "next": "Далее",
+  "pageOf": "Страница {page} из {pages}",
+  "openChat": "Открыть чат",
+  "info": "Данные контакта",
+  "aiSummary": "AI-резюме",
+  "noTags": "Тегов пока нет",
+  "removeTag": "Убрать тег {name}",
+  "addTag": "Добавить тег…",
+  "newTag": "Новый тег",
+  "tagName": "Название тега",
+  "createTag": "Создать тег",
+  "fields": {
+    "fullName": "ФИО",
+    "source": "Источник",
+    "telegram": "Telegram username",
+    "birthDate": "Дата рождения",
+    "ownerMe": "Я (по умолчанию)"
+  },
+  "form": {
+    "createTitle": "Новый контакт",
+    "editTitle": "Редактирование контакта",
+    "description": "Заполните данные контакта. Обязательно только имя."
+  },
+  "import": {
+    "button": "Импорт CSV",
+    "title": "Импорт контактов из CSV",
+    "hint": "Первая строка — названия столбцов. Обязателен только full_name; источник и статус по умолчанию other / lead.",
+    "upload": "Импортировать",
+    "close": "Закрыть",
+    "done": "{count, plural, one {Импортирован # контакт} few {Импортировано # контакта} many {Импортировано # контактов} other {Импортировано # контакта}}",
+    "skipped": "{count, plural, one {Пропущена # строка} few {Пропущено # строки} many {Пропущено # строк} other {Пропущено # строки}}",
+    "lineError": "Строка {line}: {error}",
+    "badFile": "Неверный файл: нужен столбец full_name, не более 1000 строк и 2 МБ",
+    "errors": {
+      "fullNameRequired": "пустое имя",
+      "invalidEmail": "неверный email",
+      "invalidSource": "неизвестный источник",
+      "invalidStatus": "неизвестный статус"
+    }
+  },
+  "bulk": {
+    "selected": "Выбрано: {count}",
+    "changeStatus": "Сменить статус…",
+    "assignOwner": "Назначить владельца…",
+    "addTag": "Добавить тег…",
+    "clear": "Снять выбор",
+    "statusChanged": "Статус обновлён",
+    "ownerAssigned": "Владелец назначен",
+    "tagAdded": "Тег добавлен",
+    "confirmDelete": "{count, plural, one {Удалить # контакт?} few {Удалить # контакта?} many {Удалить # контактов?} other {Удалить # контакта?}}"
+  },
+  "tabs": {
+    "timeline": "Лента",
+    "deals": "Сделки",
+    "tasks": "Задачи",
+    "notes": "Заметки",
+    "groups": "Группы",
+    "payments": "Платежи"
+  },
+  "timeline": {
+    "empty": "Активности пока нет",
+    "kind": { "note": "Заметка", "message": "Сообщение", "task": "Задача", "payment": "Платёж" }
+  },
+  "dealsTab": { "empty": "У контакта нет сделок" },
+  "tasksTab": {
+    "placeholder": "Новая задача по контакту…",
+    "due": "Срок",
+    "add": "Добавить задачу",
+    "empty": "Задач пока нет"
+  },
+  "notesTab": {
+    "placeholder": "Напишите заметку…",
+    "add": "Добавить заметку",
+    "empty": "Заметок пока нет"
+  },
+  "groupsTab": {
+    "empty": "Не состоит ни в одной группе",
+    "group": "Группа",
+    "course": "Курс",
+    "teacher": "Преподаватель",
+    "schedule": "Расписание",
+    "lessonsLeft": "Осталось занятий"
+  },
+  "paymentsTab": {
+    "empty": "Платежей пока нет",
+    "date": "Дата",
+    "amount": "Сумма",
+    "method": "Способ",
+    "group": "Группа",
+    "lessons": "Занятия"
+  }
+}

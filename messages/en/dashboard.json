@@ -1,1 +1,35 @@
-{}
+{
+  "greeting": "Hello, {name}",
+  "subtitle": "Sales and learning overview",
+  "period": { "7d": "7 days", "30d": "30 days", "month": "This month", "custom": "Custom", "from": "From", "to": "To", "apply": "Apply" },
+  "kpi": {
+    "newLeads": "New leads",
+    "conversion": "Conversion lead → paid",
+    "revenue": "Revenue",
+    "trials": "Trials booked",
+    "overdueTasks": "Overdue tasks",
+    "unreadChats": "Unread chats"
+  },
+  "kpiHint": { "deals": "{won} of {total} deals", "avgDeal": "Avg deal {amount}", "now": "right now" },
+  "charts": {
+    "funnel": "Sales funnel",
+    "funnelDesc": "Deals created in the period, by stage",
+    "leadsPerDay": "New leads per day",
+    "leadsBySource": "Leads by source",
+    "revenueByCourse": "Revenue by course",
+    "leaderboard": "Top managers",
+    "leaderboardDesc": "Won deals in the period",
+    "deals": "Deals",
+    "leads": "Leads",
+    "revenue": "Revenue",
+    "won": "Won"
+  },
+  "myTasksToday": "My tasks today",
+  "noTasks": "No tasks for today",
+  "overdue": "Overdue",
+  "recentConversations": "Recent conversations",
+  "noConversations": "No conversations yet",
+  "noChartData": "No data for this period",
+  "aiTitle": "Ask about your analytics",
+  "viewAll": "View all"
+}
