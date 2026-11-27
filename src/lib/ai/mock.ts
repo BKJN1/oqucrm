@@ -33,26 +33,27 @@ function detectIntent(text: string): LeadOutput["intent"] {
   return text.trim() ? "info_request" : "other";
 }
 
-/** Match a course by full name, by a 5-letter stem of any name word, or by a topic alias (english / math / python ...). */
-function mentionedCourse(text: string, courses: CourseRef[]): CourseRef | null {
-  const t = text.toLowerCase();
-  const aliases: [RegExp, RegExp][] = [
-    [/английск|english|ағылшын/, /английск|english|ағылшын/i],
-    [/математ|math/, /математ|math/i],
-    [/программ|python|coding|кодинг|бағдарлам/, /программ|python|coding|кодинг|бағдарлам/i],
-    [/робот|robot/, /робот|robot/i],
-    [/русск|russian|орыс тіл/, /русск|russian|орыс/i],
-    [/шахмат|chess/, /шахмат|chess/i],
-  ];
+const ALIASES: RegExp[] = [
+  /английск|english|ағылшын/i,
+  /математ|math/i,
+  /программ|python|coding|кодинг|бағдарлам/i,
+  /робот|robot/i,
+  /русск|russian|орыс/i,
+  /шахмат|chess/i,
+];
+
+/** Match a course by full name, by a 5-letter stem of any name word, or by a topic alias (english / math / python ...). Also returns the regex that matched. */
+function matchCourse(text: string, courses: CourseRef[]): { course: CourseRef; rx: RegExp } | null {
   for (const c of courses) {
     const name = c.name.toLowerCase();
-    if (t.includes(name)) return c;
+    if (text.toLowerCase().includes(name)) return { course: c, rx: new RegExp(escapeRx(name), "i") };
     const stems = name.split(/[^a-zа-яёәғқңөұүһі0-9]+/i).filter((w) => w.length >= 5).map((w) => w.slice(0, 5));
-    if (stems.some((s) => t.includes(s))) return c;
-    for (const [textRx, nameRx] of aliases) if (textRx.test(t) && nameRx.test(c.name)) return c;
+    for (const st of stems) if (text.toLowerCase().includes(st)) return { course: c, rx: new RegExp(escapeRx(st), "i") };
+    for (const a of ALIASES) if (a.test(text) && a.test(c.name)) return { course: c, rx: a };
   }
   return null;
 }
+const mentionedCourse = (text: string, courses: CourseRef[]) => matchCourse(text, courses)?.course ?? null;
 
 // ---------------------------------------------------------------- reply (feature a)
 export const FALLBACK_REPLY: Record<Lang, string> = {
@@ -259,15 +260,16 @@ export function mockExtract(messages: ChatMsg[], courses: CourseRef[]): ExtractO
     if (quote) evidence.push({ field, quote });
   };
 
-  const course = mentionedCourse(text, courses);
-  if (course) note("course_name", new RegExp(escapeRx(course.name.slice(0, 5)), "i"));
+  const found = matchCourse(text, courses);
+  const course = found?.course ?? null;
+  if (found) note("course_name", found.rx);
 
   const ageRx = /(\d{1,2})\s*(?:лет|года|год|жас|years?|y\.?o\b|yo\b)/i;
   const ageM = text.match(ageRx) ?? text.match(/(?:возраст|age|жасы|ребенку|ребёнку|сыну|дочери)\D{0,12}(\d{1,2})\b/i);
   const child_age = ageM && +ageM[1] >= 2 && +ageM[1] <= 18 ? +ageM[1] : null;
   if (child_age) note("child_age", /\d{1,2}\s*(?:лет|года|год|жас|years?|y\.?o|yo)|возраст|age|жасы|ребенку|ребёнку|сыну|дочери/i);
 
-  const budRx = /(\d[\d\s.,]*)\s*(к\b|тыс|k\b|тг|тенге|₸|kzt|tenge)/i;
+  const budRx = /(\d[\d\s.,]*)\s*(к(?![а-яёa-z])|тыс|k\b|тг|тенге|₸|kzt|tenge)/i;
   const budM = text.match(budRx);
   let budget_kzt: number | null = null;
   if (budM) {
@@ -333,7 +335,7 @@ export function finishExtract(o: ExtractOutput, courses: CourseRef[]): ExtractOu
 export function mockNlq(question: string, today: string): NlqOutput {
   const q = question.toLowerCase();
   let query_id: QueryId = "unsupported";
-  if (/отто|ушедш|ушл|уход|риск|churn|leave|кету|қауіп/.test(q)) query_id = "churn_list";
+  if (/отто|ушедш|ушл|уйд|уход|риск|churn|leave|кету|қауіп/.test(q)) query_id = "churn_list";
   else if (/выруч|доход|оплат|revenue|income|sales|түсім|кіріс/.test(q)) query_id = "revenue_by_course";
   else if (/конверс|conversion|айналым/.test(q)) query_id = "conversion_rate";
   else if (/пробн|trial|сынақ/.test(q)) query_id = "count_trials";

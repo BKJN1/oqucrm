@@ -1,1 +1,82 @@
-{}
+{
+  "meta": "AI · {time}",
+  "regenerate": "Regenerate",
+  "tagDemo": "demo",
+  "tagFallback": "template",
+  "rateLimited": "AI limit reached (60 requests per hour). Please try again later.",
+  "days": { "mon": "Mon", "tue": "Tue", "wed": "Wed", "thu": "Thu", "fri": "Fri", "sat": "Sat", "sun": "Sun" },
+  "times": { "morning": "Morning", "afternoon": "Afternoon", "evening": "Evening" },
+  "reply": {
+    "suggest": "AI reply",
+    "regenerate": "Another reply",
+    "generating": "Writing…",
+    "fallbackUsed": "AI is unavailable, a template reply was inserted"
+  },
+  "lead": {
+    "analyzing": "Analyzing…",
+    "nextAction": "Next step",
+    "temperature": { "hot": "Hot", "warm": "Warm", "cold": "Cold" },
+    "intent": {
+      "enroll": "Wants to enroll",
+      "price_inquiry": "Asks about price",
+      "trial_request": "Wants a trial lesson",
+      "schedule_question": "Asks about schedule",
+      "complaint": "Complaint",
+      "info_request": "Asks for information",
+      "other": "Other"
+    }
+  },
+  "summary": {
+    "title": "AI summary",
+    "churnRisk": "Churn risk",
+    "risk": { "low": "Low", "medium": "Medium", "high": "High" }
+  },
+  "extract": {
+    "title": "AI: deal details from the chat",
+    "fields": {
+      "course": "Course",
+      "child_age": "Child age",
+      "budget_kzt": "Budget",
+      "preferred_days": "Days",
+      "preferred_time": "Time",
+      "contact_phone": "Phone"
+    },
+    "notFound": "not mentioned",
+    "evidence": "Quote from the chat",
+    "missing": "Still to ask",
+    "createDeal": "Create deal",
+    "dealDone": "Deal created",
+    "dealCreated": "Deal created",
+    "updateContact": "Update contact",
+    "contactDone": "Contact updated",
+    "contactUpdated": "Contact updated",
+    "confirmHint": "AI only suggests. Data changes only when you click a button."
+  },
+  "ask": {
+    "title": "Ask analytics",
+    "placeholder": "e.g. How many trial lessons this week?",
+    "ask": "Ask",
+    "example1": "How many trial lessons this week?",
+    "example2": "New leads last month",
+    "example3": "Revenue by course this month",
+    "example4": "Who is at risk of leaving?",
+    "unsupported": "I can only answer questions about trials, new leads, conversion, revenue by course and churn risk.",
+    "unavailable": "This report is not available yet. Please try again later.",
+    "empty": "No data for this period.",
+    "interpreted": "Interpreted as: {query}",
+    "queries": {
+      "count_trials": "trial lessons count",
+      "new_leads": "new leads",
+      "conversion_rate": "conversion rate",
+      "revenue_by_course": "revenue by course",
+      "churn_list": "churn risk list"
+    },
+    "answer": {
+      "count_trials": "Trial lessons from {from} to {to}: {value}.",
+      "new_leads": "New leads from {from} to {to}: {value}.",
+      "conversion_rate": "Conversion from {from} to {to}: {value}.",
+      "revenue_by_course": "Revenue by course from {from} to {to}: {count} courses.",
+      "churn_list": "Students at risk of leaving: {count}."
+    }
+  }
+}

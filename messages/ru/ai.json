@@ -1,1 +1,82 @@
-{}
+{
+  "meta": "AI · {time}",
+  "regenerate": "Перегенерировать",
+  "tagDemo": "демо",
+  "tagFallback": "шаблон",
+  "rateLimited": "Достигнут лимит AI (60 запросов в час). Попробуйте позже.",
+  "days": { "mon": "Пн", "tue": "Вт", "wed": "Ср", "thu": "Чт", "fri": "Пт", "sat": "Сб", "sun": "Вс" },
+  "times": { "morning": "Утро", "afternoon": "День", "evening": "Вечер" },
+  "reply": {
+    "suggest": "AI-ответ",
+    "regenerate": "Другой ответ",
+    "generating": "Пишу…",
+    "fallbackUsed": "AI недоступен, вставлен шаблонный ответ"
+  },
+  "lead": {
+    "analyzing": "Анализ…",
+    "nextAction": "Следующий шаг",
+    "temperature": { "hot": "Горячий", "warm": "Тёплый", "cold": "Холодный" },
+    "intent": {
+      "enroll": "Хочет записаться",
+      "price_inquiry": "Спрашивает цену",
+      "trial_request": "Хочет пробное занятие",
+      "schedule_question": "Спрашивает расписание",
+      "complaint": "Жалоба",
+      "info_request": "Запрашивает информацию",
+      "other": "Другое"
+    }
+  },
+  "summary": {
+    "title": "AI-резюме",
+    "churnRisk": "Риск оттока",
+    "risk": { "low": "Низкий", "medium": "Средний", "high": "Высокий" }
+  },
+  "extract": {
+    "title": "AI: данные для сделки из чата",
+    "fields": {
+      "course": "Курс",
+      "child_age": "Возраст ребёнка",
+      "budget_kzt": "Бюджет",
+      "preferred_days": "Дни",
+      "preferred_time": "Время",
+      "contact_phone": "Телефон"
+    },
+    "notFound": "не упомянуто",
+    "evidence": "Цитата из чата",
+    "missing": "Осталось уточнить",
+    "createDeal": "Создать сделку",
+    "dealDone": "Сделка создана",
+    "dealCreated": "Сделка создана",
+    "updateContact": "Обновить контакт",
+    "contactDone": "Контакт обновлён",
+    "contactUpdated": "Контакт обновлён",
+    "confirmHint": "AI только предлагает. Данные меняются, только когда вы нажимаете кнопку."
+  },
+  "ask": {
+    "title": "Спросить аналитику",
+    "placeholder": "Например: сколько пробных занятий на этой неделе?",
+    "ask": "Спросить",
+    "example1": "Сколько пробных занятий на этой неделе?",
+    "example2": "Новые лиды за прошлый месяц",
+    "example3": "Выручка по курсам в этом месяце",
+    "example4": "Кто может уйти?",
+    "unsupported": "Я отвечаю только на вопросы о пробных занятиях, новых лидах, конверсии, выручке по курсам и риске оттока.",
+    "unavailable": "Этот отчёт пока недоступен. Попробуйте позже.",
+    "empty": "За этот период данных нет.",
+    "interpreted": "Понято как: {query}",
+    "queries": {
+      "count_trials": "количество пробных занятий",
+      "new_leads": "новые лиды",
+      "conversion_rate": "конверсия",
+      "revenue_by_course": "выручка по курсам",
+      "churn_list": "список риска оттока"
+    },
+    "answer": {
+      "count_trials": "Пробных занятий с {from} по {to}: {value}.",
+      "new_leads": "Новых лидов с {from} по {to}: {value}.",
+      "conversion_rate": "Конверсия с {from} по {to}: {value}.",
+      "revenue_by_course": "Выручка по курсам с {from} по {to}: курсов {count}.",
+      "churn_list": "Учеников в зоне риска: {count}."
+    }
+  }
+}

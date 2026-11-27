@@ -17,5 +17,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     locale,
     messages: Object.fromEntries(entries),
     timeZone: "Asia/Almaty",
+    // Reference time for relative dates ("2 min ago") so server and client agree.
+    now: new Date(),
   };
 });
