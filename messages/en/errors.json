@@ -1,0 +1,14 @@
+{
+  "validation": "Please check the highlighted fields",
+  "forbidden": "You don't have permission to do this",
+  "duplicate": "Such a record already exists",
+  "inUse": "This record is used elsewhere and cannot be deleted",
+  "notFound": "Not found",
+  "unknown": "Something went wrong. Try again.",
+  "required": "Required field",
+  "invalidEmail": "Invalid email",
+  "tooShort": "Too short",
+  "mustBePositive": "Must be a positive number",
+  "aiUnavailable": "AI is unavailable right now",
+  "telegramNotStarted": "The client hasn't started the bot yet"
+}

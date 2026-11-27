@@ -1,0 +1,12 @@
+{
+  "role": { "admin": "Әкімші", "head": "Басшы", "manager": "Менеджер" },
+  "source": { "telegram": "Telegram", "instagram": "Instagram", "website": "Сайт", "walk_in": "Өзі келді", "referral": "Ұсыныс", "phone": "Қоңырау", "other": "Басқа" },
+  "contactStatus": { "lead": "Лид", "student": "Оқушы", "parent": "Ата-ана", "former": "Бұрынғы оқушы" },
+  "stage": { "new": "Жаңа өтінім", "trial_booked": "Сынақ сабаққа жазылды", "trial_done": "Сынақ сабақ өтті", "paid": "Төленді", "lost": "Жоғалды" },
+  "priority": { "low": "Төмен", "medium": "Орташа", "high": "Жоғары" },
+  "paymentMethod": { "cash": "Қолма-қол", "card": "Карта", "kaspi": "Kaspi", "transfer": "Аударым" },
+  "channel": { "telegram": "Telegram", "web": "Веб-чат", "simulated": "Симуляция" },
+  "conversationStatus": { "open": "Ашық", "closed": "Жабық" },
+  "messageStatus": { "received": "Алынды", "pending": "Жіберілуде", "sent": "Жіберілді", "failed": "Қате" },
+  "language": { "en": "English", "ru": "Русский", "kk": "Қазақша" }
+}

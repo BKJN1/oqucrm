@@ -1,0 +1,15 @@
+{
+  "dashboard": "Дашборд",
+  "inbox": "Входящие",
+  "contacts": "Контакты",
+  "deals": "Сделки",
+  "tasks": "Задачи",
+  "courses": "Курсы",
+  "groups": "Группы",
+  "payments": "Оплаты",
+  "admin": "Админ-панель",
+  "settings": "Настройки",
+  "sectionWork": "Работа",
+  "sectionSchool": "Учебный центр",
+  "sectionSystem": "Система"
+}

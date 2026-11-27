@@ -1,0 +1,12 @@
+{
+  "role": { "admin": "Admin", "head": "Head of sales", "manager": "Manager" },
+  "source": { "telegram": "Telegram", "instagram": "Instagram", "website": "Website", "walk_in": "Walk-in", "referral": "Referral", "phone": "Phone call", "other": "Other" },
+  "contactStatus": { "lead": "Lead", "student": "Student", "parent": "Parent", "former": "Former student" },
+  "stage": { "new": "New lead", "trial_booked": "Trial booked", "trial_done": "Trial done", "paid": "Paid", "lost": "Lost" },
+  "priority": { "low": "Low", "medium": "Medium", "high": "High" },
+  "paymentMethod": { "cash": "Cash", "card": "Card", "kaspi": "Kaspi", "transfer": "Bank transfer" },
+  "channel": { "telegram": "Telegram", "web": "Web chat", "simulated": "Simulated" },
+  "conversationStatus": { "open": "Open", "closed": "Closed" },
+  "messageStatus": { "received": "Received", "pending": "Sending", "sent": "Sent", "failed": "Failed" },
+  "language": { "en": "English", "ru": "Русский", "kk": "Қазақша" }
+}

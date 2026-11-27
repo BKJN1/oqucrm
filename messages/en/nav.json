@@ -1,0 +1,15 @@
+{
+  "dashboard": "Dashboard",
+  "inbox": "Inbox",
+  "contacts": "Contacts",
+  "deals": "Deals",
+  "tasks": "Tasks",
+  "courses": "Courses",
+  "groups": "Groups",
+  "payments": "Payments",
+  "admin": "Admin panel",
+  "settings": "Settings",
+  "sectionWork": "Work",
+  "sectionSchool": "Education center",
+  "sectionSystem": "System"
+}

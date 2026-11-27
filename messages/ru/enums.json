@@ -1,0 +1,12 @@
+{
+  "role": { "admin": "Админ", "head": "Руководитель", "manager": "Менеджер" },
+  "source": { "telegram": "Telegram", "instagram": "Instagram", "website": "Сайт", "walk_in": "Пришёл сам", "referral": "Рекомендация", "phone": "Звонок", "other": "Другое" },
+  "contactStatus": { "lead": "Лид", "student": "Ученик", "parent": "Родитель", "former": "Бывший ученик" },
+  "stage": { "new": "Новая заявка", "trial_booked": "Пробное записано", "trial_done": "Пробное прошло", "paid": "Оплачено", "lost": "Потеряно" },
+  "priority": { "low": "Низкий", "medium": "Средний", "high": "Высокий" },
+  "paymentMethod": { "cash": "Наличные", "card": "Карта", "kaspi": "Kaspi", "transfer": "Перевод" },
+  "channel": { "telegram": "Telegram", "web": "Веб-чат", "simulated": "Симуляция" },
+  "conversationStatus": { "open": "Открыт", "closed": "Закрыт" },
+  "messageStatus": { "received": "Получено", "pending": "Отправляется", "sent": "Отправлено", "failed": "Ошибка" },
+  "language": { "en": "English", "ru": "Русский", "kk": "Қазақша" }
+}
