@@ -54,8 +54,8 @@ export async function findCached<T>(db: Db, ref: Ref, model: string, parts: (str
 /** Rate limit: max 60 AI calls per organisation per hour (RLS scopes the count to the user's org). Mock mode is free. */
 export async function assertQuota(db: Db) {
   if (aiMode() !== "live") return;
-  const since = new Date(Date.now() - 3600_000).toISOString();
-  const { count } = await db.from("ai_insights").select("id", { count: "exact", head: true }).gte("created_at", since);
+  // SECURITY DEFINER function: counts the whole org even though RLS hides some insights from managers.
+  const { data: count } = await db.rpc("ai_calls_last_hour");
   if ((count ?? 0) >= HOURLY_LIMIT) throw new AiError("rateLimited");
 }
 

@@ -19,6 +19,10 @@ export async function login(_prev: AuthState, formData: FormData): Promise<AuthS
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: "invalidCredentials" };
+  if (!(await isActiveProfile(supabase))) {
+    await supabase.auth.signOut();
+    return { error: "pendingActivation" };
+  }
 
   const locale = await getLocale();
   redirect({ href: "/dashboard", locale });
@@ -40,7 +44,21 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   });
   if (error) return { error: error.code === "user_already_exists" ? "duplicate" : "unknown" };
 
+  // Self sign-ups start INACTIVE (an admin activates them in Admin → Users).
+  // Only the very first user of an empty system becomes an active admin.
+  if (!(await isActiveProfile(supabase))) {
+    await supabase.auth.signOut();
+    return { error: "pendingActivation" };
+  }
   redirect({ href: "/dashboard", locale });
+}
+
+async function isActiveProfile(supabase: Awaited<ReturnType<typeof createClient>>) {
+  const { data: claims } = await supabase.auth.getClaims();
+  const id = claims?.claims?.sub;
+  if (!id) return false;
+  const { data } = await supabase.from("profiles").select("is_active").eq("id", id).maybeSingle();
+  return Boolean(data?.is_active);
 }
 
 export async function logout() {

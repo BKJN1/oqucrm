@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx scripts/seed.ts",
+    "i18n:check": "tsx scripts/i18n-check.ts",
     "reset": "supabase db reset && tsx scripts/seed.ts"
   },
   "dependencies": {

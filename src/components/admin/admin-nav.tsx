@@ -23,7 +23,7 @@ export function AdminNav() {
   const t = useTranslations("admin.nav");
   const pathname = usePathname();
   return (
-    <nav className="flex gap-1 overflow-x-auto md:w-52 md:shrink-0 md:flex-col md:overflow-visible" aria-label="Admin">
+    <nav className="flex gap-1 overflow-x-auto md:w-52 md:shrink-0 md:flex-col md:overflow-visible" aria-label={t("label")}>
       {ITEMS.map(({ href, key, icon: Icon }) => {
         const active = href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
         return (

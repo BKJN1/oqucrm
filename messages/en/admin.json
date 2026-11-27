@@ -7,7 +7,8 @@
     "templates": "Message templates",
     "organization": "Organization",
     "audit": "Audit log",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "label": "Admin sections"
   },
   "colors": {
     "slate": "Gray", "red": "Red", "orange": "Orange", "amber": "Amber", "green": "Green",

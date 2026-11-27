@@ -335,7 +335,7 @@ export function finishExtract(o: ExtractOutput, courses: CourseRef[]): ExtractOu
 export function mockNlq(question: string, today: string): NlqOutput {
   const q = question.toLowerCase();
   let query_id: QueryId = "unsupported";
-  if (/отто|ушедш|ушл|уйд|уход|риск|churn|leave|кету|қауіп/.test(q)) query_id = "churn_list";
+  if (/отто|ушедш|ушл|уйд|уйт|уход|брос|риск|churn|leave|кет|қауіп/.test(q)) query_id = "churn_list";
   else if (/выруч|доход|оплат|revenue|income|sales|түсім|кіріс/.test(q)) query_id = "revenue_by_course";
   else if (/конверс|conversion|айналым/.test(q)) query_id = "conversion_rate";
   else if (/пробн|trial|сынақ/.test(q)) query_id = "count_trials";

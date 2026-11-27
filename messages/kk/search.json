@@ -11,6 +11,6 @@
   "all": "Барлығы",
   "resultsCount": "{count, plural, one {# нәтиже} other {# нәтиже}}",
   "entity": { "contact": "Байланыстар", "deal": "Мәмілелер", "course": "Курстар", "group": "Топтар" },
-  "navigate": "навигация",
+  "navigate": "шарлау",
   "open": "ашу"
 }

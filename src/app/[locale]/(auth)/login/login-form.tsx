@@ -29,7 +29,11 @@ export function LoginForm() {
         <Label htmlFor="password">{t("password")}</Label>
         <Input ref={passRef} id="password" name="password" type="password" autoComplete="current-password" required />
       </div>
-      {state?.error && <p className="text-sm text-destructive">{t("invalidCredentials")}</p>}
+      {state?.error && (
+        <p className="text-sm text-destructive">
+          {state.error === "pendingActivation" ? t("pendingActivation") : t("invalidCredentials")}
+        </p>
+      )}
       <Button type="submit" className="w-full" disabled={pending}>
         {t("signIn")}
       </Button>

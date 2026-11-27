@@ -194,10 +194,19 @@ async function runAnalytics(db: Db, m: NlqOutput & { from: string; to: string })
     console.warn(`[ai] rpc ${spec.fn} failed:`, error.message); // typically: migration with analytics functions not applied yet
     return { status: "unavailable" };
   }
-  const list: unknown[] = Array.isArray(data) ? data : data == null ? [] : [data];
-  const rows = list.slice(0, 50).map((r) => (r !== null && typeof r === "object" ? (r as Record<string, string | number | null>) : { value: r as number | string }));
+  // The analytics_* SQL functions return one JSON object: a headline number
+  // (rate_percent | count | total) plus an optional detail list (courses | members | by_source).
+  const obj = data !== null && typeof data === "object" && !Array.isArray(data) ? (data as Record<string, unknown>) : null;
+  const detail = obj ? Object.values(obj).find((v): v is unknown[] => Array.isArray(v)) : undefined;
+  const list: unknown[] = Array.isArray(data) ? data : detail ?? (data == null ? [] : [data]);
+  const rows = list
+    .slice(0, 50)
+    .map((r) => (r !== null && typeof r === "object" ? (r as Record<string, string | number | null>) : { value: r as number | string }))
+    // ids are not useful to show in the answer table
+    .map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !k.endsWith("_id"))));
+  const headline = obj ? (["rate_percent", "count", "total", "value"].map((k) => obj[k]).find((v): v is number => typeof v === "number")) : undefined;
   const firstNumber = rows[0] ? Object.values(rows[0]).find((v): v is number => typeof v === "number") : undefined;
-  return { status: "ok", rows, value: firstNumber ?? null };
+  return { status: "ok", rows, value: headline ?? firstNumber ?? null };
 }
 
 export const askSchema = z.object({ question: z.string().trim().min(2).max(300), locale: z.enum(["en", "ru", "kk"]).default("ru"), force: z.boolean().optional() });

@@ -7,7 +7,8 @@
     "templates": "Шаблоны сообщений",
     "organization": "Организация",
     "audit": "Журнал аудита",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "label": "Разделы администрирования"
   },
   "colors": {
     "slate": "Серый", "red": "Красный", "orange": "Оранжевый", "amber": "Янтарный", "green": "Зелёный",

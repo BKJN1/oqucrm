@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { handleUpdate } from "@/lib/telegram/handle-update";
@@ -6,7 +7,11 @@ import type { TgUpdate } from "@/lib/telegram/types";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const updateSchema = z.object({ update_id: z.number().int() }).loose();
+/** Constant-time string comparison (hash both sides so lengths do not leak either). */
+const safeEqual = (a: string, b: string) =>
+  timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
+
+const updateSchema =z.object({ update_id: z.number().int() }).loose();
 
 /**
  * Telegram webhook. Rules (docs/RESEARCH.md, section 4):
@@ -16,7 +21,7 @@ const updateSchema = z.object({ update_id: z.number().int() }).loose();
  */
 export async function POST(req: Request) {
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
-  if (!secret || req.headers.get("x-telegram-bot-api-secret-token") !== secret) {
+  if (!secret || !safeEqual(req.headers.get("x-telegram-bot-api-secret-token") ?? "", secret)) {
     return new NextResponse("unauthorized", { status: 401 });
   }
 

@@ -26,7 +26,11 @@ export function SignupForm() {
         <Label htmlFor="password">{t("password")}</Label>
         <Input id="password" name="password" type="password" required minLength={6} />
       </div>
-      {state?.error && <p className="text-sm text-destructive">{te(state.error as "unknown")}</p>}
+      {state?.error && (
+        <p className="text-sm text-destructive">
+          {state.error === "pendingActivation" ? t("pendingActivation") : te(state.error as "unknown")}
+        </p>
+      )}
       <Button type="submit" className="w-full" disabled={pending}>
         {t("signUp")}
       </Button>
