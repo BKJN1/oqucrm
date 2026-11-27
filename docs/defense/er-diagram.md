@@ -1,6 +1,10 @@
 # OquCRM: ER diagram
 
-Generated from `supabase/migrations/20261127000001_core.sql` (core schema, 20 tables; `telegram_updates` is included as a standalone table). Keys: `PK` primary key, `FK` foreign key. Cardinalities follow the NOT NULL / nullable rules of the migration: a nullable FK gives `o` (zero or one), a NOT NULL FK gives `|` (exactly one).
+Regenerated from all 9 migrations in `supabase/migrations/` (final schema): 20 tables (`telegram_updates` is a standalone table) plus 1 view, `member_risk`. Keys: `PK` primary key, `FK` foreign key, `UK` unique. Cardinalities follow the NOT NULL / nullable rules of the migrations: a nullable FK gives `o` (zero or one), a NOT NULL FK gives `|` (exactly one).
+
+Two notes about the final schema:
+- `audit_log.org_id` and `audit_log.actor_id` are plain `uuid` columns without FK constraints (migration `20261127000002_audit_fix.sql` dropped them, so audit rows survive deletion of the described rows and do not block cascades). They are logical references only, so no relationship lines are drawn.
+- `member_risk` is a view (`security_invoker`), not a table. It is computed from `group_members` and `attendance`, and RLS of the caller applies.
 
 `auth.users` (Supabase Auth) is not a table of this project. `profiles.id` references it (PK and FK), but it is not drawn.
 
@@ -22,7 +26,6 @@ erDiagram
     organizations ||--o{ attendance : "scopes"
     organizations ||--o{ payments : "scopes"
     organizations ||--o{ ai_insights : "scopes"
-    organizations |o--o{ audit_log : "scopes"
 
     profiles |o--o{ contacts : "owns"
     profiles |o--o{ deals : "owns"
@@ -33,7 +36,6 @@ erDiagram
     profiles |o--o{ messages : "sends"
     profiles |o--o{ payments : "records"
     profiles |o--o{ ai_insights : "requests"
-    profiles |o--o{ audit_log : "acts in"
 
     contacts ||--o{ deals : "has"
     contacts |o--o{ tasks : "has"
@@ -58,6 +60,7 @@ erDiagram
     conversations |o--o{ ai_insights : "analysed by"
 
     groups ||--o{ group_members : "has"
+    group_members ||--|| member_risk : "risk computed for"
     groups ||--o{ attendance : "records"
     groups |o--o{ payments : "credited to"
 
@@ -149,6 +152,7 @@ erDiagram
         float position
         text lost_reason
         timestamptz closed_at
+        timestamptz stage_changed_at "set by trigger deals_stage_changed"
         timestamptz created_at
         timestamptz updated_at
     }
@@ -265,6 +269,15 @@ erDiagram
         timestamptz created_at
     }
 
+    member_risk {
+        uuid group_id "view: from group_members"
+        uuid contact_id "view: from group_members"
+        uuid org_id "view"
+        int lessons_left "view"
+        int absences_last3 "view: absences in last 3 lessons"
+        text risk "view: high / medium / low"
+    }
+
     ai_insights {
         uuid id PK
         uuid org_id FK
@@ -281,8 +294,8 @@ erDiagram
 
     audit_log {
         bigint id PK
-        uuid org_id FK
-        uuid actor_id FK
+        uuid org_id "no FK constraint"
+        uuid actor_id "no FK constraint"
         text action
         text entity
         text entity_id
@@ -302,19 +315,20 @@ erDiagram
 | contact_tags | Junction: which tags a contact has (M:N) | PK (contact_id, tag_id), FK both |
 | courses | Course catalogue with price and lessons per month | PK id, FK org_id |
 | pipeline_stages | Kanban stages of the sales funnel; `code` maps to translated labels | PK id, FK org_id |
-| deals | Sales opportunity: contact, course, stage, owner, trial date, amount | PK id, FK org_id, contact_id, course_id, stage_id, owner_id |
+| deals | Sales opportunity: contact, course, stage, owner, trial date, amount; `stage_changed_at` feeds the "days in stage" label on the kanban | PK id, FK org_id, contact_id, course_id, stage_id, owner_id |
 | tasks | To-do with due date, linked to a deal or a contact, assigned to a profile | PK id, FK org_id, deal_id, contact_id, assignee_id, created_by |
 | notes | Free-text note on a contact or a deal (at least one of the two is set) | PK id, FK org_id, contact_id, deal_id, author_id |
 | conversations | One chat thread per contact and channel, with assignee and unread counter | PK id, FK org_id, contact_id, assignee_id |
 | messages | Single message in a conversation, inbound or outbound, with delivery status | PK id, FK org_id, conversation_id, sender_id |
 | message_templates | Reusable reply texts per language | PK id, FK org_id |
 | telegram_updates | Processed Telegram `update_id` values; prevents duplicate processing (service role only) | PK update_id |
-| groups | Education group: course, teacher, schedule, capacity (P1) | PK id, FK org_id, course_id |
-| group_members | Junction: contact enrolled in a group, with remaining lesson balance (M:N, P1) | PK (group_id, contact_id), FK both, org_id |
-| attendance | Presence of a contact in a group on a lesson date (P1) | PK id, FK org_id, group_id, contact_id, UK (group_id, contact_id, lesson_date) |
-| payments | Money received from a contact, optionally for a deal or group; adds lessons to the group balance (P1) | PK id, FK org_id, contact_id, deal_id, group_id, created_by |
+| groups | Education group: course, teacher, schedule, capacity | PK id, FK org_id, course_id |
+| group_members | Junction: contact enrolled in a group, with remaining lesson balance (M:N) | PK (group_id, contact_id), FK both, org_id |
+| attendance | Presence of a contact in a group on a lesson date | PK id, FK org_id, group_id, contact_id, UK (group_id, contact_id, lesson_date) |
+| payments | Money received from a contact, optionally for a deal or group; adds lessons to the group balance | PK id, FK org_id, contact_id, deal_id, group_id, created_by |
 | ai_insights | Cache and log of AI outputs (reply, extract, lead, ...) with input hash and model | PK id, FK org_id, conversation_id, contact_id, created_by |
-| audit_log | Record of INSERT/UPDATE/DELETE on key tables, written by triggers (admin read only) | PK id, FK org_id, actor_id |
+| audit_log | Record of INSERT/UPDATE/DELETE on 13 key tables, written by the `write_audit` trigger (admin read only); no FK constraints on purpose | PK id (identity); org_id, actor_id are plain uuid |
+| member_risk (view) | Rule-based churn risk per group member: high if lessons_left <= 0 or 2+ absences in the last 3 lessons; medium if lessons_left <= 2 or 1 absence | derived from group_members + attendance |
 
 ## Normalization and M:N junctions
 
@@ -322,3 +336,18 @@ erDiagram
 - **Many-to-many.** A contact can have many tags and a tag can belong to many contacts. This is resolved by the junction table `contact_tags` with composite PK `(contact_id, tag_id)`. A contact can join many groups and a group has many contacts; this is resolved by `group_members` with PK `(group_id, contact_id)`. The junction row of `group_members` also holds the attribute `lessons_left`. It depends on the pair (group, contact), not on either side alone, which is why it belongs in the junction and not in `contacts` or `groups`.
 - **Deliberate denormalization.** `conversations.last_message_preview` and `unread_count`, and `org_id` repeated on child tables, are kept so that inbox lists and RLS checks need no extra joins. These are the only intentional deviations from 3NF.
 - **Nullable FKs.** An optional link (for example `tasks.contact_id`) is a nullable FK, so the cardinality is zero or one.
+
+## What the later migrations added
+
+| Migration | Change |
+|---|---|
+| `...000002_audit_fix` | Drops the two FK constraints of `audit_log` |
+| `...000003_profile_role_sync` | Trigger `on_auth_user_app_meta_updated` copies role / org_id from `auth.users.raw_app_meta_data` into `profiles` (the admin API writes app_metadata after the INSERT) |
+| `...002000_deals` | Column `deals.stage_changed_at`, trigger `deals_stage_changed` (set to created_at on insert, now() when stage changes), indexes on open tasks and notes by deal |
+| `...003000_inbox` | Policies: `messages_delete`, `conversations_delete`, `contacts_select_unowned`, `contacts_claim_unowned` (a manager can see and claim an ownerless Telegram contact) |
+| `...004000_admin` | Function `reorder_pipeline_stages(uuid[])` (security invoker); audit_log filter indexes |
+| `...005000_school` | View `member_risk`; function `move_group_member(contact, from, to)` (one transaction, keeps lessons balance); trigger `payments_revert_lessons` (deleting a payment takes its lessons back) |
+| `...006000_analytics` | `dashboard_stats(from, to)` and five predefined AI-analytics functions `analytics_count_trials`, `analytics_new_leads`, `analytics_conversion`, `analytics_revenue_by_course`, `analytics_churn_list` (all security invoker, Asia/Almaty day boundaries) |
+| `...008000_security` | Self sign-up creates an INACTIVE manager (admin activates it); `protect_profile_columns` rewritten (org_id can never change through the API; role and is_active are admin-only); tighter policies for tasks, notes, deals, payments, group_members, contact_tags, conversations, messages, ai_insights; function `ai_calls_last_hour()` (security definer, hourly quota); execute on functions revoked from `public` and `anon` |
+
+Other database objects (all in the core migration): helper functions `auth_org_id()`, `auth_role()`, `is_head_or_admin()`, `is_admin()` (security definer, `search_path = ''`), `search_all(q, per_type)` (security invoker, pg_trgm), triggers `apply_payment_lessons` and `apply_attendance_lesson` (lessons balance), `touch_updated_at`, audit triggers on 13 tables, and Realtime publication for `messages`, `conversations`, `deals`.

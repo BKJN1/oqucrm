@@ -2,7 +2,7 @@
 
 Exam theme: *A CRM system with AI features for communication and analytics.* Product: OquCRM, for education centers in Kazakhstan.
 
-Bracketed text such as `[fill in]` is a placeholder that must be completed after the final test run. Do not present a value that has not been measured.
+Facts below come from the finished repository (migrations, server actions, `scripts/`, `docs/AI.md`, `docs/TELEGRAM.md`). Competitor facts are from `docs/RESEARCH.md`. Items that need a live run (for example the Telegram round trip with a real phone) are marked on slide 11. Only the student name and group on slide 1 must still be typed in.
 
 ---
 
@@ -11,8 +11,9 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 **OquCRM: A CRM System with AI Features for Communication and Analytics in Education Centers**
 
 - Course: Basics of Information Systems
-- Student: [name, group]
-- Stack: Next.js 16, Supabase, Telegram Bot API, Claude API
+- Student: (type your name and group)
+- Stack: Next.js 16, Supabase (Postgres + RLS + Realtime), Telegram Bot API, Claude API
+- Size: 20 tables, 85 data-changing server actions, 3 languages
 - Languages: English, Russian, Kazakh
 
 **Speaker notes:** Introduce the project and the target customer: private education centers in Kazakhstan. The product name OquCRM comes from the Kazakh word "oqu", meaning study.
@@ -37,7 +38,7 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 
 **Aim: one CRM where every client message becomes a tracked lead, with AI help for managers**
 
-1. **Functions:** deliver at least 5 working features with create, read, update and delete (contacts, courses, deals, tasks, payments) by the defense date.
+1. **Functions:** deliver at least 5 working features with create, read, update and delete (contacts, courses, deals, tasks, payments) by the defense date. Delivered: 10 modules and 85 server actions that change data (`docs/defense/functions.md`).
 2. **Communication:** an incoming Telegram message appears in the CRM inbox in real time, and a manager can reply from the CRM.
 3. **AI:** generate a reply draft in the client's language and extract deal fields from the chat, with a manager confirming every write.
 4. **Analytics:** show the sales funnel, conversion and new leads on a dashboard, and answer predefined analytics questions.
@@ -83,12 +84,13 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 
 ## Slide 6: Use-case diagram (reference)
 
-**Use cases: 4 primary actors, 2 secondary actors and 17 use cases**
+**Use cases: 5 primary actors, 2 secondary actors and 32 use cases**
 
-- Actors: Client (Telegram), Manager, Head of Sales (inherits Manager), Admin (inherits Manager)
+- Actors: Client (Telegram), New staff user, Manager, Head of Sales (inherits Manager), Admin (inherits Head)
 - Secondary actors: AI Service, Telegram
-- Key use cases: Reply to client, Get AI reply suggestion (extends Reply to client), Create deal from chat, Move deal in pipeline, Register payment (includes Search records)
-- Admin-only: Manage users and roles, Configure pipeline stages, View audit log
+- Key use cases: Reply to client, Get AI reply suggestion (extends Reply to client), Create deal from chat (extended by AI extraction), Move deal in pipeline, Register payment (includes Search records)
+- Admin-only: Activate self-registered users, Manage users and roles, Manage courses, Configure pipeline stages, Connect Telegram bot, View audit log
+- Self sign-ups are inactive until an Admin activates them (Admin > Users)
 - Diagram source: `docs/defense/use-case.puml` (PlantUML); overview in `docs/defense/use-case.md`
 
 **Speaker notes:** Point to the generalization arrows: Head and Admin reuse Manager's use cases. Point to the extend relation: AI reply is optional and attaches to the normal reply. Only the admin-only use cases are restricted by the database, not just by the interface.
@@ -97,15 +99,16 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 
 ## Slide 7: ER diagram (reference)
 
-**Data model: 20 tables in third normal form, with keys and relations**
+**Data model: 20 tables and 1 view in third normal form, with keys and relations**
 
 - Entities: organizations, profiles, contacts, deals, courses, pipeline_stages, tasks, conversations, messages, groups, payments and more
 - Primary keys on every table; foreign keys such as `deals.contact_id` and `deals.stage_id`
 - Many-to-many via junction tables: `contact_tags` and `group_members`
 - Every business table carries `org_id` for tenant isolation
-- Diagram source: `docs/defense/er-diagram.md`, generated from the core migration
+- View `member_risk` (churn risk), 9 migrations, audit triggers on 13 tables
+- Diagram source: `docs/defense/er-diagram.md`, regenerated from all migrations
 
-**Speaker notes:** The diagram is generated from the migration file, so it matches the database. Explain one many-to-many example: a group has many contacts, and `group_members` also stores the lesson balance for each pair.
+**Speaker notes:** The diagram is regenerated from the final migrations, so it matches the database. Explain one many-to-many example: a group has many contacts, and `group_members` also stores the lesson balance for each pair.
 
 ---
 
@@ -115,10 +118,11 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 
 - Frontend and server: Next.js 16 App Router with server actions and route handlers
 - Data: Supabase Postgres with Row Level Security and Realtime for the inbox and deals
-- Messaging: Telegram Bot API webhook (plain `fetch`), deduplicated by `update_id`
-- AI: Claude API; Haiku 5.5 for field extraction, Sonnet 5.5 for reply text
+- Messaging: Telegram Bot API webhook (plain `fetch`), secret header checked in constant time, deduplicated by `update_id`; simulator button as fallback (`docs/TELEGRAM.md`)
+- AI: Claude API; Haiku 5.5 for extraction, lead temperature and analytics routing, Sonnet 5.5 for reply text and summaries; results cached in `ai_insights`, 60 calls per hour per organization
 - UI: shadcn/ui on Base UI, Tailwind 4, next-intl 4.16 with EN, RU and KK locales
 - Hosting: Vercel for the app, cloud Supabase, and a local Supabase copy as a fallback
+- Offline demo: `AI_DEMO_MODE=mock | cache_only | live` (`docs/AI.md`)
 
 **Speaker notes:** Versions are pinned to what was checked on the research date. The Telegram webhook and AI calls run on the server, so no secret keys reach the browser. Explain the local Supabase fallback in one sentence.
 
@@ -126,16 +130,22 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 
 ## Slide 9: Key features
 
-**Key features: AI assistant, search, languages and roles**
+**Key features: five AI helpers, inbox, search, three languages and roles**
 
-- **AI assistant:** draft reply in the client's language, one-click deal creation from chat, analytics questions from a fixed list
-- **Inbox:** Telegram messages appear in real time; manager replies from the CRM
-- **Kanban pipeline:** drag-and-drop deals across stages (New, Trial booked, Trial done, Paid, Lost)
-- **Global search (Cmd+K):** contacts, deals and courses in grouped results, with partial and Cyrillic matching
-- **Admin panel:** users, roles, courses and pipeline stages with create, edit and delete
-- **Languages:** EN, RU and KK for all screens, errors, enums and dates
+- **AI reply draft** in the client's language (kk, ru, en), streamed into the composer; the manager edits and sends
+- **Deal extraction** from the chat (course, child age, budget, days, time, phone) with quotes as evidence; a deal is created only on the click "Create deal"
+- **Lead temperature** (hot, warm, cold) with intent and next action
+- **Contact summary and churn risk**, explained from database facts (lessons left, attendance, payments)
+- **Analytics in plain language:** the model picks one of 5 predefined SQL functions; it never writes SQL
+- **Inbox:** Telegram messages in real time, assign, close, templates, retry of failed messages
+- **Kanban pipeline:** drag-and-drop deals (New lead, Trial booked, Trial done, Paid, Lost), days in stage
+- **Global search (Cmd/Ctrl+K):** contacts, deals, courses and groups, partial and Cyrillic matching (pg_trgm)
+- **Education modules:** courses, groups, attendance, payments that add lessons to the balance, churn-risk badge
+- **Admin panel:** users (with activation of self sign-ups), stages, tags, templates, organization, Telegram bot, audit log
+- **Languages:** EN, RU and KK for all screens, errors, enums and dates; `npm run i18n:check` finds missing keys and hard-coded strings
+- **CSV:** import and export of contacts, export of payments
 
-**Speaker notes:** Pick two features for the live demo: the AI reply and the search. The search uses trigram matching, so partial names and phone fragments work. [Confirm the final feature list against the running build before the defense.]
+**Speaker notes:** Pick two features for the live demo: the AI reply and the search. For the "functions that change data" criterion, show `docs/defense/functions.md`: 85 server actions in 10 modules. The offline fallback (mock and cache modes) means the AI features work without internet.
 
 ---
 
@@ -143,11 +153,16 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 
 **Security: the database enforces roles, not only the interface**
 
-- Row Level Security on every table; a manager sees only own contacts, deals and tasks
-- Head and Admin see the whole organization; only Admin changes users, stages and reads the audit log
-- Server-side checks in every server action (authenticated user and input validation with zod)
+- Row Level Security on all 20 tables (`telegram_updates` has no policies: service role only); a manager sees only own contacts, deals and tasks
+- Head and Admin see the whole organization; only Admin changes users, courses, stages and reads the audit log
+- Roles are tested automatically: `scripts/rls-test.sql` runs 43 checks as admin, head, two managers and anonymous, in one transaction that rolls back
+- A trigger (`protect_profile_columns`) stops users from changing their own role; the organization can never be changed through the API
+- Self sign-ups are inactive until an Admin activates them
+- Server-side checks in every server action (authenticated user, role and input validation with zod); changes on 13 key tables are written to the audit log by triggers
 - Prompt-injection defense: client text is wrapped as transcript data, AI output is a draft only, and analytics uses predefined queries, not generated SQL
-- Secrets: the service key is used only in the Telegram webhook and admin actions; keys are kept in environment variables
+- AI privacy: phones and e-mails are masked before sending, only the last 15 messages, no names
+- Telegram webhook: secret header compared in constant time, duplicate updates dropped by `update_id`
+- Secrets: the service key is used only in the Telegram webhook and admin user actions; keys are kept in environment variables
 
 **Speaker notes:** The key point is that a manager who opens the admin page or asks for another manager's deal gets a refusal from the server, not only a hidden button. For prompt injection, a client can write "ignore instructions", and the system treats it as text, and no deal is created without a manager click.
 
@@ -159,16 +174,16 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 
 | Objective | Result |
 |---|---|
-| Functions (5+ CRUD) | [fill in: number of working features after final test] |
-| Communication | [fill in: Telegram round trip tested Y/N, latency] |
-| AI | [fill in: reply draft and extraction tested Y/N] |
-| Analytics | [fill in: dashboard values checked against seed data Y/N] |
-| Security and languages | [fill in: role tests passed Y/N; untranslated strings count] |
+| Functions (5+ CRUD) | 10 modules, 85 server actions (18 in the admin panel); CSV import and export |
+| Communication | Telegram webhook with secret check and dedupe, real-time inbox, replies sent through the Bot API; simulator button as fallback. Round trip with a real phone: confirm in the rehearsal |
+| AI | 5 AI features: reply draft in the client's language, deal extraction, lead temperature, summary with churn risk, analytics via predefined SQL; modes live, mock, cache_only |
+| Analytics | Dashboard from SQL function `dashboard_stats` (funnel, leads per day and source, revenue by course, top managers); AI questions mapped to 5 SQL functions |
+| Security and languages | RLS test with 43 checks (`scripts/rls-test.sql`); EN, RU, KK with 17 message namespaces per language and a checker (`scripts/i18n-check.ts`) |
 
-- **Limitations:** only Telegram as a live channel; no WhatsApp or Instagram; no real payments (Kaspi); AI answers depend on API availability; unassigned conversations are visible to all organization members by design
-- **Future work:** Kazakh translation review by a native speaker, group attendance alerts, churn risk badge, weekly AI report, CSV export, web chat widget
+- **Limitations:** only Telegram as a live channel; no WhatsApp or Instagram; no real payments (Kaspi); AI answers depend on API availability (offline mock mode exists); unassigned conversations are visible to all organization members by design; Telegram long polling is not implemented (webhook or simulator)
+- **Future work:** Kazakh translation review by a native speaker, group attendance alerts, weekly AI report, web chat widget, WhatsApp and Instagram channels
 
-**Speaker notes:** Fill in the table only with values measured on the final build. Be direct about limitations: the examiners reward honest scope, and each limitation is a clear next step.
+**Speaker notes:** Be direct about limitations: the examiners reward honest scope, and each limitation is a clear next step. The RLS and i18n scripts can be run live if asked.
 
 ---
 
@@ -181,6 +196,6 @@ Bracketed text such as `[fill in]` is a placeholder that must be completed after
 3. Generate an AI reply draft; create a deal from the chat
 4. Move the deal on the kanban board; search "Aidar"
 5. Switch EN, RU and KK; log in as admin and show that the manager cannot open `/admin`
-6. Backup: recorded video and the offline simulator button
+6. Backup: recorded video, the button "Simulate incoming message", and `AI_DEMO_MODE=mock`
 
 **Speaker notes:** The demo follows the six-minute script in `docs/defense/demo-script.md`. Finish with the questions, and keep the answers in `docs/defense/qa-cheatsheet.md` ready.
