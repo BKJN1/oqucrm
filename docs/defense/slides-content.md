@@ -84,7 +84,7 @@ Facts below come from the finished repository (migrations, server actions, `scri
 
 ## Slide 6: Use-case diagram (reference)
 
-**Use cases: 5 primary actors, 2 secondary actors and 32 use cases**
+**Use cases: 5 primary actors, 2 secondary actors and 36 use cases**
 
 - Actors: Client (Telegram), New staff user, Manager, Head of Sales (inherits Manager), Admin (inherits Head)
 - Secondary actors: AI Service, Telegram

@@ -38,6 +38,8 @@ rectangle "OquCRM" {
   usecase "Search records (Cmd+K)" as UC_Search
   usecase "Mark attendance" as UC_Attendance
   usecase "Register payment" as UC_Payment
+  usecase "Issue invoice in chat, confirm payment" as UC_Invoice
+  usecase "Read notifications" as UC_Notify
   usecase "View dashboard" as UC_Dashboard
   usecase "Ask analytics question (AI)" as UC_Ask
   usecase "See contact summary and churn risk (AI)" as UC_Summary
@@ -60,6 +62,8 @@ rectangle "OquCRM" {
   usecase "Connect Telegram bot (webhook)" as UC_Webhook
   usecase "View audit log" as UC_Audit
   usecase "Delete payments" as UC_DelPayment
+  usecase "Set AI auto-reply schedule" as UC_AutoReply
+  usecase "Get AI auto-reply (night, lunch)" as UC_GetAuto
 }
 
 ' Primary actors
@@ -76,6 +80,8 @@ Manager --> UC_Tasks
 Manager --> UC_Search
 Manager --> UC_Attendance
 Manager --> UC_Payment
+Manager --> UC_Invoice
+Manager --> UC_Notify
 Manager --> UC_Dashboard
 Manager --> UC_Ask
 Manager --> UC_Summary
@@ -96,6 +102,9 @@ Admin --> UC_Org
 Admin --> UC_Webhook
 Admin --> UC_Audit
 Admin --> UC_DelPayment
+Admin --> UC_AutoReply
+Client --> UC_GetAuto
+UC_Invoice .> UC_Payment : <<include>>
 
 ' Secondary actors
 UC_WriteBot --> TG
@@ -105,6 +114,9 @@ UC_AIReply --> AI
 UC_Extract --> AI
 UC_Ask --> AI
 UC_Summary --> AI
+UC_GetAuto --> AI
+UC_GetAuto --> TG
+UC_Invoice --> TG
 
 ' Extend: optional behaviour
 UC_AIReply .> UC_Reply : <<extend>>

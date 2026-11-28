@@ -2,7 +2,7 @@
 
 The examiner rewards functionality that changes data. This file lists every server action in the final build, found in `src/app/[locale]/**/actions.ts` and `src/lib/ai/actions.ts`, by module.
 
-**Total: 85 server actions** (`"use server"` exported functions). Of these, 81 write to the database or the auth store. 4 change only the session or the Telegram webhook registration (`login`, `logout`, `registerWebhook`, `removeWebhook`).
+**Total: 103 server actions** (`"use server"` exported functions). Of these, 99 write to the database or the auth store. 4 change only the session or the Telegram webhook registration (`login`, `logout`, `registerWebhook`, `removeWebhook`).
 
 How to read the "Roles" column: **Any** = admin, head and manager. The server action checks the role (`requireUser` / `requireRole`), and Postgres RLS checks again on every query, so a manager only changes rows he owns (contacts, deals, tasks, own conversations). **Head+** = head and admin. **Admin** = admin only.
 
@@ -21,8 +21,10 @@ All actions return a uniform result (`ok` or a translatable error code), validat
 | Courses | 4 | `courses/actions.ts` |
 | Groups, members, attendance | 9 | `groups/actions.ts` |
 | Payments | 3 | `payments/actions.ts` |
-| Admin panel | 18 | `admin/*/actions.ts` |
-| **Total** | **85** | |
+| Invoices | 5 | `inbox/invoice-actions.ts` |
+| Notifications | 4 | `notifications/actions.ts` |
+| Admin panel | 23 | `admin/*/actions.ts` (incl. AI auto-reply) |
+| **Total** | **103** | |
 
 ## 1. Auth and account (5)
 
@@ -136,7 +138,28 @@ All actions return a uniform result (`ok` or a translatable error code), validat
 | `updatePayment` | Edits amount, method, note (lessons are not recalculated) | Head+ |
 | `deletePayment` | Deletes a payment; trigger `revert_payment_lessons` takes the lessons back | Admin |
 
-## 10. Admin panel (18)
+## 10. Invoices (5)
+
+| Action | What it changes | Roles |
+|---|---|---|
+| `createInvoice` | Inserts an `invoices` row (pending) and sends the client a Telegram message with the amount, the center's payment details and a request to send the receipt | Any (only visible contacts) |
+| `markInvoicePaid` | SQL function `mark_invoice_paid` in one transaction: enrols the client in the group, inserts a payment (trigger credits the lessons), invoice → paid, lead → student, deal → won stage; optional thank-you message | Any |
+| `cancelInvoice` | Invoice → cancelled (optional message to the client) | Any (pending invoices) |
+| `resendInvoice` | Sends the pending invoice to the chat again as a reminder (new `messages` row) | Any |
+| `deleteInvoice` | Deletes the invoice record | Admin |
+
+## 11. Notifications (4)
+
+| Action | What it changes | Roles |
+|---|---|---|
+| `markNotificationRead` | `notifications.is_read` of one row | Own rows |
+| `markAllNotificationsRead` | All own notifications read | Own rows |
+| `deleteNotification` | Deletes one notification | Own rows |
+| `clearReadNotifications` | Deletes all read notifications | Own rows |
+
+Notifications are written only by SECURITY DEFINER triggers: new inbound message (to the assignee, or head/admin if unassigned), conversation / deal / task assigned to you, your invoice paid by someone else.
+
+## 12. Admin panel (23)
 
 | Action | What it changes | Roles |
 |---|---|---|
@@ -155,26 +178,31 @@ All actions return a uniform result (`ok` or a translatable error code), validat
 | `createTemplate` (admin) | Inserts a message template with language | Admin |
 | `updateTemplate` | Edits a template | Admin |
 | `deleteTemplate` (admin) | Deletes a template | Admin |
-| `updateOrganization` | Name, slug, default locale, Telegram bot username, AI profile text | Admin |
+| `updateOrganization` | Name, slug, default locale, Telegram bot username, AI profile text, payment details for invoices | Admin |
 | `registerWebhook` | Calls Telegram `setWebhook` with the secret token (no database change) | Admin |
 | `removeWebhook` | Calls Telegram `deleteWebhook` (no database change) | Admin |
+| `setAutoReplyMode` | `organizations.auto_reply_mode`: off, by schedule, always | Admin |
+| `createAutoReplyWindow` | Inserts an `auto_reply_windows` row (name, days, from–to; may cross midnight) | Admin |
+| `updateAutoReplyWindow` | Edits a window | Admin |
+| `toggleAutoReplyWindow` | Pauses or resumes a window | Admin |
+| `deleteAutoReplyWindow` | Deletes a window | Admin |
 
 ## Other writers (not server actions)
 
 | Writer | What it changes | Who |
 |---|---|---|
-| `POST /api/telegram/webhook` | Inserts `telegram_updates`, contact, conversation, inbound message, greeting, and a deal "Telegram lead" for a new contact | Telegram (secret header) |
+| `POST /api/telegram/webhook` | Inserts `telegram_updates`, contact, conversation, inbound message (text, photo or document such as a receipt), greeting, and a deal "Telegram lead" for a new contact. When the AI auto-reply is active (by schedule or always) it answers the client and stores the reply with `is_auto = true` (max 30 per hour) | Telegram (secret header) |
 | `POST /api/dev/simulate` | Runs the same handler for a fake incoming message (channel `simulated`) | Head+, only when simulate is enabled |
 | `/api/ai/*` routes | Store each AI result in `ai_insights` (cache and quota log) | Any signed-in user |
 | Settings password form | Changes the user's own password through Supabase Auth in the browser | Any |
-| Database triggers | `audit_log` rows (13 tables), `updated_at`, `stage_changed_at`, lessons balance, profile from app metadata | Automatic |
+| Database triggers | notifications, `audit_log` rows (15 tables), `updated_at`, `stage_changed_at`, lessons balance, profile from app metadata | Automatic |
 
 ## Read-only features
 
 | Feature | Where | Notes |
 |---|---|---|
 | Dashboard | `/dashboard` | SQL function `dashboard_stats(from, to)`: KPI cards, funnel, leads per day, leads by source, revenue by course, top managers, my tasks today |
-| Global search (Cmd/Ctrl+K and `/search`) | `GET /api/search?q=` | SQL function `search_all`, security invoker, pg_trgm |
+| Global search (Cmd/Ctrl+K and `/search`) | `GET /api/search?q=` | SQL function `search_all`, security invoker, pg_trgm: contacts, deals, courses, groups (incl. schedule and weekday words), messages, tasks, notes, plus jumps to pages |
 | AI reply draft | `POST /api/ai/reply` | Streams a draft into the composer; nothing is sent |
 | AI deal extraction | `POST /api/ai/extract` | Returns fields with quotes; the write is `createDealFromAi` |
 | AI lead temperature | `POST /api/ai/lead` | hot, warm, cold, intent, next step |
@@ -185,6 +213,7 @@ All actions return a uniform result (`ok` or a translatable error code), validat
 | Audit log viewer | `/admin/audit` | Filters by entity and action; before/after diff; admin only |
 | Admin overview and role matrix | `/admin`, `/admin/users` | Counters and what each role may do |
 | Churn-risk badge | `/groups/[id]` | View `member_risk` |
-| Realtime inbox | `/inbox` | Supabase Realtime on `messages`, `conversations`, `deals` |
+| Realtime inbox and notifications | `/inbox`, bell in the header | Supabase Realtime on `messages`, `conversations`, `deals`, `notifications`, `invoices` |
+| Telegram file viewer | `GET /api/telegram/file/[messageId]` | Streams a client's photo or document after an RLS check; the bot token never reaches the browser |
 | Kanban and table views, filters, pagination | `/deals`, `/contacts`, `/tasks`, `/payments` | |
 | Language switch EN / RU / KK | header | Locale in the URL |
