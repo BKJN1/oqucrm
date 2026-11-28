@@ -67,7 +67,7 @@ export function ContactPanel({
             <Row label={t("contact.language")} value={contact.languageCode && tlang.has(contact.languageCode) ? tlang(contact.languageCode) : contact.languageCode} />
             <Row label={t("contact.owner")} value={contact.ownerName} />
           </dl>
-          <Button variant="outline" size="sm" render={<Link href={`/contacts/${contact.id}`} />}>
+          <Button variant="outline" size="sm" nativeButton={false} render={<Link href={`/contacts/${contact.id}`} />}>
             <ExternalLink /> {t("contact.openContact")}
           </Button>
         </>
@@ -99,7 +99,7 @@ export function ContactPanel({
             ))}
           </ul>
         )}
-        <Button variant="link" size="xs" className="px-0" render={<Link href="/deals" />}>
+        <Button variant="link" size="xs" className="px-0" nativeButton={false} render={<Link href="/deals" />}>
           {t("contact.openDeals")}
         </Button>
       </section>

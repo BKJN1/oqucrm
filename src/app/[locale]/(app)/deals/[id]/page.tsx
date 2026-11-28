@@ -80,7 +80,7 @@ export default async function DealDetailPage({ params }: PageProps<"/[locale]/de
 
   return (
     <>
-      <Button variant="ghost" size="sm" className="mb-2" render={<Link href="/deals" />}>
+      <Button variant="ghost" size="sm" className="mb-2" nativeButton={false} render={<Link href="/deals" />}>
         <ArrowLeftIcon />
         {t("backToDeals")}
       </Button>

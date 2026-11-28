@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // CRM pages are per-user and fully dynamic (cookies/session), so Cache Components stay OFF.
   // Do not turn this on: every page would need <Suspense> around cookie access.
   cacheComponents: false,
+  // Hide the dev-only "N / Issues" badge (it gets into screenshots for the slides).
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {

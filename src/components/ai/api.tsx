@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useNow, useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -94,10 +94,13 @@ export function AiMetaLine({
 }) {
   const t = useTranslations("ai");
   const format = useFormatter();
+  // Ticks every 15 s; a result created after the page loaded must read "now", not "in 9 seconds".
+  const now = useNow({ updateInterval: 15_000 });
+  const created = new Date(createdAt);
   const tag = status === "fallback" ? t("tagFallback") : model === "mock" ? t("tagDemo") : null;
   return (
     <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-      <span>{t("meta", { time: format.relativeTime(new Date(createdAt)) })}</span>
+      <span>{t("meta", { time: format.relativeTime(created, created > now ? created : now) })}</span>
       {tag && <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] uppercase tracking-wide">{tag}</span>}
       {onRegenerate && (
         <Button type="button" variant="ghost" size="xs" onClick={onRegenerate} disabled={loading}>
