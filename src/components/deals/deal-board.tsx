@@ -22,17 +22,18 @@ import { moveDeal } from "@/app/[locale]/(app)/deals/actions";
 import { cn } from "@/lib/utils";
 import { DealCardView, useMoney } from "./deal-card";
 import { LostReasonDialog } from "./lost-reason-dialog";
+import { sortDeals, type DealSort } from "./sort";
 import { useStageLabel } from "./stage-label";
 import { stageDotClass, type DealRow, type StageRow } from "./types";
 
 type Columns = Record<string, DealRow[]>;
 
-/** Group deals by stage, each column sorted by the float `position`. */
-function group(stages: StageRow[], deals: DealRow[]): Columns {
+/** Group deals by stage; each column in manual order (the float `position`) or by the chosen sort. */
+function group(stages: StageRow[], deals: DealRow[], sort: DealSort): Columns {
   const cols: Columns = {};
   for (const s of stages) cols[s.id] = [];
   for (const d of deals) cols[d.stage_id]?.push(d);
-  for (const id in cols) cols[id].sort((a, b) => a.position - b.position);
+  for (const id in cols) cols[id] = sort.key === "manual" ? cols[id].sort((a, b) => a.position - b.position) : sortDeals(cols[id], sort, stages);
   return cols;
 }
 
@@ -55,14 +56,16 @@ function positionFor(list: DealRow[], id: string) {
 
 type PendingLost = { dealId: string; stageId: string; position: number; snapshot: Columns };
 
-export function DealBoard({ stages, deals, nowMs }: { stages: StageRow[]; deals: DealRow[]; nowMs: number }) {
+export function DealBoard({ stages, deals, nowMs, sort }: { stages: StageRow[]; deals: DealRow[]; nowMs: number; sort: DealSort }) {
   const t = useTranslations("deals");
   const te = useTranslations("errors");
   const money = useMoney();
   const stageLabel = useStageLabel();
 
-  const [columns, setColumns] = useState<Columns>(() => group(stages, deals));
+  const manual = sort.key === "manual";
+  const [columns, setColumns] = useState<Columns>(() => group(stages, deals, sort));
   const [source, setSource] = useState(deals);
+  const [sortSource, setSortSource] = useState(sort);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [pendingLost, setPendingLost] = useState<PendingLost | null>(null);
   const snapshot = useRef<Columns>(columns); // state at drag start, used to roll back
@@ -70,9 +73,10 @@ export function DealBoard({ stages, deals, nowMs }: { stages: StageRow[]; deals:
 
   // When fresh data arrives from the server (after a mutation or a realtime refresh), re-group it.
   // Skipped mid-drag so a refresh cannot yank the card away; the next render after the drop picks it up.
-  if (source !== deals && !activeId) {
+  if ((source !== deals || sortSource !== sort) && !activeId) {
     setSource(deals);
-    setColumns(group(stages, deals));
+    setSortSource(sort);
+    setColumns(group(stages, deals, sort));
   }
 
   const sensors = useSensors(
@@ -146,14 +150,19 @@ export function DealBoard({ stages, deals, nowMs }: { stages: StageRow[]; deals:
       return;
     }
 
-    const position = positionFor(list, dealId);
+    // With a sort on, order inside a column comes from the sort, so only a move to another stage counts;
+    // the card goes to the end of that stage's manual order.
+    if (!manual && finalCol === startColumn.current) {
+      setColumns(prev);
+      return;
+    }
+    const others = list.filter((d) => d.id !== dealId).map((d) => d.position);
+    const position = manual ? positionFor(list, dealId) : others.length ? Math.max(...others) + 1000 : 1000;
     const stage = stages.find((s) => s.id === finalCol)!;
     const original = prev[startColumn.current ?? finalCol]?.find((d) => d.id === dealId);
     // Optimistic update: show the card in its new place immediately.
-    setColumns({
-      ...next,
-      [finalCol]: list.map((d) => (d.id === dealId ? { ...d, stage_id: finalCol, position } : d)),
-    });
+    const moved = list.map((d) => (d.id === dealId ? { ...d, stage_id: finalCol, position, ...(finalCol !== startColumn.current && { stage_changed_at: new Date().toISOString() }) } : d));
+    setColumns({ ...next, [finalCol]: manual ? moved : sortDeals(moved, sort, stages) });
 
     if (stage.is_lost && (finalCol !== startColumn.current || !original?.lost_reason)) {
       setPendingLost({ dealId, stageId: finalCol, position, snapshot: prev });

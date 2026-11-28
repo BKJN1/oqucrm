@@ -24,10 +24,10 @@ import { cn } from "@/lib/utils";
 import { useMoney } from "./deal-card";
 import { LostReasonDialog } from "./lost-reason-dialog";
 import { OptionSelect } from "./option-select";
+import { DEFAULT_DIR, sortDeals, type DealSort, type SortKey } from "./sort";
 import { useStageLabel } from "./stage-label";
 import { daysSince, stageDotClass, type DealRow, type Option, type StageRow } from "./types";
 
-type SortKey = "title" | "contact" | "course" | "stage" | "amount" | "trial" | "created" | "days";
 const ALL = "all";
 
 export function DealsTable({
@@ -37,6 +37,8 @@ export function DealsTable({
   owners,
   canDelete,
   nowMs,
+  sort,
+  onSortChange,
 }: {
   deals: DealRow[];
   stages: StageRow[];
@@ -45,6 +47,8 @@ export function DealsTable({
   owners: Option[] | null;
   canDelete: boolean;
   nowMs: number;
+  sort: DealSort;
+  onSortChange: (sort: DealSort) => void;
 }) {
   const t = useTranslations("deals");
   const tc = useTranslations("common");
@@ -61,7 +65,6 @@ export function DealsTable({
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   // sorting + selection
-  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "created", dir: -1 });
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkStage, setBulkStage] = useState<string | null>(null);
   const [lostOpen, setLostOpen] = useState(false);
@@ -81,30 +84,14 @@ export function DealsTable({
       if (toMs !== null && created > toMs) return false;
       return true;
     });
-    const value = (d: DealRow): string | number => {
-      switch (sort.key) {
-        case "title": return d.title.toLowerCase();
-        case "contact": return (d.contact?.full_name ?? "").toLowerCase();
-        case "course": return (d.course?.name ?? "").toLowerCase();
-        case "stage": return stageById.get(d.stage_id)?.position ?? 0;
-        case "amount": return d.amount_kzt;
-        case "trial": return d.trial_at ? new Date(d.trial_at).getTime() : 0;
-        case "created": return new Date(d.created_at).getTime();
-        case "days": return new Date(d.stage_changed_at).getTime();
-      }
-    };
-    return filtered.sort((a, b) => {
-      const va = value(a);
-      const vb = value(b);
-      return (va < vb ? -1 : va > vb ? 1 : 0) * sort.dir * (sort.key === "days" ? -1 : 1);
-    });
-  }, [deals, owner, course, stage, from, to, sort, stageById]);
+    return sortDeals(filtered, sort, stages);
+  }, [deals, owner, course, stage, from, to, sort, stages]);
 
   const allSelected = rows.length > 0 && rows.every((d) => selected.has(d.id));
   const selectedIds = [...selected].filter((id) => deals.some((d) => d.id === id));
 
   function toggleSort(key: SortKey) {
-    setSort((s) => (s.key === key ? { key, dir: s.dir === 1 ? -1 : 1 } : { key, dir: 1 }));
+    onSortChange(sort.key === key ? { key, dir: sort.dir === 1 ? -1 : 1 } : { key, dir: DEFAULT_DIR[key] });
   }
 
   function toggleOne(id: string, on: boolean) {

@@ -55,5 +55,22 @@
   "noteAdded": "Note added",
   "notePlaceholder": "Write a note about this deal…",
   "addNote": "Add note",
-  "noNotes": "No notes yet"
+  "noNotes": "No notes yet",
+  "sort": {
+    "label": "Sort",
+    "asc": "Ascending",
+    "desc": "Descending",
+    "boardHint": "Sorting is on: you can move cards between stages, and the sort sets the order inside a stage. To arrange cards by hand, choose “Manual”.",
+    "keys": {
+      "manual": "Manual (board order)",
+      "created": "Created date",
+      "amount": "Amount",
+      "trial": "Trial lesson",
+      "days": "Days in stage",
+      "title": "Title",
+      "contact": "Client",
+      "course": "Course",
+      "stage": "Stage"
+    }
+  }
 }

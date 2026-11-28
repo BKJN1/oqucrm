@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { KanbanIcon, PlusIcon, TableIcon } from "lucide-react";
+import { ArrowDownWideNarrowIcon, ArrowUpNarrowWideIcon, KanbanIcon, PlusIcon, TableIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -10,6 +10,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DealBoard } from "./deal-board";
 import { DealFormDialog } from "./deal-form-dialog";
 import { DealsTable } from "./deals-table";
+import { OptionSelect } from "./option-select";
+import { DEFAULT_DIR, DEFAULT_SORT, SORT_KEYS, type DealSort, type SortKey } from "./sort";
 import type { CourseOption, DealRow, Option, StageRow } from "./types";
 
 /** /deals page body: Board | Table toggle, "New deal" dialog and the realtime subscription. */
@@ -34,6 +36,22 @@ export function DealsView({
   const router = useRouter();
   const [view, setView] = useState<"board" | "table">("board");
   const [createOpen, setCreateOpen] = useState(false);
+  const [sort, setSortState] = useState<DealSort>(DEFAULT_SORT);
+
+  // The chosen sort is a per-browser convenience; storage may be unavailable (private mode), so never rely on it.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("oqucrm.deals.sort") ?? "null") as DealSort | null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restore after hydration to avoid a mismatch
+      if (saved && SORT_KEYS.includes(saved.key) && (saved.dir === 1 || saved.dir === -1)) setSortState(saved);
+    } catch {}
+  }, []);
+  function setSort(next: DealSort) {
+    setSortState(next);
+    try {
+      localStorage.setItem("oqucrm.deals.sort", JSON.stringify(next));
+    } catch {}
+  }
 
   // Realtime: when anyone changes a deal, re-fetch the page data (debounced so a burst = one refresh).
   useEffect(() => {
@@ -67,6 +85,26 @@ export function DealsView({
             </TabsTrigger>
           </TabsList>
         </Tabs>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground">{t("sort.label")}</span>
+          <OptionSelect
+            className="w-52"
+            value={sort.key}
+            onChange={(v) => v && setSort({ key: v as SortKey, dir: DEFAULT_DIR[v as SortKey] })}
+            options={SORT_KEYS.map((k) => ({ value: k, label: t(`sort.keys.${k}`) }))}
+          />
+          {sort.key !== "manual" && (
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label={sort.dir === 1 ? t("sort.asc") : t("sort.desc")}
+              title={sort.dir === 1 ? t("sort.asc") : t("sort.desc")}
+              onClick={() => setSort({ ...sort, dir: sort.dir === 1 ? -1 : 1 })}
+            >
+              {sort.dir === 1 ? <ArrowUpNarrowWideIcon /> : <ArrowDownWideNarrowIcon />}
+            </Button>
+          )}
+        </div>
         <Button onClick={() => setCreateOpen(true)}>
           <PlusIcon />
           {t("newDeal")}
@@ -74,7 +112,10 @@ export function DealsView({
       </div>
 
       {view === "board" ? (
-        <DealBoard stages={stages} deals={deals} nowMs={nowMs} />
+        <>
+          {sort.key !== "manual" && <p className="-mt-2 text-xs text-muted-foreground">{t("sort.boardHint")}</p>}
+          <DealBoard stages={stages} deals={deals} nowMs={nowMs} sort={sort} />
+        </>
       ) : (
         <DealsTable
           deals={deals}
@@ -83,6 +124,8 @@ export function DealsView({
           owners={owners}
           canDelete={canDelete}
           nowMs={nowMs}
+          sort={sort}
+          onSortChange={setSort}
         />
       )}
 
