@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export type Option = { value: string; label: string };
@@ -16,8 +17,8 @@ export function SimpleSelect({
 }) {
   return (
     <Select value={value} onValueChange={(v) => onChange(String(v ?? ""))} items={options}>
-      <SelectTrigger id={id} className={className ?? "w-full"}>
-        <SelectValue placeholder={placeholder} />
+      <SelectTrigger id={id} className={cn("w-full min-w-0", className)}>
+        <SelectValue placeholder={placeholder} className="block min-w-0 truncate" />
       </SelectTrigger>
       <SelectContent>
         {options.map((o) => (
