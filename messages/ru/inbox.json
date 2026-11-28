@@ -47,7 +47,9 @@
     "confirmDeleteText": "Оно будет удалено только из CRM, но не из Telegram клиента.",
     "deleted": "Сообщение удалено",
     "failed": "Не доставлено",
-    "simulatedNote": "Симуляция"
+    "simulatedNote": "Симуляция",
+    "auto": "AI-автоответ",
+    "photo": "Фото от клиента"
   },
   "composer": {
     "placeholder": "Напишите ответ…",
@@ -136,5 +138,49 @@
     "envSimulate": "Включить имитатор сообщений в продакшене",
     "docsHint": "Пошаговая инструкция — в docs/TELEGRAM.md",
     "invalidUrl": "Введите корректный адрес https://"
+  },
+  "invoice": {
+    "title": "Счета",
+    "create": "Счёт",
+    "empty": "Счетов пока нет.",
+    "none": "— нет —",
+    "status": {
+      "pending": "Ожидает",
+      "paid": "Оплачен",
+      "cancelled": "Отменён"
+    },
+    "lessonsShort": "{count} уроков",
+    "markPaid": "Оплачено",
+    "remind": "Напомнить",
+    "cancel": "Отменить",
+    "createTitle": "Новый счёт",
+    "createDescription": "Клиент получит в чат сумму и реквизиты. Когда он пришлёт чек, нажмите «Оплачено».",
+    "group": "Группа (начислит уроки)",
+    "description": "За что",
+    "descriptionPlaceholder": "Английский A1, декабрь",
+    "amount": "Сумма, ₸",
+    "lessons": "Уроков",
+    "deal": "Сделка",
+    "dealHint": "После оплаты сделка перейдёт в «Оплачено». Новая сделка не создаётся.",
+    "sendToChat": "Отправить клиенту в чат",
+    "submit": "Выставить счёт",
+    "created": "Счёт создан",
+    "createdSent": "Счёт отправлен клиенту",
+    "deliveryFailed": "Сохранено, но сообщение не дошло до Telegram",
+    "reminded": "Напоминание отправлено",
+    "cancelledToast": "Счёт №{number} отменён",
+    "paidTitle": "Счёт №{number} оплачен",
+    "paidDescription": "Сначала проверьте чек. Будет записан платёж, ученику начислятся уроки в группе, а сделка перейдёт в «Оплачено».",
+    "method": "Способ оплаты",
+    "thankClient": "Отправить клиенту благодарность",
+    "confirmPaid": "Подтвердить оплату",
+    "paidToast": "Оплата по счёту №{number} записана",
+    "client": {
+      "bill": "Счёт №{number}\n{description}\nСумма: {amount} ₸",
+      "payTo": "Реквизиты для оплаты: {details}",
+      "sendReceipt": "После оплаты, пожалуйста, отправьте фото или PDF чека в этот чат.",
+      "paidThanks": "Оплата по счёту №{number} ({amount} ₸) получена. Спасибо!",
+      "cancelled": "Счёт №{number} отменён."
+    }
   }
 }

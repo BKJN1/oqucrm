@@ -28,6 +28,7 @@ export const namespaces = [
   "payments",
   "admin",
   "search",
+  "notifications",
   "ai",
   "settings",
   "enums",

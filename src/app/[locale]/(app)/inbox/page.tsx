@@ -8,6 +8,8 @@ import type {
   ContactInfo,
   ConversationItem,
   DealItem,
+  GroupOption,
+  InvoiceItem,
   ManagerOption,
   MessageItem,
   StartableContact,
@@ -75,11 +77,13 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
   let messages: MessageItem[] = [];
   let contact: ContactInfo | null = null;
   let deals: DealItem[] = [];
+  let invoices: InvoiceItem[] = [];
+  let groups: GroupOption[] = [];
   if (selectedRow) {
-    const [msgRes, contactRes, dealsRes] = await Promise.all([
+    const [msgRes, contactRes, dealsRes, invoicesRes, groupsRes] = await Promise.all([
       supabase
         .from("messages")
-        .select("id, direction, body, sender_id, status, error, created_at")
+        .select("id, direction, body, sender_id, status, error, created_at, is_auto, attachment")
         .eq("conversation_id", selectedRow.id)
         .order("created_at", { ascending: false })
         .limit(300),
@@ -93,7 +97,32 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
         .select("id, title, amount_kzt, stage:pipeline_stages(code, name)")
         .eq("contact_id", selectedRow.contactId)
         .order("created_at", { ascending: false }),
+      supabase
+        .from("invoices")
+        .select("id, number, description, amount_kzt, lessons, status, method, deal_id, created_at, paid_at")
+        .eq("contact_id", selectedRow.contactId)
+        .order("created_at", { ascending: false })
+        .limit(20),
+      supabase.from("groups").select("id, name, course:courses(name, price_kzt)").eq("is_active", true).order("name"),
     ]);
+    invoices = (invoicesRes.data ?? []).map((i: any) => ({
+      id: i.id,
+      number: i.number,
+      description: i.description,
+      amountKzt: i.amount_kzt,
+      lessons: i.lessons,
+      status: i.status,
+      method: i.method,
+      dealId: i.deal_id,
+      createdAt: i.created_at,
+      paidAt: i.paid_at,
+    }));
+    groups = (groupsRes.data ?? []).map((g: any) => ({
+      id: g.id,
+      name: g.name,
+      courseName: one<any>(g.course)?.name ?? "",
+      priceKzt: one<any>(g.course)?.price_kzt ?? 0,
+    }));
     messages = (msgRes.data ?? [])
       .map((m: any) => ({
         id: m.id,
@@ -103,6 +132,8 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
         status: m.status,
         error: m.error,
         createdAt: m.created_at,
+        isAuto: !!m.is_auto,
+        attachment: m.attachment ? { kind: m.attachment.kind, name: m.attachment.name ?? null } : null,
       }))
       .reverse();
     const c: any = contactRes.data;
@@ -136,6 +167,8 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
         messages={messages}
         contact={contact}
         deals={deals}
+        invoices={invoices}
+        groups={groups}
         templates={(templatesRes.data ?? []) as TemplateItem[]}
         managers={(managersRes.data ?? []).map((m: any): ManagerOption => ({ id: m.id, fullName: m.full_name }))}
         startable={startable}

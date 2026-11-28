@@ -16,6 +16,7 @@ export type OrgData = {
   default_locale: "en" | "ru" | "kk";
   telegram_bot_username: string | null;
   ai_profile: string | null;
+  payment_details: string | null;
 };
 
 export function OrganizationForm({ org }: { org: OrgData }) {
@@ -29,6 +30,7 @@ export function OrganizationForm({ org }: { org: OrgData }) {
     defaultLocale: org.default_locale,
     telegramBotUsername: org.telegram_bot_username ?? "",
     aiProfile: org.ai_profile ?? "",
+    paymentDetails: org.payment_details ?? "",
   });
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -72,6 +74,11 @@ export function OrganizationForm({ org }: { org: OrgData }) {
             <Label htmlFor="org-ai">{t("aiProfile")}</Label>
             <Textarea id="org-ai" rows={10} maxLength={5000} placeholder={t("aiProfilePlaceholder")} value={form.aiProfile} onChange={(e) => set("aiProfile", e.target.value)} />
             <p className="text-xs text-muted-foreground">{t("aiProfileHint")}</p>
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="org-pay">{t("paymentDetails")}</Label>
+            <Textarea id="org-pay" rows={3} maxLength={500} placeholder={t("paymentDetailsPlaceholder")} value={form.paymentDetails} onChange={(e) => set("paymentDetails", e.target.value)} />
+            <p className="text-xs text-muted-foreground">{t("paymentDetailsHint")}</p>
           </div>
         </CardContent>
         <CardFooter className="justify-end">

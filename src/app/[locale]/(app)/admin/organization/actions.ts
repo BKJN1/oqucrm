@@ -11,6 +11,7 @@ const orgSchema = z.object({
   defaultLocale: z.enum(["en", "ru", "kk"]),
   telegramBotUsername: z.string().trim().max(64).optional().default(""),
   aiProfile: z.string().trim().max(5000).optional().default(""),
+  paymentDetails: z.string().trim().max(500).optional().default(""),
 });
 
 /** Update the admin's own organization (RLS policy org_update: admins of that org only). */
@@ -28,6 +29,7 @@ export async function updateOrganization(input: z.input<typeof orgSchema>) {
           default_locale: v.defaultLocale,
           telegram_bot_username: v.telegramBotUsername.replace(/^@/, "") || null,
           ai_profile: v.aiProfile || null,
+          payment_details: v.paymentDetails || null,
         })
         .eq("id", admin.orgId)
         .select("id")

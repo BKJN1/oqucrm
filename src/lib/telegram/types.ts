@@ -14,6 +14,10 @@ export type TgMessage = {
   chat: TgChat;
   from?: TgFrom;
   text?: string;
+  caption?: string;
+  /** Photo sizes, smallest first. */
+  photo?: { file_id: string; file_size?: number; width: number; height: number }[];
+  document?: { file_id: string; file_name?: string; mime_type?: string; file_size?: number };
 };
 export type TgUpdate = { update_id: number; message?: TgMessage };
 

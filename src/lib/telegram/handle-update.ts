@@ -1,5 +1,7 @@
 import "server-only";
+import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { maybeAutoReply } from "@/lib/ai/auto-reply";
 import { sendMessage } from "./api";
 import { greetingFor, pickLocale } from "./greeting";
 import { isSimulatedChatId, type TgUpdate } from "./types";
@@ -55,9 +57,10 @@ async function leastLoadedManager(db: Admin, orgId: string): Promise<string | nu
  */
 export async function handleUpdate(update: TgUpdate, options: Options = {}): Promise<HandleResult> {
   const msg = update.message;
-  // Only private text messages are handled; groups, stickers, edits etc. are ignored.
-  if (!msg || msg.chat.type !== "private" || typeof msg.text !== "string" || !msg.text.trim() || msg.from?.is_bot) {
-    return { status: "ignored", reason: "not a private text message" };
+  // Private text messages, photos and documents (e.g. a payment receipt) are handled; groups, stickers, edits are ignored.
+  const hasText = typeof msg?.text === "string" && !!msg.text.trim();
+  if (!msg || msg.chat.type !== "private" || !(hasText || attachmentOf(msg)) || msg.from?.is_bot) {
+    return { status: "ignored", reason: "not a private text, photo or document message" };
   }
 
   const db = createAdminClient();
@@ -78,9 +81,24 @@ export async function handleUpdate(update: TgUpdate, options: Options = {}): Pro
   }
 }
 
+export type Attachment = { kind: "photo" | "document"; file_id: string; name: string | null; mime: string | null; size: number | null };
+
+/** Largest photo size, or the document. Files stay on Telegram's servers; we keep only the file_id. */
+function attachmentOf(msg: NonNullable<TgUpdate["message"]>): Attachment | null {
+  const photo = msg.photo?.at(-1);
+  if (photo) return { kind: "photo", file_id: photo.file_id, name: null, mime: "image/jpeg", size: photo.file_size ?? null };
+  if (msg.document) {
+    const d = msg.document;
+    return { kind: "document", file_id: d.file_id, name: d.file_name ?? null, mime: d.mime_type ?? null, size: d.file_size ?? null };
+  }
+  return null;
+}
+
 async function processMessage(db: Admin, update: TgUpdate, options: Options): Promise<HandleResult> {
   const msg = update.message!;
-  const text = msg.text!.trim();
+  const attachment = attachmentOf(msg);
+  // Attachments are stored with their caption (or a file label) as the message text.
+  const text = (msg.text ?? msg.caption ?? "").trim() || (attachment ? `📎 ${attachment.name ?? (attachment.kind === "photo" ? "photo" : "file")}` : "");
   const chatId = msg.chat.id;
   const simulated = isSimulatedChatId(chatId);
   const channel = simulated ? "simulated" : "telegram";
@@ -149,6 +167,7 @@ async function processMessage(db: Admin, update: TgUpdate, options: Options): Pr
       conversation_id: conversation.id,
       direction: "in",
       body: text,
+      attachment,
       tg_message_id: msg.message_id,
       status: "received",
       created_at: createdAt,
@@ -213,6 +232,18 @@ async function processMessage(db: Admin, update: TgUpdate, options: Options): Pr
         title: `Telegram lead — ${contact.full_name}`,
       });
     }
+  }
+
+  // 8. Night / lunch / always-on AI auto-reply (admin setting). Runs after the webhook has answered Telegram.
+  if (!isBareStart && !attachment) {
+    const convId = conversation.id as string;
+    after(async () => {
+      try {
+        await maybeAutoReply(orgId, convId);
+      } catch (e) {
+        console.error("[auto-reply] failed", e);
+      }
+    });
   }
 
   return { status: "ok", conversationId: conversation.id, contactId: contact.id, newContact };

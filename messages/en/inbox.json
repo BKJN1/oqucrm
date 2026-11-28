@@ -47,7 +47,9 @@
     "confirmDeleteText": "It will be removed from the CRM only, not from the client's Telegram.",
     "deleted": "Message deleted",
     "failed": "Not delivered",
-    "simulatedNote": "Simulated"
+    "simulatedNote": "Simulated",
+    "auto": "AI auto-reply",
+    "photo": "Photo from the client"
   },
   "composer": {
     "placeholder": "Write a reply…",
@@ -136,5 +138,49 @@
     "envSimulate": "Enable the message simulator in production",
     "docsHint": "Step-by-step instructions are in docs/TELEGRAM.md",
     "invalidUrl": "Enter a valid https:// address"
+  },
+  "invoice": {
+    "title": "Invoices",
+    "create": "Invoice",
+    "empty": "No invoices yet.",
+    "none": "— none —",
+    "status": {
+      "pending": "Waiting",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "lessonsShort": "{count} lessons",
+    "markPaid": "Paid",
+    "remind": "Remind",
+    "cancel": "Cancel",
+    "createTitle": "New invoice",
+    "createDescription": "The client gets the amount and your payment details in the chat. When they send the receipt, press “Paid”.",
+    "group": "Group (credits lessons)",
+    "description": "What for",
+    "descriptionPlaceholder": "English A1, December",
+    "amount": "Amount, ₸",
+    "lessons": "Lessons",
+    "deal": "Deal",
+    "dealHint": "After payment the deal moves to “Paid”. No new deal is created.",
+    "sendToChat": "Send to the client’s chat",
+    "submit": "Issue invoice",
+    "created": "Invoice created",
+    "createdSent": "Invoice sent to the client",
+    "deliveryFailed": "Saved, but the message did not reach Telegram",
+    "reminded": "Reminder sent",
+    "cancelledToast": "Invoice №{number} cancelled",
+    "paidTitle": "Invoice №{number} is paid",
+    "paidDescription": "Check the receipt first. A payment is recorded, lessons are added to the group and the deal moves to “Paid”.",
+    "method": "Payment method",
+    "thankClient": "Send a thank-you to the client",
+    "confirmPaid": "Confirm payment",
+    "paidToast": "Payment for №{number} recorded",
+    "client": {
+      "bill": "Invoice №{number}\n{description}\nAmount: {amount} ₸",
+      "payTo": "Payment details: {details}",
+      "sendReceipt": "After paying, please send a photo or PDF of the receipt to this chat.",
+      "paidThanks": "Payment for invoice №{number} ({amount} ₸) received. Thank you!",
+      "cancelled": "Invoice №{number} has been cancelled."
+    }
   }
 }

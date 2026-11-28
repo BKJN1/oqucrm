@@ -7,6 +7,6 @@
   "paymentMethod": { "cash": "Қолма-қол", "card": "Карта", "kaspi": "Kaspi", "transfer": "Аударым" },
   "channel": { "telegram": "Telegram", "web": "Веб-чат", "simulated": "Имитация" },
   "conversationStatus": { "open": "Ашық", "closed": "Жабық" },
-  "messageStatus": { "received": "Алынды", "pending": "Жіберілуде", "sent": "Жіберілді", "failed": "Қате" },
+  "messageStatus": { "received": "Алынды", "pending": "Жіберілуде", "sent": "Жіберілді", "seen": "Көрді: клиент одан кейін жазды", "failed": "Қате" },
   "language": { "en": "English", "ru": "Русский", "kk": "Қазақша" }
 }

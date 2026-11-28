@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import {
   LayoutDashboardIcon, UsersIcon, KanbanSquareIcon, TagsIcon, MessageSquareTextIcon,
-  BuildingIcon, ScrollTextIcon, SendIcon, type LucideIcon,
+  BuildingIcon, ScrollTextIcon, SendIcon, BotIcon, type LucideIcon,
 } from "lucide-react";
 import { cn } from "cn";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -16,6 +16,7 @@ const ITEMS: { href: string; key: string; icon: LucideIcon }[] = [
   { href: "/admin/organization", key: "organization", icon: BuildingIcon },
   { href: "/admin/audit", key: "audit", icon: ScrollTextIcon },
   { href: "/admin/telegram", key: "telegram", icon: SendIcon },
+  { href: "/admin/auto-reply", key: "autoReply", icon: BotIcon },
 ];
 
 /** Left tab navigation of the admin panel (horizontal scroll on phones). */

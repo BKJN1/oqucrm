@@ -8,11 +8,20 @@
     "organization": "Organization",
     "audit": "Audit log",
     "telegram": "Telegram",
-    "label": "Admin sections"
+    "label": "Admin sections",
+    "autoReply": "AI auto-reply"
   },
   "colors": {
-    "slate": "Gray", "red": "Red", "orange": "Orange", "amber": "Amber", "green": "Green",
-    "teal": "Teal", "blue": "Blue", "indigo": "Indigo", "violet": "Violet", "pink": "Pink"
+    "slate": "Gray",
+    "red": "Red",
+    "orange": "Orange",
+    "amber": "Amber",
+    "green": "Green",
+    "teal": "Teal",
+    "blue": "Blue",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "pink": "Pink"
   },
   "overview": {
     "title": "Admin panel",
@@ -91,7 +100,9 @@
     "editTitle": "Edit stage",
     "deleteTitle": "Delete stage {name}?",
     "deleteText": "A stage that still has deals cannot be deleted. Move the deals first.",
-    "toast": { "moved": "Order saved" }
+    "toast": {
+      "moved": "Order saved"
+    }
   },
   "tags": {
     "title": "Tags",
@@ -129,7 +140,10 @@
     "botUsername": "Telegram bot username",
     "aiProfile": "AI profile of the center",
     "aiProfilePlaceholder": "Describe the center: courses, prices, schedule, address, tone of communication…",
-    "aiProfileHint": "AI replies and summaries rely on this text, so keep prices and address up to date."
+    "aiProfileHint": "AI replies and summaries rely on this text, so keep prices and address up to date.",
+    "paymentDetails": "Payment details",
+    "paymentDetailsPlaceholder": "Kaspi: +7 700 123 45 67 (Aigerim K.)",
+    "paymentDetailsHint": "Added to every invoice the client receives in the chat."
   },
   "audit": {
     "title": "Audit log",
@@ -150,5 +164,58 @@
     "reset": "Reset",
     "pageOf": "Page {page} of {pages} · {total} entries",
     "next": "Next"
+  },
+  "autoReply": {
+    "title": "AI auto-reply",
+    "description": "When managers are offline, the AI answers Telegram clients by itself about courses, prices and free seats.",
+    "modeTitle": "Mode",
+    "modeDescription": "In the working hours managers answer themselves with an AI draft. Auto-reply is for night, lunch or a day off.",
+    "mode": {
+      "off": "Off",
+      "schedule": "By schedule",
+      "always": "Always"
+    },
+    "modeHint": {
+      "off": "Only managers answer.",
+      "schedule": "Only inside the time windows below.",
+      "always": "The AI answers every message at once."
+    },
+    "nowOn": "Right now the AI answers clients automatically.",
+    "nowOff": "Right now clients are answered by managers.",
+    "windowsTitle": "Time windows",
+    "windowsDescription": "Times are in Almaty time. A window like 18:00–08:00 continues past midnight.",
+    "windowsInactive": "Windows apply only in the “By schedule” mode.",
+    "add": "Add window",
+    "addTitle": "New window",
+    "editTitle": "Edit window",
+    "empty": "No windows yet. Start with a preset:",
+    "presetNight": "Night",
+    "presetLunch": "Lunch",
+    "label": "Name",
+    "labelPlaceholder": "Night, lunch, Sunday…",
+    "from": "From",
+    "to": "To",
+    "daysLabel": "Days",
+    "overnight": "past midnight",
+    "overnightHint": "The end is earlier than the start: the window continues into the next morning.",
+    "everyDay": "every day",
+    "weekdays": "Mon–Fri",
+    "weekend": "Sat–Sun",
+    "active": "Window on",
+    "paused": "Paused",
+    "deleteTitle": "Delete the window “{label}”?",
+    "days": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
+    },
+    "rulesTitle": "What the AI may do",
+    "rule1": "It answers only from the center profile, courses and live free seats; it never invents prices or discounts.",
+    "rule2": "It does not book, take payments or give discounts: it says a manager will confirm in working hours.",
+    "rule3": "Every auto-reply is marked “AI auto-reply” in the inbox; at most 30 auto-replies per hour."
   }
 }

@@ -20,6 +20,10 @@ export type MessageItem = {
   status: "received" | "pending" | "sent" | "failed";
   error: string | null;
   createdAt: string;
+  /** Written by the AI auto-reply (night / lunch / always), not by a manager. */
+  isAuto: boolean;
+  /** Photo or document the client sent in Telegram (e.g. a payment receipt). */
+  attachment: { kind: "photo" | "document"; name: string | null } | null;
 };
 
 export type ContactInfo = {
@@ -39,6 +43,22 @@ export type DealItem = {
   stageCode: string | null;
   stageName: string;
 };
+
+export type InvoiceItem = {
+  id: string;
+  number: number;
+  description: string;
+  amountKzt: number;
+  lessons: number;
+  status: "pending" | "paid" | "cancelled";
+  method: string | null;
+  dealId: string | null;
+  createdAt: string;
+  paidAt: string | null;
+};
+
+/** Active group for the invoice form: paying for it credits lessons to the client. */
+export type GroupOption = { id: string; name: string; courseName: string; priceKzt: number };
 
 export type TemplateItem = { id: string; title: string; body: string; language: "en" | "ru" | "kk" };
 export type ManagerOption = { id: string; fullName: string };

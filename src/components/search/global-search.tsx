@@ -13,7 +13,8 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { ENTITY_ICON, ENTITY_TYPES, Highlight, resultHref, type SearchResult } from "./entity";
+import { ENTITY_ICON, ENTITY_TYPES, Highlight, entityGroup, resultHref, type SearchResult } from "./entity";
+import { matchPages } from "./pages";
 
 type Status = "idle" | "loading" | "done" | "error";
 
@@ -22,6 +23,8 @@ export function GlobalSearch() {
   const t = useTranslations("search");
   const tc = useTranslations("common");
   const te = useTranslations("search.entity");
+  const tn = useTranslations("nav");
+  const ts = useTranslations("search.pageSynonyms");
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
@@ -83,6 +86,7 @@ export function GlobalSearch() {
   const q = query.trim();
   const view: Status = q ? status : "idle";
   const shown = q ? results : [];
+  const pages = matchPages(q, (k) => tn(k), (k) => (ts.has(k) ? ts(k) : null));
 
   return (
     <>
@@ -102,27 +106,40 @@ export function GlobalSearch() {
         <Command shouldFilter={false}>
           <CommandInput value={query} onValueChange={setQuery} placeholder={t("inputPlaceholder")} />
           <CommandList className="max-h-96">
-            {view === "idle" && <p className="py-8 text-center text-sm text-muted-foreground">{t("typeToSearch")}</p>}
-            {view === "loading" && shown.length === 0 && (
+            {view === "idle" && pages.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">{t("typeToSearch")}</p>}
+            {view === "loading" && shown.length === 0 && pages.length === 0 && (
               <p className="py-8 text-center text-sm text-muted-foreground">{t("searching")}</p>
             )}
             {view === "error" && <p className="py-8 text-center text-sm text-destructive">{t("error")}</p>}
-            {view === "done" && shown.length === 0 && (
+            {view === "done" && shown.length === 0 && pages.length === 0 && (
               <div className="py-8 text-center">
                 <p className="text-sm">{t("noResults", { q })}</p>
                 <p className="mt-1 text-xs text-muted-foreground">{t("noResultsHint")}</p>
               </div>
             )}
 
+            {pages.length > 0 && (
+              <CommandGroup heading={te("page")}>
+                {pages.map((p) => (
+                  <CommandItem key={p.href} value={`page-${p.href}`} onSelect={() => go(p.href)}>
+                    <p.icon className="text-muted-foreground" />
+                    <span className="truncate font-medium">{p.label}</span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            )}
+
             {ENTITY_TYPES.map((type) => {
-              const items = shown.filter((r) => r.entity === type);
+              const items = shown.filter((r) => entityGroup(r.entity) === type);
               if (items.length === 0) return null;
-              const Icon = ENTITY_ICON[type];
               return (
                 <CommandGroup key={type} heading={te(type)}>
                   {items.map((r) => (
                     <CommandItem key={`${r.entity}-${r.id}`} value={`${r.entity}-${r.id}`} onSelect={() => go(resultHref(r))}>
-                      <Icon className="text-muted-foreground" />
+                      {(() => {
+                        const Icon = ENTITY_ICON[r.entity];
+                        return <Icon className="text-muted-foreground" />;
+                      })()}
                       <div className="min-w-0 flex-1">
                         <div className="truncate font-medium">
                           <Highlight text={r.title} query={q} />

@@ -14,7 +14,7 @@ export default async function AdminOrganizationPage({ params }: PageProps<"/[loc
   const supabase = await createClient();
   const { data } = await supabase
     .from("organizations")
-    .select("name, slug, default_locale, telegram_bot_username, ai_profile")
+    .select("name, slug, default_locale, telegram_bot_username, ai_profile, payment_details")
     .eq("id", admin.orgId)
     .single();
   if (!data) notFound();

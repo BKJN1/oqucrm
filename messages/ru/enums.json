@@ -7,6 +7,6 @@
   "paymentMethod": { "cash": "Наличные", "card": "Карта", "kaspi": "Kaspi", "transfer": "Перевод" },
   "channel": { "telegram": "Telegram", "web": "Веб-чат", "simulated": "Симуляция" },
   "conversationStatus": { "open": "Открыт", "closed": "Закрыт" },
-  "messageStatus": { "received": "Получено", "pending": "Отправляется", "sent": "Отправлено", "failed": "Ошибка" },
+  "messageStatus": { "received": "Получено", "pending": "Отправляется", "sent": "Отправлено", "seen": "Просмотрено: клиент написал после него", "failed": "Ошибка" },
   "language": { "en": "English", "ru": "Русский", "kk": "Қазақша" }
 }

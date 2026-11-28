@@ -1,8 +1,8 @@
 {
   "title": "Search",
-  "pageDescription": "Contacts, deals, courses and groups",
-  "inputPlaceholder": "Search by name, phone, e-mail, title…",
-  "typeToSearch": "Start typing to search contacts, deals, courses and groups",
+  "pageDescription": "Contacts, deals, courses, groups, messages, tasks and notes",
+  "inputPlaceholder": "Search by name, phone, schedule, message text…",
+  "typeToSearch": "Start typing to search contacts, deals, courses, groups, messages, tasks, notes and pages",
   "searching": "Searching…",
   "noResults": "No results for “{q}”",
   "noResultsHint": "Check the spelling or try a shorter query",
@@ -10,7 +10,27 @@
   "error": "Search failed. Try again.",
   "all": "All",
   "resultsCount": "{count, plural, one {# result} other {# results}}",
-  "entity": { "contact": "Contacts", "deal": "Deals", "course": "Courses", "group": "Groups" },
+  "entity": {
+    "contact": "Contacts",
+    "deal": "Deals",
+    "course": "Courses",
+    "group": "Groups",
+    "message": "Messages",
+    "task": "Tasks",
+    "note": "Notes",
+    "page": "Pages"
+  },
   "navigate": "navigate",
-  "open": "open"
+  "open": "open",
+  "pageSynonyms": {
+    "dashboard": "home overview analytics stats",
+    "inbox": "chats messages telegram",
+    "contacts": "clients customers students leads people",
+    "deals": "leads pipeline funnel sales",
+    "tasks": "todo to-do reminders",
+    "courses": "programs classes",
+    "groups": "classes schedule",
+    "payments": "billing invoices money",
+    "settings": "profile preferences"
+  }
 }

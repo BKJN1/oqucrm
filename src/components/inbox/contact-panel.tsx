@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AiExtractDealPanel } from "@/components/ai";
 import { createDealForContact } from "@/app/[locale]/(app)/inbox/actions";
-import type { ContactInfo, ConversationItem, DealItem } from "./types";
+import { InvoicePanel } from "./invoice-panel";
+import type { ContactInfo, ConversationItem, DealItem, GroupOption, InvoiceItem } from "./types";
 
 const STAGE_CODES = ["new", "trial_booked", "trial_done", "paid", "lost"];
 
@@ -26,10 +27,14 @@ export function ContactPanel({
   conversation,
   contact,
   deals,
+  invoices,
+  groups,
 }: {
   conversation: ConversationItem;
   contact: ContactInfo | null;
   deals: DealItem[];
+  invoices: InvoiceItem[];
+  groups: GroupOption[];
 }) {
   const t = useTranslations("inbox");
   const te = useTranslations("errors");
@@ -103,6 +108,8 @@ export function ContactPanel({
           {t("contact.openDeals")}
         </Button>
       </section>
+
+      {contact && <InvoicePanel contactId={contact.id} conversationId={conversation.id} deals={deals} groups={groups} invoices={invoices} />}
 
       {contact && <AiExtractDealPanel conversationId={conversation.id} contactId={contact.id} />}
     </div>

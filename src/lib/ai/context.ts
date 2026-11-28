@@ -62,12 +62,17 @@ export type GroupSeats = {
   free_seats: number;
 };
 
-export async function loadOrgContext(db: Db, orgId: string) {
+/**
+ * `service: true` is for the secret-key client (Telegram webhook, no user session): RLS is off there,
+ * so every query is filtered by orgId explicitly.
+ */
+export async function loadOrgContext(db: Db, orgId: string, opts: { service?: boolean } = {}) {
+  const courseQuery = db.from("courses").select("id, name, price_kzt, level").eq("is_active", true).order("name");
   const [{ data: org }, { data: courses }, { data: seats }] = await Promise.all([
     db.from("organizations").select("name, ai_profile").eq("id", orgId).maybeSingle(),
-    db.from("courses").select("id, name, price_kzt, level").eq("is_active", true).order("name"),
+    opts.service ? courseQuery.eq("org_id", orgId) : courseQuery,
     // Counted in the database at request time, so the AI always gets fresh numbers.
-    db.rpc("group_availability"),
+    opts.service ? db.rpc("group_availability_for", { p_org: orgId }) : db.rpc("group_availability"),
   ]);
   const list = (courses ?? []) as CourseRef[];
   const groups = (seats ?? []) as GroupSeats[];

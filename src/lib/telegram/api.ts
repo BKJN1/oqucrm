@@ -115,3 +115,15 @@ export function setWebhook(url: string, secretToken: string) {
     drop_pending_updates: true,
   });
 }
+
+/**
+ * Downloads a file the client sent (photo / document, max 20 MB per Bot API). The bot token stays on
+ * the server: the browser only ever sees our own /api/telegram/file route.
+ */
+export async function downloadFile(fileId: string): Promise<Response | null> {
+  const info = await call<{ file_path?: string }>("getFile", { file_id: fileId });
+  const token = getBotToken();
+  if (!info.ok || !info.result.file_path || !token) return null;
+  const res = await fetch(`https://api.telegram.org/file/bot${token}/${info.result.file_path}`, { cache: "no-store" });
+  return res.ok ? res : null;
+}

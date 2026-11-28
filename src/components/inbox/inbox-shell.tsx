@@ -17,6 +17,8 @@ import type {
   ContactInfo,
   ConversationItem,
   DealItem,
+  GroupOption,
+  InvoiceItem,
   InboxViewer,
   ManagerOption,
   MessageItem,
@@ -46,6 +48,8 @@ const toMessage = (r: any): MessageItem => ({
   status: r.status,
   error: r.error,
   createdAt: r.created_at,
+  isAuto: !!r.is_auto,
+  attachment: r.attachment ? { kind: r.attachment.kind, name: r.attachment.name ?? null } : null,
 });
 
 type Live = { conversationId: string | null; upserts: Record<string, MessageItem>; deleted: string[] };
@@ -57,12 +61,14 @@ export function InboxShell(props: {
   messages: MessageItem[];
   contact: ContactInfo | null;
   deals: DealItem[];
+  invoices: InvoiceItem[];
+  groups: GroupOption[];
   templates: TemplateItem[];
   managers: ManagerOption[];
   startable: StartableContact[];
   canSimulate: boolean;
 }) {
-  const { viewer, conversations, selectedId, contact, deals, templates, managers, startable, canSimulate } = props;
+  const { viewer, conversations, selectedId, contact, deals, invoices, groups, templates, managers, startable, canSimulate } = props;
   const t = useTranslations("inbox");
   const router = useRouter();
   const wide = useMediaQuery("(min-width: 1280px)");
@@ -166,7 +172,7 @@ export function InboxShell(props: {
     if (selectedId && unread > 0) void markRead({ conversationId: selectedId });
   }, [selectedId, unread]);
 
-  const panel = selected ? <ContactPanel conversation={selected} contact={contact} deals={deals} /> : null;
+  const panel = selected ? <ContactPanel conversation={selected} contact={contact} deals={deals} invoices={invoices} groups={groups} /> : null;
 
   return (
     <div className="space-y-3">

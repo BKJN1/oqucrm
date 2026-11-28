@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { AlertCircle, ArrowLeft, Check, CheckCheck, Clock, Inbox, MoreVertical, PanelRight, RotateCcw, Trash2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, Bot, Check, CheckCheck, Paperclip, Clock, Inbox, MoreVertical, PanelRight, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -69,6 +69,8 @@ export function MessageThread({
   const headOrAdmin = viewer.role !== "manager";
   const closed = conversation.status === "closed";
   const assignee = managers.find((m) => m.id === conversation.assigneeId);
+  // Newest client message: our earlier messages count as seen.
+  const lastInboundAt = messages.reduce((max, m) => (m.direction === "in" ? Math.max(max, Date.parse(m.createdAt)) : max), 0);
 
   // Auto-scroll to the newest message whenever the thread changes.
   const lastStatus = messages.at(-1)?.status;
@@ -223,11 +225,29 @@ export function MessageThread({
                         m.status === "failed" && "bg-destructive/10 text-foreground ring-1 ring-destructive/40",
                       )}
                     >
-                      <p className="break-words whitespace-pre-wrap">{m.body}</p>
+                      {m.isAuto && (
+                        <div className="mb-1 flex items-center gap-1 text-[11px] font-medium opacity-80">
+                          <Bot className="size-3" /> {t("message.auto")}
+                        </div>
+                      )}
+                      {m.attachment?.kind === "photo" && (
+                        <a href={`/api/telegram/file/${m.id}`} target="_blank" rel="noreferrer" className="mb-1 block">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- streamed from Telegram through our auth-checked route */}
+                          <img src={`/api/telegram/file/${m.id}`} alt={t("message.photo")} loading="lazy" className="max-h-64 rounded-lg object-cover" />
+                        </a>
+                      )}
+                      {m.attachment?.kind === "document" ? (
+                        <a href={`/api/telegram/file/${m.id}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 underline underline-offset-2">
+                          <Paperclip className="size-3.5 shrink-0" /> <span className="break-all">{m.body}</span>
+                        </a>
+                      ) : (
+                        !(m.attachment?.kind === "photo" && m.body.startsWith("📎")) && <p className="break-words whitespace-pre-wrap">{m.body}</p>
+                      )}
                       <div className={cn("mt-1 flex items-center justify-end gap-1 text-[11px]", out && m.status !== "failed" ? "text-primary-foreground/70" : "text-muted-foreground")}>
                         {format.dateTime(new Date(m.createdAt), { hour: "2-digit", minute: "2-digit" })}
                         {out && m.status === "pending" && <Clock className="size-3" aria-label={ts("pending")} />}
-                        {out && m.status === "sent" && (conversation.channel === "simulated" ? <Check className="size-3" aria-label={ts("sent")} /> : <CheckCheck className="size-3" aria-label={ts("sent")} />)}
+                        {/* Telegram's Bot API has no read receipts: two ticks only once the client wrote after this message. */}
+                        {out && m.status === "sent" && (Date.parse(m.createdAt) < lastInboundAt ? <CheckCheck className="size-3" aria-label={ts("seen")} /> : <Check className="size-3" aria-label={ts("sent")} />)}
                         {out && m.status === "failed" && (
                           <span className="flex items-center gap-1 text-destructive">
                             <AlertCircle className="size-3" />

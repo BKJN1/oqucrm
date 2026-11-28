@@ -7,6 +7,6 @@
   "paymentMethod": { "cash": "Cash", "card": "Card", "kaspi": "Kaspi", "transfer": "Bank transfer" },
   "channel": { "telegram": "Telegram", "web": "Web chat", "simulated": "Simulated" },
   "conversationStatus": { "open": "Open", "closed": "Closed" },
-  "messageStatus": { "received": "Received", "pending": "Sending", "sent": "Sent", "failed": "Failed" },
+  "messageStatus": { "received": "Received", "pending": "Sending", "sent": "Sent", "seen": "Seen: the client wrote after it", "failed": "Failed" },
   "language": { "en": "English", "ru": "Русский", "kk": "Қазақша" }
 }

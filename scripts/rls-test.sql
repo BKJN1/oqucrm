@@ -260,6 +260,66 @@ begin
     perform pg_temp.expect(true, 'anon cannot execute helper functions');
   end;
 
+  -- =========================================================== auto-reply, invoices, notifications
+  declare
+    v_inv uuid; v_pay uuid; v_win uuid;
+  begin
+    perform pg_temp.act(v_aliya);
+    begin
+      insert into public.auto_reply_windows (label, start_time, end_time) values ('x', '13:00', '14:00');
+      raise exception 'RLS TEST FAILED: manager created an auto-reply window';
+    exception when insufficient_privilege then
+      perform pg_temp.expect(true, 'manager cannot create auto-reply windows');
+    end;
+    update public.organizations set auto_reply_mode = 'always';
+    get diagnostics n = row_count;
+    perform pg_temp.expect(n = 0, 'manager cannot switch auto-reply mode');
+    begin
+      perform * from public.group_availability_for(v_org);
+      raise exception 'RLS TEST FAILED: user can call group_availability_for()';
+    exception when insufficient_privilege then
+      perform pg_temp.expect(true, 'group_availability_for() is server-only');
+    end;
+
+    perform pg_temp.act(v_admin);
+    insert into public.auto_reply_windows (label, start_time, end_time) values ('Lunch', '13:00', '14:00') returning id into v_win;
+    perform pg_temp.expect(v_win is not null, 'admin creates an auto-reply window');
+
+    -- Invoices follow contact visibility.
+    perform pg_temp.act(v_aliya);
+    begin
+      insert into public.invoices (contact_id, description, amount_kzt, created_by) values (v_dias_contact, 'x', 1000, v_aliya);
+      raise exception 'RLS TEST FAILED: manager billed another manager''s contact';
+    exception when insufficient_privilege then
+      perform pg_temp.expect(true, 'manager cannot bill a contact she cannot see');
+    end;
+    perform pg_temp.act(v_dias);
+    insert into public.invoices (contact_id, description, amount_kzt, created_by) values (v_dias_contact, 'Test', 1000, v_dias) returning id into v_inv;
+    perform pg_temp.act(v_aliya);
+    select count(*) into n from public.invoices where id = v_inv;
+    perform pg_temp.expect(n = 0, 'manager does not see invoices of other managers'' contacts');
+    perform pg_temp.act(v_dias);
+    v_pay := public.mark_invoice_paid(v_inv, 'kaspi');
+    select count(*) into n from public.payments where id = v_pay and amount_kzt = 1000;
+    perform pg_temp.expect(n = 1, 'paying an invoice records the payment');
+    begin
+      perform public.mark_invoice_paid(v_inv, 'kaspi');
+      raise exception 'RLS TEST FAILED: invoice paid twice';
+    exception when object_not_in_prerequisite_state then
+      perform pg_temp.expect(true, 'an invoice cannot be paid twice');
+    end;
+
+    -- Notifications: written by triggers only, each user sees only their own.
+    begin
+      insert into public.notifications (user_id, kind, title) values (v_dias, 'message', 'x');
+      raise exception 'RLS TEST FAILED: user inserted a notification';
+    exception when insufficient_privilege then
+      perform pg_temp.expect(true, 'users cannot write notifications directly');
+    end;
+    select count(*) into n from public.notifications where user_id <> v_dias;
+    perform pg_temp.expect(n = 0, 'a user sees only their own notifications');
+  end;
+
   perform pg_temp.act(v_admin);
   perform pg_temp.expect(true, 'done');
   execute 'reset role';

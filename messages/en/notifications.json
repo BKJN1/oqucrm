@@ -1,0 +1,19 @@
+{
+  "title": "Notifications",
+  "subtitle": "Messages and assignments addressed to you",
+  "markAllRead": "Mark all read",
+  "clearRead": "Clear read",
+  "viewAll": "View all notifications",
+  "open": "Open",
+  "delete": "Delete",
+  "empty": "No notifications",
+  "failed": "Could not update notifications",
+  "filter": { "all": "All", "unread": "Unread", "read": "Read" },
+  "kinds": {
+    "message": "New message from {title}",
+    "conversation_assigned": "Conversation with {title} assigned to you",
+    "deal_assigned": "Deal assigned to you: {title}",
+    "task_assigned": "Task assigned to you: {title}",
+    "invoice_paid": "Invoice paid: {title}"
+  }
+}
