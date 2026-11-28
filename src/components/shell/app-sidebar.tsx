@@ -5,6 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { AppRole } from "@/lib/auth";
 import { NAV_ITEMS } from "./nav-items";
+import { LogoMark } from "./logo";
 
 const SECTIONS = ["sectionWork", "sectionSchool", "sectionSystem"] as const;
 
@@ -16,7 +17,7 @@ export function AppSidebar({ role, onNavigate }: { role: AppRole; onNavigate?: (
   return (
     <nav className="flex h-full flex-col gap-4 p-3">
       <Link href="/dashboard" className="flex items-center gap-2 px-2 py-1" onClick={onNavigate}>
-        <div className="flex size-8 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">O</div>
+        <LogoMark className="size-9" />
         <div className="leading-tight">
           <div className="font-semibold">{tc("appName")}</div>
           <div className="text-xs text-muted-foreground">{tc("tagline")}</div>

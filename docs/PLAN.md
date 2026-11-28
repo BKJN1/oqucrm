@@ -56,6 +56,7 @@
   - облачные ключи лежат в `.env.cloud.local` (в git не попадает);
   - деплой делается командой `npx vercel@latest deploy --prod --yes`, автодеплоя из GitHub нет: у Vercel нет доступа к приватному репозиторию.
 - [x] **Telegram (2026-11-28):** бот @oqucrm_demo_bot, вебхук зарегистрирован с сайта (/admin/telegram). Пользователь проверил цепочку: Telegram → «Входящие» → ответ из CRM → Telegram.
+- [x] **Живой AI (2026-11-28):** `AI_DEMO_MODE=live`. По таблице `ai_insights` видно, что ответы идут от `claude-sonnet-5-5`, а метки и извлечение от `claude-haiku-5-5`, у всех status `ok`. Добавлен ответ про свободные места по живым данным (`group_availability()`).
 - [ ] Осталось:
   - реальный Telegram-бот (токен и публичный URL или туннель);
   - ключ Anthropic для режима live;

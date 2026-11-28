@@ -20,6 +20,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -146,6 +147,8 @@ export function MessageThread({
           <DropdownMenuContent align="end" className="w-56">
             {headOrAdmin && (
               <>
+                {/* Base UI: a menu label must live inside a group, otherwise the whole page crashes. */}
+                <DropdownMenuGroup>
                 <DropdownMenuLabel>{t("thread.assignTo")}</DropdownMenuLabel>
                 {managers.map((m) => (
                   <DropdownMenuItem
@@ -163,6 +166,7 @@ export function MessageThread({
                     {t("thread.unassign")}
                   </DropdownMenuItem>
                 )}
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
               </>
             )}

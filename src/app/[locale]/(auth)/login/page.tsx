@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LocaleSwitcher } from "@/components/shell/locale-switcher";
 import { Link } from "@/i18n/navigation";
+import { LogoMark } from "@/components/shell/logo";
 import { LoginForm } from "./login-form";
 
 export default async function LoginPage({ params }: PageProps<"/[locale]/login">) {
@@ -16,9 +17,7 @@ export default async function LoginPage({ params }: PageProps<"/[locale]/login">
       </div>
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-primary text-lg font-bold text-primary-foreground">
-            O
-          </div>
+          <LogoMark className="mb-2 size-11" />
           <CardTitle>{t("loginTitle")}</CardTitle>
           <CardDescription>{t("loginSubtitle")}</CardDescription>
         </CardHeader>
