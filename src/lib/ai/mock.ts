@@ -1,5 +1,6 @@
 import { addDays } from "./dates";
 import type { ChatMsg, ContactFacts, CourseRef, ExtractOutput, Lang, LeadOutput, NlqOutput, QueryId, SummaryOutput } from "./schemas";
+import type { GroupSeats } from "./context";
 
 /**
  * Deterministic offline "AI". Used when there is no ANTHROPIC_API_KEY, when AI_DEMO_MODE=mock,
@@ -22,6 +23,8 @@ const RX = {
   pay: /оплат|купить|заплат|pay|buy|төле|сатып/i,
   complaint: /жалоб|недовол|ужас|плохо|complain|terrible|шағым|жаман/i,
   cold: /дорого|подумаю|потом|не нужно|не актуально|not interested|too expensive|maybe later|қымбат|ойланамын|кейін/i,
+  // "мест" only at a word start (места / место), so "вместе" does not match.
+  seats: /(^|[^а-яё])мест|свободн|осталось|набор|орын|seat|place|spot|availab|vacanc/i,
 };
 
 function detectIntent(text: string): LeadOutput["intent"] {
@@ -62,8 +65,41 @@ export const FALLBACK_REPLY: Record<Lang, string> = {
   en: "Hello! Thank you for getting in touch. Could you tell us your child's age and which subject you are interested in? We will explain everything and suggest a convenient time.",
 };
 
-export function mockReply(lang: Lang, messages: ChatMsg[], courses: CourseRef[]): string {
-  const intent = detectIntent(lastInbound(messages));
+/** Answer "are there free places?" from the live group_availability() numbers. */
+function seatsReply(lang: Lang, text: string, courses: CourseRef[], groups: GroupSeats[]): string {
+  const course = mentionedCourse(text, courses);
+  const relevant = (course ? groups.filter((g) => g.course_id === course.id) : groups).slice(0, 3);
+  const L = {
+    ru: {
+      hi: "Здравствуйте! ",
+      line: (g: GroupSeats) =>
+        `«${g.group_name}»${g.schedule ? ` (${g.schedule})` : ""}: ${g.free_seats > 0 ? `свободных мест — ${g.free_seats}` : "мест нет, можем записать в лист ожидания"}`,
+      none: course ? `Сейчас по курсу «${course.name}» нет открытых групп, но мы можем записать вас в лист ожидания. ` : "Сейчас нет открытых групп. ",
+      ask: "Записать вас на бесплатное пробное занятие?",
+    },
+    kk: {
+      hi: "Сәлеметсіз бе! ",
+      line: (g: GroupSeats) =>
+        `«${g.group_name}»${g.schedule ? ` (${g.schedule})` : ""}: ${g.free_seats > 0 ? `бос орын — ${g.free_seats}` : "бос орын жоқ, күту тізіміне жаза аламыз"}`,
+      none: course ? `Қазір «${course.name}» курсы бойынша ашық топ жоқ, бірақ күту тізіміне жаза аламыз. ` : "Қазір ашық топтар жоқ. ",
+      ask: "Сізді тегін сынақ сабаққа жазайық па?",
+    },
+    en: {
+      hi: "Hello! ",
+      line: (g: GroupSeats) =>
+        `"${g.group_name}"${g.schedule ? ` (${g.schedule})` : ""}: ${g.free_seats > 0 ? `${g.free_seats} free seat${g.free_seats === 1 ? "" : "s"}` : "full, we can add you to the waiting list"}`,
+      none: course ? `There are no open groups for "${course.name}" right now, but we can add you to the waiting list. ` : "There are no open groups right now. ",
+      ask: "Shall we book you a free trial lesson?",
+    },
+  }[lang];
+  if (!relevant.length) return L.hi + L.none + L.ask;
+  return `${L.hi}${relevant.map(L.line).join("; ")}. ${L.ask}`;
+}
+
+export function mockReply(lang: Lang, messages: ChatMsg[], courses: CourseRef[], groups: GroupSeats[] = []): string {
+  const last = lastInbound(messages);
+  if (RX.seats.test(last)) return seatsReply(lang, clientText(messages), courses, groups);
+  const intent = detectIntent(last);
   const course = mentionedCourse(clientText(messages), courses) ?? courses[0] ?? null;
   const T = {
     ru: {

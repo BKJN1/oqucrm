@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { aiMode, aiStructured, aiTextStream, effectiveModel, fastModel, replyModel } from "./client";
-import { courseLines, loadContactChat, loadContactFacts, loadConversation, loadOrgContext } from "./context";
+import { courseLines, loadContactChat, loadContactFacts, loadConversation, loadOrgContext, seatLines } from "./context";
 import { addDays, isIsoDate, todayAlmaty } from "./dates";
 import { AiError, assertQuota, findCached, sha256, storeInsight, withInsight, type Db } from "./insights";
 import { FALLBACK_REPLY, finishExtract, mockExtract, mockLead, mockNlq, mockReply, mockSummary } from "./mock";
@@ -37,14 +37,15 @@ export async function suggestReply(db: Db, orgId: string, input: { conversationI
   const system = [
     "You are an assistant for the manager of an education center in Kazakhstan. Draft ONE reply the manager can send to the client.",
     `Write the reply in ${LANG_NAMES[ctx.lang]}. Be warm, concrete and short (max 70 words). Plain text only, no markdown, no greeting more than once.`,
-    "Use only facts from the center profile and course list below. Never invent prices, discounts, addresses or schedules; if unknown, ask or say the manager will clarify.",
+    "Use only facts from the center profile, course list and group list below. Never invent prices, discounts, addresses or schedules; if unknown, ask or say the manager will clarify.",
+    "Free seats: the group list is LIVE data from the database. Mention seats only if the client asks about free places, availability or joining a group. Then quote the exact numbers for the relevant course; if a group has 0 free seats, say it is full and offer another group of the same course or the waiting list. Never invent a number.",
     "End with one clear next step or question (e.g. child's age, convenient day for a trial lesson).",
-    `Center: ${org.name}\nProfile: ${org.aiProfile || "(not provided)"}\nCourses:\n${courseLines(org.courses)}`,
+    `Center: ${org.name}\nProfile: ${org.aiProfile || "(not provided)"}\nCourses:\n${courseLines(org.courses)}\nGroups (live, free seats right now):\n${seatLines(org.groups)}`,
     INJECTION_RULES,
   ].join("\n\n");
   const user = `${buildTranscript(ctx.messages)}\n\nWrite the manager's next reply to the client.`;
 
-  const gen = aiTextStream({ model, system, user, mockText: mockReply(ctx.lang, ctx.messages, org.courses) });
+  const gen = aiTextStream({ model, system, user, mockText: mockReply(ctx.lang, ctx.messages, org.courses, org.groups) });
   const fallbackResponse = async () => {
     const text = FALLBACK_REPLY[ctx.lang];
     const createdAt = await storeInsight(db, ref, { model, parts, output: { text }, status: "fallback" });

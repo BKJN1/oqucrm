@@ -49,6 +49,13 @@
   - перетаскивание в kanban сохраняется в БД;
   - поиск по кириллице.
 - [ ] Идут параллельно: аудит i18n (скрипт `npm run i18n:check`), ревью безопасности и тест RLS.
+- [x] **Деплой (2026-11-28):**
+  - сайт https://oqu-crm-gold.vercel.app (Vercel, регион fra1);
+  - база Supabase Cloud, проект `oqucrm` (ref `rblktwifrlcswqquyhzr`, eu-central-1, бесплатный план);
+  - применены все 10 миграций, залиты демо-данные;
+  - облачные ключи лежат в `.env.cloud.local` (в git не попадает);
+  - деплой делается командой `npx vercel@latest deploy --prod --yes`, автодеплоя из GitHub нет: у Vercel нет доступа к приватному репозиторию.
+- [x] **Telegram (2026-11-28):** бот @oqucrm_demo_bot, вебхук зарегистрирован с сайта (/admin/telegram). Пользователь проверил цепочку: Telegram → «Входящие» → ответ из CRM → Telegram.
 - [ ] Осталось:
   - реальный Telegram-бот (токен и публичный URL или туннель);
   - ключ Anthropic для режима live;

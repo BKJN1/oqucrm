@@ -48,23 +48,50 @@ export async function loadConversation(db: Db, conversationId: string): Promise<
   return { conversationId, contact, messages, lastId: messages.at(-1)?.id ?? null, lang: detectLang(contact.language_code, messages) };
 }
 
+/** Live seat availability of one active group (from the `group_availability()` SQL function). */
+export type GroupSeats = {
+  group_id: string;
+  group_name: string;
+  course_id: string;
+  course_name: string;
+  schedule: string | null;
+  teacher_name: string | null;
+  start_date: string | null;
+  capacity: number;
+  enrolled: number;
+  free_seats: number;
+};
+
 export async function loadOrgContext(db: Db, orgId: string) {
-  const [{ data: org }, { data: courses }] = await Promise.all([
+  const [{ data: org }, { data: courses }, { data: seats }] = await Promise.all([
     db.from("organizations").select("name, ai_profile").eq("id", orgId).maybeSingle(),
     db.from("courses").select("id, name, price_kzt, level").eq("is_active", true).order("name"),
+    // Counted in the database at request time, so the AI always gets fresh numbers.
+    db.rpc("group_availability"),
   ]);
   const list = (courses ?? []) as CourseRef[];
+  const groups = (seats ?? []) as GroupSeats[];
   return {
     name: (org?.name as string | undefined) ?? "",
     aiProfile: (org?.ai_profile as string | null | undefined) ?? "",
     courses: list,
-    /** short digest used in cache keys: changing the profile or prices invalidates cached replies */
-    digest: sha256(JSON.stringify([org?.ai_profile ?? "", list])).slice(0, 16),
+    groups,
+    /** short digest used in cache keys: changing the profile, prices or free seats invalidates cached replies */
+    digest: sha256(JSON.stringify([org?.ai_profile ?? "", list, groups.map((g) => [g.group_id, g.free_seats])])).slice(0, 16),
   };
 }
 
 export const courseLines = (courses: CourseRef[], withIds = false) =>
   courses.map((c) => `- ${c.name} - ${c.price_kzt} KZT/month${withIds ? ` (id: ${c.id})` : ""}`).join("\n") || "(no courses)";
+
+/** One line per group for the prompt: "- IELTS 6.5 (course IELTS Preparation), Sat 10:00, starts 2026-12-01: 3 of 12 seats free". */
+export const seatLines = (groups: GroupSeats[]) =>
+  groups
+    .map((g) => {
+      const when = [g.schedule, g.start_date ? `starts ${g.start_date}` : null].filter(Boolean).join(", ");
+      return `- ${g.group_name} (course ${g.course_name})${when ? `, ${when}` : ""}: ${g.free_seats} of ${g.capacity} seats free`;
+    })
+    .join("\n") || "(no active groups)";
 
 /** Last 15 messages across all conversations of a contact (for the contact summary). */
 export async function loadContactChat(db: Db, contactId: string) {
