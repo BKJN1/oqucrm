@@ -32,6 +32,9 @@ const SAME_RU_KK_KEYS = new Set<string>([
   "common.phone", "common.profile", "contacts.groupsTab.course", "contacts.tag", "deals.course", "enums.channel.web",
   "enums.contactStatus.lead", "enums.paymentMethod.card", "enums.role.manager", "enums.source.website", "groups.course",
   "inbox.admin.bot", "inbox.admin.webhook", "inbox.contact.phone", "settings.profile",
+  "deals.sort.keys.contact", "deals.sort.keys.course", "search.pageSynonyms.settings",
+  // Weekday abbreviation: Wednesday (Сәрсенбі) is "Ср" in Kazakh too; the other six abbreviations already differ.
+  "admin.autoReply.days.3",
   // Language names are shown in their own language (endonyms):
   "enums.language.kk", "enums.language.ru",
 ]);

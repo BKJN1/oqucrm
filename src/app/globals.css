@@ -128,3 +128,17 @@
     @apply font-sans;
   }
 }
+/* Theme switch: the new theme is revealed as a circle (see theme-switcher.tsx) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* The old screen stays underneath; the new one starts as an empty circle so it never covers it for a frame */
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+  clip-path: circle(0px at 50% 50%);
+}

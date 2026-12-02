@@ -1,0 +1,28 @@
+<section id="architecture" style="gap:32px">
+<p class="eyebrow">ARCHITECTURE</p>
+<h2 style="width:1600px">One web app, one database, two external services</h2>
+<!-- host 1664x480. Left boxes 0..420 (y40..200, y320..480 → mids 120,400). Middle 622..1042 y0..480. Right 1244..1664. -->
+<div style="position:relative; width:1664px; height:480px">
+<div style="position:absolute; left:0px; top:40px; width:420px; height:160px; box-sizing:border-box; background:#ffffff; border:2px solid #dcdcd4; border-radius:16px; padding:22px 26px; display:flex; flex-direction:column; gap:6px"><h3 style="font-size:30px">Staff in the browser</h3><p class="small">Manager, Head, Admin · EN / RU / KK</p></div>
+<div style="position:absolute; left:0px; top:320px; width:420px; height:160px; box-sizing:border-box; background:#ffffff; border:2px solid #dcdcd4; border-radius:16px; padding:22px 26px; display:flex; flex-direction:column; gap:6px"><h3 style="font-size:30px">Client in Telegram</h3><p class="small">@oqucrm_demo_bot</p></div>
+<div style="position:absolute; left:622px; top:0px; width:420px; height:480px; box-sizing:border-box; background:#18181b; border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:12px"><h3 style="font-size:30px; color:#f4f4f0">Next.js 16 app</h3><p style="font-size:24px; color:#b9b9b2">Vercel, Frankfurt (fra1)</p><p style="font-size:24px; color:#f4f4f0">105 server actions</p><p style="font-size:24px; color:#f4f4f0">Telegram webhook</p><p style="font-size:24px; color:#f4f4f0">AI and search routes</p><p style="font-size:24px; color:#f4f4f0">Proxy: login + locale</p></div>
+<div style="position:absolute; left:1244px; top:40px; width:420px; height:160px; box-sizing:border-box; background:#ffffff; border:2px solid #dcdcd4; border-radius:16px; padding:22px 26px; display:flex; flex-direction:column; gap:6px"><h3 style="font-size:30px">Supabase Postgres</h3><p class="small">23 tables · RLS · Realtime</p></div>
+<div style="position:absolute; left:1244px; top:320px; width:420px; height:160px; box-sizing:border-box; background:#ffffff; border:2px solid #dcdcd4; border-radius:16px; padding:22px 26px; display:flex; flex-direction:column; gap:6px"><h3 style="font-size:30px">Claude API</h3><p class="small">Haiku + Sonnet, cached</p></div>
+<x-connector x1="420" y1="120" x2="622" y2="120" head="both" style="color:#52525b; border-width:3px"></x-connector>
+<x-connector x1="420" y1="400" x2="622" y2="400" head="both" style="color:#52525b; border-width:3px"></x-connector>
+<x-connector x1="1042" y1="120" x2="1244" y2="120" head="both" style="color:#52525b; border-width:3px"></x-connector>
+<x-connector x1="1042" y1="400" x2="1244" y2="400" head="end" style="color:#52525b; border-width:3px"></x-connector>
+<p style="position:absolute; left:436px; top:70px; width:170px; font-size:24px; color:#52525b; text-align:center">HTTPS</p>
+<p style="position:absolute; left:436px; top:350px; width:170px; font-size:24px; color:#52525b; text-align:center">Webhook</p>
+<p style="position:absolute; left:1058px; top:70px; width:170px; font-size:24px; color:#52525b; text-align:center">SQL + RLS</p>
+<p style="position:absolute; left:1058px; top:350px; width:170px; font-size:24px; color:#52525b; text-align:center">Prompt</p>
+</div>
+<div class="row" style="gap:14px; margin-top:auto">
+<p class="pill">next-intl: EN · RU · KK</p>
+<p class="pill">shadcn/ui + Tailwind 4</p>
+<p class="pill">pg_trgm search</p>
+<p class="pill">Realtime inbox</p>
+<p class="pill">AI cache, 60 calls / hour</p>
+</div>
+<aside>Everything secret runs on the server: the Telegram webhook, the AI calls and the database secret key never reach the browser. The app and the database are both in Frankfurt, so there is no cross-ocean hop between them. The browser talks to Supabase under the user’s own session, so RLS applies; the secret key is used only by the Telegram webhook and the user admin. There is also a local copy of Supabase in Docker as a fallback if the internet fails.</aside>
+</section>

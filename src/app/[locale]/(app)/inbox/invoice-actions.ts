@@ -164,7 +164,7 @@ export async function cancelInvoice(input: { invoiceId: string; notifyClient?: b
     const db = await createClient();
     const inv = await loadInvoice(db, v.invoiceId);
     if (inv.status !== "pending") throw Object.assign(new Error("not pending"), { code: "55000" });
-    must(await db.from("invoices").update({ status: "cancelled", cancelled_at: new Date().toISOString() }).eq("id", v.invoiceId).select("id").single());
+    must(await db.from("invoices").update({ status: "cancelled", cancelled_at: new Date().toISOString() }).eq("id", v.invoiceId).eq("status", "pending").select("id").single());
     if (v.notifyClient && inv.conversation_id) {
       const t = await getTranslations({ locale: langOf(inv), namespace: "inbox.invoice.client" });
       await postToChat(db, user.id, inv.conversation_id, t("cancelled", { number: inv.number }));

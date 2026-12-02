@@ -31,6 +31,7 @@ declare
   v_total_deals int; v_aliya_deals int; v_total_contacts int;
   v_dias_deal uuid; v_dias_contact uuid; v_aliya_contact uuid; v_aliya_deal uuid;
   v_stage uuid; v_member_group uuid; v_member_contact uuid;
+  v_total_pay int; v_aliya_pay int;
   n int;
 begin
   -- ---- fixtures (as superuser) ----
@@ -51,6 +52,8 @@ begin
   select id into v_aliya_deal    from public.deals    where owner_id = v_aliya limit 1;
   select id into v_dias_contact  from public.contacts where owner_id = v_dias  limit 1;
   select id into v_aliya_contact from public.contacts where owner_id = v_aliya limit 1;
+  select count(*) into v_total_pay from public.payments where org_id = v_org;
+  select count(*) into v_aliya_pay from public.payments p join public.contacts c on c.id = p.contact_id where c.owner_id = v_aliya;
   select id into v_stage from public.pipeline_stages where org_id = v_org limit 1;
   select group_id, contact_id into v_member_group, v_member_contact from public.group_members limit 1;
   perform pg_temp.expect(v_aliya_deals > 0 and v_dias_deal is not null and v_dias_contact is not null, 'fixtures present');
@@ -163,6 +166,11 @@ begin
     perform pg_temp.expect(true, 'manager cannot record payments for invisible contacts');
   end;
 
+  select count(*) into n from public.payments;
+  perform pg_temp.expect(n = v_aliya_pay and n < v_total_pay, 'manager sees only payments of own contacts');
+  perform pg_temp.expect((public.dashboard_stats(current_date - 3650, current_date)->>'revenue')::int
+    = (select coalesce(sum(amount_kzt), 0) from public.payments), 'manager dashboard revenue counts only own payments');
+
   if v_member_group is not null then
     update public.group_members set lessons_left = 999 where group_id = v_member_group and contact_id = v_member_contact;
     get diagnostics n = row_count;
@@ -179,6 +187,8 @@ begin
   perform pg_temp.act(v_dias);
   select count(*) into n from public.deals where id = v_aliya_deal;
   perform pg_temp.expect(n = 0, 'second manager cannot see the first manager''s deal');
+  select count(*) into n from public.payments where contact_id = v_aliya_contact;
+  perform pg_temp.expect(n = 0, 'second manager cannot see payments of the first manager''s contacts');
 
   -- =========================================================== head
   perform pg_temp.act(v_head);
@@ -186,6 +196,8 @@ begin
   perform pg_temp.expect(n = v_total_deals, 'head sees all deals in the organization');
   select count(*) into n from public.contacts;
   perform pg_temp.expect(n = v_total_contacts, 'head sees all contacts in the organization');
+  select count(*) into n from public.payments;
+  perform pg_temp.expect(n = v_total_pay, 'head sees all payments in the organization');
   select count(*) into n from public.audit_log;
   perform pg_temp.expect(n = 0, 'head cannot read audit_log');
 
@@ -307,6 +319,53 @@ begin
       raise exception 'RLS TEST FAILED: invoice paid twice';
     exception when object_not_in_prerequisite_state then
       perform pg_temp.expect(true, 'an invoice cannot be paid twice');
+    end;
+
+    -- Invoice integrity (guard trigger): final state, fixed details, same-tenant links.
+    begin
+      update public.invoices set status = 'cancelled', cancelled_at = now() where id = v_inv;
+      raise exception 'RLS TEST FAILED: a paid invoice was cancelled';
+    exception when object_not_in_prerequisite_state then
+      perform pg_temp.expect(true, 'a paid invoice cannot be cancelled');
+    end;
+    begin
+      update public.invoices set amount_kzt = 1 where id = v_inv;
+      raise exception 'RLS TEST FAILED: invoice amount changed';
+    exception when check_violation then
+      perform pg_temp.expect(true, 'invoice amount cannot be changed');
+    end;
+    declare
+      v_inv2 uuid; v_other_deal uuid;
+    begin
+      insert into public.invoices (contact_id, description, amount_kzt, created_by) values (v_dias_contact, 'Second', 500, v_dias) returning id into v_inv2;
+      begin
+        update public.invoices set status = 'paid', method = 'kaspi', paid_at = now() where id = v_inv2;
+        raise exception 'RLS TEST FAILED: invoice marked paid without a payment';
+      exception when check_violation then
+        perform pg_temp.expect(true, 'an invoice cannot be marked paid without a payment');
+      end;
+      begin
+        update public.invoices set status = 'paid', method = 'kaspi', paid_at = now(), payment_id = v_pay where id = v_inv2;
+        raise exception 'RLS TEST FAILED: invoice linked to a foreign payment';
+      exception when check_violation then
+        perform pg_temp.expect(true, 'a paid invoice needs a payment with the same client and amount');
+      end;
+      update public.invoices set status = 'cancelled', cancelled_at = now() where id = v_inv2;
+      perform pg_temp.expect(true, 'a pending invoice can be cancelled');
+      begin
+        update public.invoices set status = 'pending', cancelled_at = null where id = v_inv2;
+        raise exception 'RLS TEST FAILED: cancelled invoice reopened';
+      exception when object_not_in_prerequisite_state then
+        perform pg_temp.expect(true, 'a cancelled invoice cannot be reopened');
+      end;
+      select d.id into v_other_deal from public.deals d where d.contact_id <> v_dias_contact and d.owner_id = v_dias limit 1;
+      perform pg_temp.expect(v_other_deal is not null, 'fixture: another deal of the same manager exists');
+      begin
+        insert into public.invoices (contact_id, deal_id, description, amount_kzt, created_by) values (v_dias_contact, v_other_deal, 'Bad', 500, v_dias);
+        raise exception 'RLS TEST FAILED: invoice created with another client deal';
+      exception when check_violation then
+        perform pg_temp.expect(true, 'an invoice cannot reference a deal of another client');
+      end;
     end;
 
     -- Notifications: written by triggers only, each user sees only their own.
