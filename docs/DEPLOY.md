@@ -1,8 +1,36 @@
 # Деплой OquCRM: Supabase Cloud + GitHub + Vercel + Telegram + AI
 
-Пошаговая инструкция для защиты. Нужны аккаунты Supabase, Vercel и GitHub. Все команды — для PowerShell в папке проекта `C:\Users\RBk\Downloads\crm-final`.
+Пошаговая инструкция для защиты. Нужны аккаунты Supabase, Vercel и GitHub. Все команды — для PowerShell в папке проекта `C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\crm-final`.
 
 **Важно про секреты.** Ключи (secret key, bot token, API key) не коммитим в GitHub и не вставляем в этот файл и в чаты. Они живут только в `.env.local` (локально) и в Environment Variables Vercel (в деплое). `.env*` уже есть в `.gitignore` (проверено), и `.env.local` не попадал в коммиты.
+
+## Текущее состояние (2 декабря 2026)
+
+Шаги 1–7 уже выполнены. Инструкция нужна, чтобы повторить развёртывание с нуля или понять, как оно устроено.
+
+| Что | Где |
+|---|---|
+| Сайт | https://oqu-crm-gold.vercel.app (Vercel, регион fra1) |
+| База | Supabase Cloud, проект `oqucrm`, регион Frankfurt (eu-central-1) |
+| Код | приватный репозиторий GitHub `BKJN1/oqucrm`, ветка `main` |
+| Облачные ключи | `.env.cloud.local` в папке проекта (не в git) |
+
+**Как выкладывать изменения.** Vercel не подключён к GitHub, поэтому push в GitHub сайт не обновляет. Порядок:
+
+```powershell
+cd C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\crm-final
+npx supabase db push --remote -p <пароль базы>   # только если есть новые миграции; пароль: SUPABASE_DB_PASSWORD в .env.local
+npx vercel@latest deploy --prod --yes
+git push origin main            # сохранить код в GitHub
+```
+
+Сначала миграции, потом код: новый код может обращаться к новым таблицам и колонкам.
+
+**После выкладки счетов и автоответа** админ настраивает на живом сайте:
+- Админ-панель → Организация → «Реквизиты для оплаты» (иначе в счёте клиенту не будет реквизитов);
+- Админ-панель → AI-автоответ → режим (по умолчанию «Выключен»).
+
+---
 
 Схема: браузер → Vercel (Next.js, регион fra1) → Supabase Cloud (регион Frankfurt, eu-central-1). Telegram шлёт вебхук на `https://<проект>.vercel.app/api/telegram/webhook`.
 
@@ -25,12 +53,12 @@
 
 ## 2. Залить схему в облако
 
-Проект использует миграции из `supabase/migrations/` (9 файлов, от `20261127000001_core.sql` до `20261127008000_security.sql`). Команда `db push` применяет их по порядку.
+Проект использует миграции из `supabase/migrations/` (15 файлов, от `20261127000001_core.sql` до `20261128000005_invoices.sql`). Команда `db push` применяет их по порядку.
 
 Из папки проекта:
 
 ```powershell
-cd C:\Users\RBk\Downloads\crm-final
+cd C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\crm-final
 npx supabase login
 npx supabase link --project-ref <ref>
 npx supabase db push
@@ -40,7 +68,7 @@ npx supabase db push
 - `link` спросит Database password, который задали в шаге 1.
 - `db push` покажет список миграций и попросит подтверждение (`Y`).
 
-Realtime-публикация создаётся миграцией `20261127000001_core.sql` (строка `alter publication supabase_realtime add table public.messages, public.conversations, public.deals`). Отдельно ничего включать не нужно. Проверить в Supabase: **Database → Publications → supabase_realtime** должна содержать `messages`, `conversations`, `deals` (проверить).
+Realtime-публикацию заполняют сами миграции: `messages`, `conversations` и `deals` (миграция core), `notifications` и `invoices` (более поздние миграции). Отдельно ничего включать не нужно. Проверить в Supabase: **Database → Publications → supabase_realtime** должна содержать эти 5 таблиц.
 
 Проверка: **Table Editor** показывает таблицы `organizations`, `contacts`, `deals` и т. д. Если таблиц нет — `db push` не прошёл, смотреть вывод ошибки (проверить).
 
@@ -56,7 +84,7 @@ Realtime-публикация создаётся миграцией `20261127000
 Чтобы он работал с облаком, задаём переменные окружения в текущей сессии PowerShell. Переменные из командной строки имеют приоритет над `.env.local` (Node не перезаписывает уже заданные переменные — проверено 2026-11-27 на Node 24.13: `process.loadEnvFile` оставил значение из PowerShell).
 
 ```powershell
-cd C:\Users\RBk\Downloads\crm-final
+cd C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\crm-final
 $env:NEXT_PUBLIC_SUPABASE_URL = "https://<ref>.supabase.co"
 $env:SUPABASE_SECRET_KEY = "<ваш secret key>"
 npm run seed
@@ -96,10 +124,10 @@ Remove-Item Env:NEXT_PUBLIC_SUPABASE_URL
 
 ### 5.1. Приватный репозиторий GitHub
 
-Проект сейчас не git-репозиторий. Создаём:
+Уже сделано: репозиторий `BKJN1/oqucrm`. Команды ниже нужны только для развёртывания с нуля в новый репозиторий:
 
 ```powershell
-cd C:\Users\RBk\Downloads\crm-final
+cd C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\crm-final
 git init
 git add .
 git status
@@ -113,7 +141,9 @@ gh repo create oqu-crm --private --source=. --remote=origin --push
 
 ### 5.2. Импорт в Vercel
 
-1. vercel.com → **Add New… → Project** → выбрать репозиторий `oqu-crm` (Import). Vercel должен подключиться к GitHub (разрешить доступ к приватному репозиторию).
+Сейчас сайт выложен командой `npx vercel@latest deploy --prod` без связи с GitHub. Импорт через GitHub ниже — альтернатива: тогда каждый push в `main` будет выкладывать сайт автоматически.
+
+1. vercel.com → **Add New… → Project** → выбрать репозиторий (Import). Vercel должен подключиться к GitHub (разрешить доступ к приватному репозиторию).
 2. Framework Preset: **Next.js** (определится сам). Root Directory: корень.
 3. **Environment Variables** — добавить **все** переменные ниже до первого деплоя (или позже, но тогда будет редеплой):
 
@@ -135,7 +165,7 @@ gh repo create oqu-crm --private --source=. --remote=origin --push
 
 4. **Region функций.** Vercel по умолчанию разворачивает функции в `iad1` (Вашингтон), это далеко от Supabase во Франкфурте (лишние ~100 мс на каждый запрос). Меняем на Frankfurt:
    - Project → **Settings → Functions → Function Region** → выбрать **Frankfurt, Germany (fra1)**. Сохранить (проверить, что опция доступна на Hobby-плане).
-   - Если настройки нет: в `vercel.json` добавить `"regions": ["fra1"]` — это изменение файла, его нужно сделать отдельным коммитом (проверить, что это разрешено правилами проекта).
+   - В `vercel.json` уже стоит `"regions": ["fra1"]`, поэтому регион задан и без этой настройки.
 5. **Deploy.** Дождаться статуса Ready. Скопировать адрес `https://<проект>.vercel.app`.
 6. Вернуться в Supabase (шаг 4) и вписать этот адрес в **Site URL** и **Redirect URLs**.
 7. Открыть адрес, войти как `admin@oqu.kz` / `demo1234`. Если вход не работает — проверить Site URL и переменные (проверить).
@@ -214,14 +244,14 @@ gh repo create oqu-crm --private --source=. --remote=origin --push
 
 **План Б: `npm run reset` локально.** Если облако недоступно, локальная база пересоздаётся командой:
 ```powershell
-cd C:\Users\RBk\Downloads\crm-final
+cd C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\crm-final
 npm run reset
 ```
 Требует запущенного Docker Desktop и локального стека Supabase (`npx supabase start`). Команда выполняет `supabase db reset` и затем `tsx scripts/seed.ts`, который читает `.env.local` с локальными ключами (проверить, что `.env.local` содержит локальные значения, а не облачные).
 
 **Запуск полностью без интернета:**
 ```powershell
-cd C:\Users\RBk\Downloads\crm-final
+cd C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\crm-final
 npx supabase start
 ```
 В `.env.local` выставить `AI_DEMO_MODE=mock` (или оставить `ANTHROPIC_API_KEY` пустым). Затем:
