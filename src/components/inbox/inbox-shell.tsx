@@ -175,18 +175,21 @@ export function InboxShell(props: {
   const panel = selected ? <ContactPanel conversation={selected} contact={contact} deals={deals} invoices={invoices} groups={groups} /> : null;
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Radio className="size-3.5 text-emerald-500" /> {t("live")}
-        </span>
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Radio className="size-3.5 text-emerald-500" /> {t("live")}
+          </span>
+        </div>
         <div className="flex items-center gap-2">
           <StartDialog contacts={startable} onStarted={openConversation} />
           {canSimulate && <SimulateDialog onDone={(id) => id && openConversation(id)} />}
         </div>
       </div>
 
-      <div className="grid h-[calc(100dvh-14rem)] min-h-[28rem] overflow-hidden rounded-xl border bg-background lg:grid-cols-[20rem_1fr] xl:grid-cols-[20rem_1fr_20rem]">
+      <div className="grid h-[calc(100dvh-9.5rem)] min-h-[28rem] overflow-hidden rounded-xl border bg-background lg:grid-cols-[20rem_1fr] xl:grid-cols-[20rem_1fr_20rem]">
         <div className={`${selected ? "hidden lg:flex" : "flex"} min-h-0 flex-col border-r`}>
           <ConversationList conversations={conversations} selectedId={selectedId} viewer={viewer} onSelect={openConversation} />
         </div>

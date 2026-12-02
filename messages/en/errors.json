@@ -11,5 +11,8 @@
   "mustBePositive": "Must be a positive number",
   "aiUnavailable": "AI is unavailable right now",
   "telegramNotStarted": "The client hasn't started the bot yet",
+  "fileEmpty": "Choose a file first",
+  "fileTooLarge": "The file is larger than 4 MB",
+  "fileRetry": "Attach the file again to resend it",
   "selfAction": "You cannot do this to your own account"
 }

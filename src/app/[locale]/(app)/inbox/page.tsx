@@ -1,8 +1,7 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { requireUser, isHeadOrAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { simulateEnabled } from "@/lib/telegram/simulate";
-import { PageHeader } from "@/components/shell/page-header";
 import { InboxShell } from "@/components/inbox/inbox-shell";
 import type {
   ContactInfo,
@@ -45,7 +44,6 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
   const rawC = Array.isArray(sp.c) ? sp.c[0] : sp.c;
   const selectedId = rawC && /^[0-9a-f-]{36}$/i.test(rawC) ? rawC : null;
 
-  const t = await getTranslations("inbox");
   const supabase = await createClient();
   const headOrAdmin = isHeadOrAdmin(user);
 
@@ -159,7 +157,6 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("description")} />
       <InboxShell
         viewer={{ id: user.id, role: user.role }}
         conversations={conversations}

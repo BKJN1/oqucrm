@@ -102,6 +102,40 @@ export async function sendMessage(chatId: number, text: string): Promise<SendRes
   return last;
 }
 
+export type SendFileResult =
+  | { ok: true; messageId: number; fileId: string }
+  | { ok: false; error: string };
+
+/**
+ * Uploads a photo or a document to a chat (multipart). Telegram keeps the file; we store only the returned file_id,
+ * so our own /api/telegram/file route can show it later exactly like a file the client sent.
+ */
+export async function sendFile(chatId: number, file: File, kind: "photo" | "document", caption?: string): Promise<SendFileResult> {
+  const token = getBotToken();
+  if (!token) return { ok: false, error: "TELEGRAM_BOT_TOKEN is not set" };
+  const form = new FormData();
+  form.set("chat_id", String(chatId));
+  if (caption) form.set("caption", caption.slice(0, 1024));
+  form.set(kind, file, file.name);
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/${kind === "photo" ? "sendPhoto" : "sendDocument"}`, {
+      method: "POST",
+      body: form,
+      cache: "no-store",
+    });
+    const json = (await res.json()) as TgResponse<{ message_id: number; photo?: { file_id: string }[]; document?: { file_id: string } }>;
+    if (json.ok && json.result) {
+      const fileId = kind === "photo" ? json.result.photo?.at(-1)?.file_id : json.result.document?.file_id;
+      if (fileId) return { ok: true, messageId: json.result.message_id, fileId };
+      return { ok: false, error: "Telegram returned no file id" };
+    }
+    if ((json.error_code ?? res.status) === 403) return { ok: false, error: "telegramNotStarted" };
+    return { ok: false, error: json.description ?? "Unknown Telegram error" };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Network error" };
+  }
+}
+
 export const getMe = () => call<TgUser>("getMe");
 export const getWebhookInfo = () => call<TgWebhookInfo>("getWebhookInfo");
 export const deleteWebhook = (dropPending = false) => call<boolean>("deleteWebhook", { drop_pending_updates: dropPending });

@@ -2,17 +2,18 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { FileText, Loader2, Save, Send, Trash2 } from "lucide-react";
+import { FileText, Loader2, Paperclip, Save, Send, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AiReplyButton } from "@/components/ai";
-import { createTemplate, deleteTemplate, sendMessage } from "@/app/[locale]/(app)/inbox/actions";
+import { createTemplate, deleteTemplate, sendAttachment, sendMessage } from "@/app/[locale]/(app)/inbox/actions";
 import type { TemplateItem } from "./types";
 
 const LANGS = ["ru", "kk", "en"] as const;
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 export function Composer({
   conversationId,
@@ -39,22 +40,43 @@ export function Composer({
   const [saving, setSaving] = useState(false);
   const [tplTitle, setTplTitle] = useState("");
   const areaRef = useRef<HTMLTextAreaElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | null>(null);
 
   const shown = templates.filter((x) => lang === "all" || x.language === lang);
 
+  function pickFile(f: File | null | undefined) {
+    if (!f) return;
+    if (f.size > MAX_FILE_BYTES) {
+      toast.error(te("fileTooLarge"));
+      return;
+    }
+    setFile(f);
+  }
+
   function submit() {
     const body = draft.trim();
-    if (!body) {
-        toast.error(t("composer.empty"));
-        return;
-      }
+    if (!body && !file) {
+      toast.error(t("composer.empty"));
+      return;
+    }
     startTransition(async () => {
-      const res = await sendMessage({ conversationId, body });
+      let res;
+      if (file) {
+        const form = new FormData();
+        form.set("conversationId", conversationId);
+        form.set("caption", body);
+        form.set("file", file);
+        res = await sendAttachment(form);
+      } else {
+        res = await sendMessage({ conversationId, body });
+      }
       if (!res.ok) {
         toast.error(te.has(res.error) ? te(res.error) : te("unknown"));
         return;
       }
       setDraft("");
+      setFile(null);
       onSent?.();
       if (res.data?.status === "failed") {
         const err = res.data.error;
@@ -108,9 +130,27 @@ export function Composer({
             if (!pending) submit();
           }
         }}
+        onPaste={(e) => {
+          // Pasting a screenshot attaches it.
+          const f = e.clipboardData.files?.[0];
+          if (f) {
+            e.preventDefault();
+            pickFile(f);
+          }
+        }}
         placeholder={t("composer.placeholder")}
         className="max-h-40 min-h-[4.5rem] resize-none"
       />
+      {file && (
+        <div className="flex w-fit max-w-full items-center gap-2 rounded-md border bg-muted/50 px-2 py-1 text-sm">
+          <Paperclip className="size-3.5 shrink-0" />
+          <span className="truncate">{file.name}</span>
+          <span className="shrink-0 text-xs text-muted-foreground">{(file.size / 1024 < 1000 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1048576).toFixed(1)} MB`)}</span>
+          <Button type="button" variant="ghost" size="icon-xs" aria-label={t("composer.attachRemove")} onClick={() => setFile(null)}>
+            <X />
+          </Button>
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <Popover>
           <PopoverTrigger render={<Button type="button" variant="outline" size="sm" disabled={disabled} />}>
@@ -179,10 +219,23 @@ export function Composer({
           </PopoverContent>
         </Popover>
 
+        <input
+          ref={fileRef}
+          type="file"
+          className="hidden"
+          onChange={(e) => {
+            pickFile(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+        <Button type="button" variant="outline" size="sm" disabled={disabled || pending} title={t("composer.attachHint")} onClick={() => fileRef.current?.click()}>
+          <Paperclip /> {t("composer.attach")}
+        </Button>
+
         <AiReplyButton conversationId={conversationId} onText={(text) => setDraft(text)} disabled={disabled || pending} />
 
         <span className="hidden flex-1 text-right text-xs text-muted-foreground sm:block">{t("composer.hint")}</span>
-        <Button type="button" onClick={submit} disabled={disabled || pending || !draft.trim()} className="ml-auto sm:ml-0">
+        <Button type="button" onClick={submit} disabled={disabled || pending || (!draft.trim() && !file)} className="ml-auto sm:ml-0">
           {pending ? <Loader2 className="animate-spin" /> : <Send />} {t("composer.send")}
         </Button>
       </div>

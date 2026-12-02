@@ -5,7 +5,7 @@ import { z } from "zod";
 import { isHeadOrAdmin, requireRole, requireUser } from "@/lib/auth";
 import { must, runAction, type ActionResult } from "@/lib/action";
 import { createClient } from "@/lib/supabase/server";
-import { sendMessage as tgSendMessage } from "@/lib/telegram/api";
+import { sendFile as tgSendFile, sendMessage as tgSendMessage } from "@/lib/telegram/api";
 import { isSimulatedChatId } from "@/lib/telegram/types";
 
 const refresh = () => revalidatePath("/[locale]/inbox", "page");
@@ -112,22 +112,96 @@ export async function sendMessage(input: { conversationId: string; body: string 
     );
     const outcome = await deliver(supabase, inserted, conv);
 
-    // Replying claims an unassigned conversation (and its ownerless contact) for the sender.
-    const patch: Record<string, unknown> = {
-      last_message_at: new Date().toISOString(),
-      last_message_preview: data.body.slice(0, 200),
-      unread_count: 0,
-    };
-    if (!conv.assignee_id) {
-      patch.assignee_id = user.id;
-      if (conv.contact && !conv.contact.owner_id) {
-        await supabase.from("contacts").update({ owner_id: user.id }).eq("id", conv.contact.id);
-      }
-    }
-    must(await supabase.from("conversations").update(patch).eq("id", conv.id));
+    await touchConversation(supabase, conv, user.id, data.body);
 
     refresh();
     return { ...outcome, messageId: inserted.id };
+  });
+}
+
+/** Replying claims an unassigned conversation (and its ownerless contact) for the sender. */
+async function touchConversation(
+  supabase: SupabaseClient,
+  conv: { id: string; assignee_id: string | null; contact: { id: string; owner_id: string | null } | null },
+  userId: string,
+  preview: string,
+) {
+  const patch: Record<string, unknown> = {
+    last_message_at: new Date().toISOString(),
+    last_message_preview: preview.slice(0, 200),
+    unread_count: 0,
+  };
+  if (!conv.assignee_id) {
+    patch.assignee_id = userId;
+    if (conv.contact && !conv.contact.owner_id) {
+      await supabase.from("contacts").update({ owner_id: userId }).eq("id", conv.contact.id);
+    }
+  }
+  must(await supabase.from("conversations").update(patch).eq("id", conv.id));
+}
+
+/** Largest file we accept: Vercel limits a request body to about 4.5 MB. */
+const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
+
+/**
+ * Sends a photo or a file from the manager to the client (multipart FormData: conversationId, file, caption).
+ * Photos (jpeg, png, webp) go as photos, everything else as a document. Telegram keeps the file; we keep the file_id.
+ */
+export async function sendAttachment(form: FormData): Promise<ActionResult<{ status: "sent" | "failed"; error: string | null; messageId: string }>> {
+  return run(async () => {
+    const user = await requireUser();
+    const data = z
+      .object({ conversationId: id, caption: z.string().trim().max(1000) })
+      .parse({ conversationId: form.get("conversationId"), caption: form.get("caption") ?? "" });
+    const file = form.get("file");
+    if (!(file instanceof File) || file.size === 0) throw new ActionError("fileEmpty");
+    if (file.size > MAX_ATTACHMENT_BYTES) throw new ActionError("fileTooLarge");
+    const kind = /^image\/(jpeg|png|webp)$/.test(file.type) ? "photo" : "document";
+    const name = file.name.slice(0, 120) || (kind === "photo" ? "photo" : "file");
+
+    const supabase = await createClient();
+    const conv = await loadConversation(supabase, data.conversationId);
+    const body = data.caption || (kind === "photo" ? "📎 photo" : name);
+    const attachment = { kind, name, mime: file.type || null, size: file.size };
+
+    const inserted = mustRow(
+      await supabase
+        .from("messages")
+        .insert({ conversation_id: conv.id, direction: "out", body, sender_id: user.id, status: "pending", attachment })
+        .select("id")
+        .single(),
+    );
+
+    let status: "sent" | "failed" = "sent";
+    let error: string | null = null;
+    let tgId: number | null = null;
+    let fileId: string | null = null;
+    const chatId = conv.contact?.telegram_chat_id ?? null;
+    if (conv.channel === "telegram" && !isSimulatedChatId(chatId)) {
+      if (chatId === null) {
+        status = "failed";
+        error = "telegramNotStarted";
+      } else {
+        const res = await tgSendFile(chatId, file, kind, data.caption || undefined);
+        if (res.ok) {
+          tgId = res.messageId;
+          fileId = res.fileId;
+        } else {
+          status = "failed";
+          error = res.error;
+        }
+      }
+    }
+    must(
+      await supabase
+        .from("messages")
+        .update({ status, error, tg_message_id: tgId, attachment: fileId ? { ...attachment, file_id: fileId } : attachment })
+        .eq("id", inserted.id),
+    );
+    await touchConversation(supabase, conv, user.id, data.caption || `📎 ${name}`);
+
+    refresh();
+    return { status, error, messageId: inserted.id };
   });
 }
 
@@ -138,8 +212,10 @@ export async function retryFailedMessage(input: { messageId: string }): Promise<
     const { messageId } = z.object({ messageId: id }).parse(input);
     const supabase = await createClient();
     const msg = mustRow(
-      await supabase.from("messages").select("id, body, direction, status, conversation_id").eq("id", messageId).single(),
+      await supabase.from("messages").select("id, body, direction, status, conversation_id, attachment").eq("id", messageId).single(),
     );
+    // A failed file has no stored copy to resend: the manager attaches it again.
+    if (msg.attachment) throw new ActionError("fileRetry");
     if (msg.direction !== "out" || msg.status !== "failed") throw Object.assign(new Error("not retryable"), { code: "42501" });
     const conv = await loadConversation(supabase, msg.conversation_id);
     must(await supabase.from("messages").update({ status: "pending", error: null }).eq("id", msg.id));

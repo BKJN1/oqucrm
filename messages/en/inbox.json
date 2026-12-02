@@ -65,7 +65,10 @@
     "templateDeleted": "Template deleted",
     "deleteTemplate": "Delete template",
     "sendFailed": "Message was saved but not delivered: {error}",
-    "empty": "Write a message first"
+    "empty": "Write a message first",
+    "attach": "Attach a photo or file",
+    "attachRemove": "Remove the file",
+    "attachHint": "Photos and files up to 4 MB"
   },
   "contact": {
     "title": "Contact",

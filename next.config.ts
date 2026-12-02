@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   // Hide the dev-only "N / Issues" badge (it gets into screenshots for the slides).
   devIndicators: false,
+  // Manager file uploads go through a server action; Vercel caps a request body at about 4.5 MB.
+  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   turbopack: {
     rules: {
       "*.css": {
