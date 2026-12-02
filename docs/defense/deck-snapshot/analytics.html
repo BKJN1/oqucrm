@@ -1,0 +1,19 @@
+<section id="analytics" class="alt" style="gap:32px">
+<p class="eyebrow">AI ANALYTICS</p>
+<h2 style="width:1600px">The AI maps a business question to a fixed SQL query</h2>
+<div class="row" style="gap:14px; align-items:stretch">
+<div style="flex:1; min-width:0; box-sizing:border-box; background:#ffffff; border:2px solid #dcdcd4; border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:10px"><h3 style="font-size:28px; color:#18181b">Question</h3><p style="font-size:24px; line-height:1.4; color:#52525b">“How many trial lessons were booked in November?”</p></div>
+<x-shape kind="arrow-right" style="background:#2f5bea; width:44px; height:34px; flex-shrink:0; align-self:center"></x-shape>
+<div style="flex:1; min-width:0; box-sizing:border-box; background:#e6ecfd; border:2px solid #2f5bea; border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:10px"><h3 style="font-size:28px; color:#18181b">Claude Haiku</h3><p style="font-size:24px; line-height:1.4; color:#52525b">Returns only {query_id: count_trials, from, to}; it never writes SQL.</p></div>
+<x-shape kind="arrow-right" style="background:#2f5bea; width:44px; height:34px; flex-shrink:0; align-self:center"></x-shape>
+<div style="flex:1; min-width:0; box-sizing:border-box; background:#18181b; border:2px solid #18181b; border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:10px"><h3 style="font-size:28px; color:#f4f4f0">Server</h3><p style="font-size:24px; line-height:1.4; color:#b9b9b2">Checks the dates and calls analytics_count_trials with the user’s own session.</p></div>
+<x-shape kind="arrow-right" style="background:#2f5bea; width:44px; height:34px; flex-shrink:0; align-self:center"></x-shape>
+<div style="flex:1; min-width:0; box-sizing:border-box; background:#ffffff; border:2px solid #dcdcd4; border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:10px"><h3 style="font-size:28px; color:#18181b">Answer</h3><p style="font-size:24px; line-height:1.4; color:#52525b">A number, shown with “Understood as …”; row level security limits the rows.</p></div>
+</div>
+<div class="row" style="gap:20px; flex-wrap:wrap; align-items:center"><p class="small" style="font-size:26px; color:#18181b"><b>5 fixed queries:</b></p><p class="pill">count_trials</p><p class="pill">new_leads</p><p class="pill">conversion_rate</p><p class="pill">revenue_by_course</p><p class="pill">churn_list</p><p class="small" style="font-size:26px">Anything else is answered “unsupported”.</p></div>
+<div class="row" style="gap:32px; margin-top:auto; align-items:stretch">
+<div class="card" style="padding:28px; gap:8px"><h3 style="font-size:28px">Conversion</h3><p class="small">Deals created in the period that are now in a Won stage, divided by all deals created in the period. Example: 8 won of 28 deals is 28.6%.</p></div>
+<div class="card" style="padding:28px; gap:8px"><h3 style="font-size:28px">Revenue</h3><p class="small">Sum of payments with a payment date inside the period. A manager’s numbers cover only the clients the manager can see.</p></div>
+</div>
+<aside>The most important AI feature for the topic is analytics in plain words. A person types a question, for example how many trial lessons were booked in November. The model, Claude Haiku, returns only a small JSON with a query id chosen from a fixed list and a date range; it never writes SQL. The server validates the dates and calls one of five prepared SQL functions through the user's own session, so row level security applies and a manager only gets numbers over their own data. The screen shows how the question was understood, and a question outside the list is answered as unsupported. In the live demo, ask the question, then open the Deals table with the same filter and show that the numbers match. The definitions of conversion and revenue are on this slide so the examiner can reproduce them.</aside>
+</section>

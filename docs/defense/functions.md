@@ -2,7 +2,7 @@
 
 The examiner rewards functionality that changes data. This file lists every server action in the final build, found in `src/app/[locale]/**/actions.ts` and `src/lib/ai/actions.ts`, by module.
 
-**Total: 105 server actions** (`"use server"` exported functions, counted in 20 files). Of these, 101 write to the database or the auth store. 4 change only the session or the Telegram webhook registration (`login`, `logout`, `registerWebhook`, `removeWebhook`). The 6 actions of the contact page (`src/app/[locale]/(app)/contacts/detail-actions.ts`: `addNote`, `updateNote`, `deleteNote`, `createContactTask`, `toggleTaskDone`, `deleteTask`) are counted here but the module tables below list 99 rows without them.
+**Total: 106 server actions** (`"use server"` exported functions, counted in 20 files). Of these, 102 write to the database or the auth store. 4 change only the session or the Telegram webhook registration (`login`, `logout`, `registerWebhook`, `removeWebhook`). `sendAttachment` (a manager sends a photo or file, added 2 December) is counted too. The 6 actions of the contact page (`src/app/[locale]/(app)/contacts/detail-actions.ts`: `addNote`, `updateNote`, `deleteNote`, `createContactTask`, `toggleTaskDone`, `deleteTask`) are counted here but the module tables below list 99 rows without them.
 
 How to read the "Roles" column: **Any** = admin, head and manager. The server action checks the role (`requireUser` / `requireRole`), and Postgres RLS checks again on every query, so a manager only changes rows he owns (contacts, deals, tasks, own conversations). **Head+** = head and admin. **Admin** = admin only.
 

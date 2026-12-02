@@ -154,7 +154,7 @@ docs/                     AI, Telegram, deployment guide, defense materials
 - [docs/AI.md](docs/AI.md): AI features, prompts, safety, offline modes
 - [docs/TELEGRAM.md](docs/TELEGRAM.md): bot setup, webhook, simulator
 - [docs/DEPLOY.md](docs/DEPLOY.md): step-by-step deployment to Supabase Cloud, Vercel and Telegram (in Russian)
-- [docs/defense/](docs/defense/): list of all 105 server actions (101 change data), use-case and ER diagrams, Q&A cheat sheet, demo script
+- [docs/defense/](docs/defense/): list of all 106 server actions (102 change data), use-case and ER diagrams, Q&A cheat sheet, demo script
 
 ## Known limits
 
