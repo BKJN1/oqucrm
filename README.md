@@ -27,7 +27,7 @@ balance, not app code.
 | Module | What it does |
 |---|---|
 | **Dashboard** | New leads, lead-to-payment conversion, revenue, funnel, leads by day and source, top managers |
-| **Inbox** | Telegram chats in real time, photos and documents (receipts), reply templates, assignment to a manager, a simulator for offline demos |
+| **Inbox** | Telegram chats in real time, photos and documents in both directions (receipts from clients; managers attach files up to 4 MB), reply templates, assignment to a manager, a simulator for offline demos |
 | **Contacts** | Leads and students, tags, owner, bulk actions, CSV import and export |
 | **Deals** | Kanban board with drag and drop, plus a table; filters, 9 sort options, notes, reasons for lost deals |
 | **Tasks** | Follow-ups with an assignee and a due date |
