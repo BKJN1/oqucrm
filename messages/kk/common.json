@@ -37,5 +37,11 @@
   "details": "Толығырақ",
   "total": "Барлығы",
   "currency": "{amount} ₸",
-  "forbiddenBanner": "Бұл бетке кіруге рұқсатыңыз жоқ."
+  "forbiddenBanner": "Бұл бетке кіруге рұқсатыңыз жоқ.",
+  "theme": {
+    "label": "Тақырып",
+    "light": "Ашық",
+    "dark": "Қараңғы",
+    "system": "Жүйедегідей"
+  }
 }

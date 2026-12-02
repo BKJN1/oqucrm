@@ -18,8 +18,15 @@ import {
 
 // Explicit colors (the theme chart tokens are grayscale). Readable on a light background.
 const PALETTE = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#64748b"];
-const GRID = "#e5e7eb";
-const AXIS = { fontSize: 12, fill: "#6b7280" };
+// Theme tokens from globals.css, so the charts follow the light / dark theme.
+const GRID = "var(--border)";
+const AXIS = { fontSize: 12, fill: "var(--muted-foreground)" };
+const TOOLTIP = {
+  contentStyle: { background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--popover-foreground)" },
+  itemStyle: { color: "var(--popover-foreground)" },
+  labelStyle: { color: "var(--popover-foreground)" },
+  cursor: { fill: "var(--muted)", opacity: 0.6 },
+};
 const TIMEZONE = "Asia/Almaty";
 
 function Empty() {
@@ -39,7 +46,7 @@ export function FunnelChart({ data }: { data: { name: string; count: number; sum
           <CartesianGrid horizontal={false} stroke={GRID} />
           <XAxis type="number" allowDecimals={false} tick={AXIS} />
           <YAxis type="category" dataKey="name" width={110} tick={AXIS} />
-          <Tooltip
+          <Tooltip {...TOOLTIP}
             formatter={(value, _name, item) => [`${value} · ${format.number(item.payload.sum)} ₸`, t("deals")]}
           />
           <Bar dataKey="count" radius={[0, 4, 4, 0]}>
@@ -73,7 +80,7 @@ export function LeadsPerDayChart({ data }: { data: { day: string; count: number 
           <CartesianGrid vertical={false} stroke={GRID} />
           <XAxis dataKey="day" tick={AXIS} minTickGap={24} tickFormatter={(d: string) => fmt(d, { day: "numeric", month: "short" })} />
           <YAxis allowDecimals={false} tick={AXIS} />
-          <Tooltip
+          <Tooltip {...TOOLTIP}
             labelFormatter={(d) => fmt(String(d), { day: "numeric", month: "long" })}
             formatter={(value) => [value, t("leads")]}
           />
@@ -97,7 +104,7 @@ export function SourceChart({ data }: { data: { name: string; count: number }[] 
                 <Cell key={i} fill={PALETTE[i % PALETTE.length]} />
               ))}
             </Pie>
-            <Tooltip />
+            <Tooltip {...TOOLTIP} />
           </PieChart>
         </ResponsiveContainer>
       </div>
@@ -126,7 +133,7 @@ export function RevenueByCourseChart({ data }: { data: { name: string; revenue: 
           <CartesianGrid vertical={false} stroke={GRID} />
           <XAxis dataKey="name" tick={AXIS} interval={0} tickFormatter={(s: string) => (s.length > 14 ? `${s.slice(0, 13)}…` : s)} />
           <YAxis tick={AXIS} tickFormatter={(v: number) => format.number(v, { notation: "compact" })} width={48} />
-          <Tooltip formatter={(value) => [`${format.number(Number(value))} ₸`, t("revenue")]} />
+          <Tooltip {...TOOLTIP} formatter={(value) => [`${format.number(Number(value))} ₸`, t("revenue")]} />
           <Bar dataKey="revenue" fill={PALETTE[2]} radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>

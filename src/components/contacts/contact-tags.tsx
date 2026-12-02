@@ -51,7 +51,7 @@ export function ContactTags({ contactId, current, allTags, canCreate }: Props) {
               type="button"
               disabled={pending}
               aria-label={t("removeTag", { name: tag.name })}
-              className="-ml-4 rounded-full p-0.5 hover:bg-black/10"
+              className="-ml-4 rounded-full p-0.5 hover:bg-foreground/10"
               onClick={() => run(() => removeTagFromContact(contactId, tag.id))}
             >
               <X className="size-3" />

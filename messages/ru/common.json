@@ -37,5 +37,11 @@
   "details": "Подробности",
   "total": "Итого",
   "currency": "{amount} ₸",
-  "forbiddenBanner": "У вас нет доступа к этой странице."
+  "forbiddenBanner": "У вас нет доступа к этой странице.",
+  "theme": {
+    "label": "Тема",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "system": "Как в системе"
+  }
 }

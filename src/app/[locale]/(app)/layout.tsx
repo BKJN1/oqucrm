@@ -4,6 +4,7 @@ import { AppSidebar } from "@/components/shell/app-sidebar";
 import { MobileNav } from "@/components/shell/mobile-nav";
 import { UserMenu } from "@/components/shell/user-menu";
 import { LocaleSwitcher } from "@/components/shell/locale-switcher";
+import { ThemeSwitcher } from "@/components/shell/theme-switcher";
 import { createClient } from "@/lib/supabase/server";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { NOTIFICATION_SELECT, type NotificationRow } from "@/components/notifications/types";
@@ -35,6 +36,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
             initialItems={(listRes.data ?? []) as NotificationRow[]}
             initialUnread={unreadRes.count ?? 0}
           />
+          <ThemeSwitcher />
           <LocaleSwitcher />
           <UserMenu name={user.fullName} email={user.email} role={user.role} />
         </header>
