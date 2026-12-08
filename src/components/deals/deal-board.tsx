@@ -7,9 +7,11 @@ import {
   KeyboardSensor,
   PointerSensor,
   closestCorners,
+  pointerWithin,
   useDroppable,
   useSensor,
   useSensors,
+  type CollisionDetection,
   type DragEndEvent,
   type DragOverEvent,
   type DragStartEvent,
@@ -53,6 +55,18 @@ function positionFor(list: DealRow[], id: string) {
   if (next !== undefined) return next - 1000;
   return 1000;
 }
+
+/**
+ * Drop target under the pointer: a card if the pointer is over one, otherwise the column itself.
+ * closestCorners alone picks the dragged card's own (stale) slot instead of an empty column, so a card
+ * could never be moved into a column with no deals. Keyboard dragging has no pointer and falls back to it.
+ */
+const detectCollision: CollisionDetection = (args) => {
+  const hits = pointerWithin(args).filter((c) => c.id !== args.active.id);
+  if (hits.length === 0) return closestCorners(args);
+  const columnIds = new Set(args.droppableContainers.filter((c) => c.data.current?.type === "column").map((c) => c.id));
+  return hits.find((c) => !columnIds.has(c.id)) ? hits.filter((c) => !columnIds.has(c.id)) : hits;
+};
 
 type PendingLost = { dealId: string; stageId: string; position: number; snapshot: Columns };
 
@@ -182,7 +196,7 @@ export function DealBoard({ stages, deals, nowMs, sort }: { stages: StageRow[]; 
       <DndContext
         id="deals-board"
         sensors={sensors}
-        collisionDetection={closestCorners}
+        collisionDetection={detectCollision}
         onDragStart={onDragStart}
         onDragOver={onDragOver}
         onDragEnd={onDragEnd}
@@ -238,7 +252,7 @@ function Column({
   emptyText: string;
   children: React.ReactNode;
 }) {
-  const { setNodeRef, isOver } = useDroppable({ id: stage.id });
+  const { setNodeRef, isOver } = useDroppable({ id: stage.id, data: { type: "column" } });
   return (
     <section className="flex w-72 shrink-0 flex-col rounded-xl bg-muted/50 p-2">
       <header className="mb-2 flex items-center justify-between gap-2 px-1">
