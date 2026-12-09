@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сценарий защиты: Nurlanzhan Bagdar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rubik:wght@500;600&display=swap">
+<style>
+@page { size: A4; margin: 14mm 15mm 16mm; @bottom-center { content: "OquCRM · сценарий защиты · " counter(page) " / " counter(pages); font: 8pt Inter, Arial, sans-serif; color: #8a8a84; } }
+:root { --ink:#18181b; --soft:#52525b; --faint:#8a8a84; --line:#dcdcd4; --paper:#fafaf7; --tint:#f0f0eb; --accent:#2f5bea; --accent-soft:#e6ecfd; --accent-ink:#1e3a8a; --ok:#15803d; --warn:#b45309; --warn-soft:#fdf1e3; }
+* { box-sizing:border-box; }
+html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body { margin:0; font:10.5pt/1.5 'Inter', Arial, sans-serif; color:var(--ink); background:#fff; }
+h1,h2,h3 { font-family:'Rubik', Arial, sans-serif; font-weight:600; margin:0; line-height:1.2; }
+h1 { font-size:26pt; } h2 { font-size:17pt; } h3 { font-size:12.5pt; }
+p { margin:0; }
+.page { page-break-after:always; display:flex; flex-direction:column; gap:10pt; min-height:0; }
+.page:last-child { page-break-after:auto; }
+.eyebrow { font-size:8.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+.lead { color:var(--soft); font-size:11.5pt; }
+.hero { background:var(--ink); color:#f4f4f0; border-radius:12pt; padding:22pt 24pt; display:flex; flex-direction:column; gap:8pt; }
+.hero .eyebrow { color:#8fa8ff; } .hero p { color:#cfcfc8; }
+table { border-collapse:collapse; width:100%; font-size:10pt; }
+th { text-align:left; font-size:8.5pt; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); padding:6pt 8pt; border-bottom:1.5pt solid var(--ink); }
+td { padding:7pt 8pt; border-bottom:.75pt solid var(--line); vertical-align:top; }
+td.t { white-space:nowrap; font-weight:600; color:var(--accent-ink); }
+.block { border:.75pt solid var(--line); border-radius:10pt; overflow:hidden; page-break-inside:avoid; }
+.bh { background:var(--tint); display:flex; justify-content:space-between; align-items:center; padding:7pt 12pt; }
+.bh h3 { font-size:11.5pt; } .bh span { font-size:8.5pt; font-weight:600; color:var(--accent-ink); background:var(--accent-soft); border-radius:99pt; padding:2pt 9pt; }
+.en { padding:11pt 14pt 6pt; font-size:11.5pt; line-height:1.6; }
+.ru { padding:0 14pt 11pt; font-size:9.5pt; color:var(--soft); }
+.ru b { color:var(--ink); }
+.say { background:var(--accent-soft); color:var(--accent-ink); border-radius:8pt; padding:8pt 12pt; font-size:10pt; }
+.warn { background:var(--warn-soft); color:var(--warn); border-radius:8pt; padding:8pt 12pt; font-size:10pt; }
+.steps { display:flex; flex-direction:column; gap:7pt; }
+.step { display:flex; gap:10pt; align-items:flex-start; border:.75pt solid var(--line); border-radius:9pt; padding:8pt 11pt; page-break-inside:avoid; }
+.step .n { font-family:'Rubik'; font-weight:600; font-size:14pt; color:var(--accent); min-width:16pt; line-height:1.1; }
+.step .tx { flex:1; } .step .tx b { display:block; font-size:10.5pt; }
+.step .tx span { color:var(--soft); font-size:9.5pt; }
+.step .sayit { font-size:9.5pt; color:var(--accent-ink); font-style:italic; }
+.q { border:.75pt solid var(--line); border-radius:10pt; padding:10pt 13pt; display:flex; flex-direction:column; gap:5pt; page-break-inside:avoid; }
+.q .qq { font-weight:600; font-size:11pt; }
+.q .a { font-size:10.5pt; line-height:1.55; }
+.q .m { font-size:9.5pt; color:var(--soft); }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:10pt; }
+.card { border:.75pt solid var(--line); border-radius:10pt; padding:10pt 13pt; display:flex; flex-direction:column; gap:4pt; page-break-inside:avoid; }
+.chk { display:flex; gap:8pt; align-items:flex-start; padding:3pt 0; }
+.box { width:11pt; height:11pt; border:1.25pt solid var(--ink); border-radius:3pt; flex-shrink:0; margin-top:3pt; }
+code { font-family:Consolas, monospace; font-size:9.5pt; background:var(--tint); padding:1pt 5pt; border-radius:4pt; }
+.foot { margin-top:auto; font-size:8.5pt; color:var(--faint); display:flex; justify-content:space-between; border-top:.75pt solid var(--line); padding-top:6pt; }
+.hand { background:var(--ink); color:#f4f4f0; border-radius:9pt; padding:9pt 13pt; font-size:10.5pt; }
+.hand small { display:block; color:#b9b9b2; font-size:8.5pt; letter-spacing:.1em; text-transform:uppercase; margin-bottom:2pt; }
+.compact .en { font-size:10pt; padding:8pt 12pt 4pt; line-height:1.5; }
+.compact .ru { padding:0 12pt 8pt; font-size:9pt; }
+.compact .step { padding:4pt 10pt; gap:8pt; } .compact .steps { gap:4pt; }
+.compact .step .tx span { font-size:9pt; } .compact .step .n { font-size:12pt; }
+.compact .q { padding:7pt 11pt; gap:3pt; } .compact .q .qq { font-size:10.5pt; } .compact .q .a { font-size:10pt; line-height:1.45; } .compact .q .m { font-size:9pt; }
+.compact h2 { font-size:15pt; }
+.compact .hand { padding:7pt 12pt; font-size:10pt; }
+.compact .warn, .compact .say { padding:6pt 11pt; font-size:9.5pt; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page">
+  <div class="hero">
+    <p class="eyebrow">Защита проекта OquCRM · scenario</p>
+    <h1>Сценарий для Nurlanzhan Bagdar</h1>
+    <p>Что говорить на слайдах 2–6, как показывать демо менеджера и как отвечать на вопросы. Экзамен на английском: реплики даны по-английски, под каждой смысл по-русски.</p>
+  </div>
+
+  <div class="say"><b>Как говорить.</b> Это каркас, а не текст для чтения. Говорите своими словами, смотрите на комиссию. Про код и базу данных говорит напарник. Точные числа функций и таблиц не называйте, говорите «more than a hundred».</div>
+
+  <h2>Ваш маршрут</h2>
+  <table>
+    <tr><th>Блок</th><th>Слайд</th><th>Время</th><th>О чём</th></tr>
+    <tr><td>Проблема</td><td class="t">2</td><td class="t">≈ 1 мин</td><td>Четыре боли учебных центров</td></tr>
+    <tr><td>Цель и задачи</td><td class="t">3</td><td class="t">≈ 1 мин</td><td>Что мы хотели сделать и четыре задачи</td></tr>
+    <tr><td>Конкуренты</td><td class="t">4</td><td class="t">≈ 1,5 мин</td><td>Bitrix24, Kommo, Umai CRM и мы</td></tr>
+    <tr><td>SWOT</td><td class="t">5</td><td class="t">≈ 1 мин</td><td>Сильные, слабые стороны, возможности, угрозы</td></tr>
+    <tr><td>Use case</td><td class="t">6</td><td class="t">≈ 1 мин</td><td>Кто пользуется системой и что делает</td></tr>
+    <tr><td colspan="4" style="background:var(--tint);text-align:center;color:var(--soft)">Напарник: слайды 7–12 (ER, архитектура, сценарий, функции, продукт, безопасность)</td></tr>
+    <tr><td>Демо менеджера</td><td class="t">живой сайт</td><td class="t">≈ 3 мин</td><td>Шесть шагов руками</td></tr>
+  </table>
+
+  <h2>Две фразы-передачи (выучить наизусть)</h2>
+  <div class="cols">
+    <div class="hand"><small>После слайда 6</small>“Now my colleague will show how it is built.”</div>
+    <div class="hand"><small>После демо менеджера</small>“Now my colleague will show the head’s view and the admin panel.”</div>
+  </div>
+
+  <h2>Как представиться</h2>
+  <div class="block"><div class="en">“I prepared the problem, market and user part, and I run the manager’s part of the demo.”</div><div class="ru"><b>Смысл:</b> «Я готовила часть про проблему, рынок и пользователей и веду демо за менеджера». Это честно и сразу делит роли.</div></div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+  <p class="eyebrow">Слайды 2 и 3</p>
+  <h2>Проблема и цель</h2>
+
+  <div class="block">
+    <div class="bh"><h3>Слайд 2. Education centers can lose track of inquiries</h3><span>≈ 1 мин</span></div>
+    <div class="en">Education centers in Kazakhstan get most requests in Telegram, WhatsApp and Instagram. The answer often depends on whose phone received the message. Client history lives in Excel, so nobody sees what was promised or who replied last. Managers answer late and forget trial lessons, so leads quietly drop out. And the head of the center cannot quickly say how many trials we had last month.</div>
+    <div class="ru"><b>Смысл:</b> четыре боли: сообщения теряются между каналами; история в Excel; поздние ответы и забытые пробные; нет живых цифр. На слайде это путь «обращение → пробное → оплата» и две точки потерь.</div>
+  </div>
+  <div class="warn"><b>Если спросят «откуда данные?»</b> Ответ: “This is a hypothesis based on how small centers work. To check it we would run a pilot in one center and measure lost inquiries and reply time.” Не выдумывайте проценты и опросы.</div>
+
+  <div class="block">
+    <div class="bh"><h3>Слайд 3. Aim and objectives</h3><span>≈ 1 мин</span></div>
+    <div class="en">Our aim is one CRM where every Telegram message becomes a tracked lead, with AI help for managers. We set four objectives. Communication: a Telegram message appears in the CRM and the manager replies from it. AI assistance: the AI drafts a reply in the client’s language with real prices and free seats, and the manager reviews it. Analytics: a dashboard and plain-language questions give numbers on leads, conversion and revenue. And security with languages: roles are enforced inside the database, and the interface works in English, Russian and Kazakh. Behind this there are more than a hundred functions that create and change data.</div>
+    <div class="ru"><b>Смысл:</b> цель и четыре задачи: общение, AI, аналитика, безопасность и языки. Число функций не называйте точно: «more than a hundred». Внизу слайда карточка с числом, напарник его озвучит.</div>
+  </div>
+
+  <div class="say"><b>Совет.</b> Не читайте таблицу слайда построчно. Назовите четыре слова: communication, AI, analytics, security and languages, и добавьте по одному предложению.</div>
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+<section class="page">
+  <p class="eyebrow">Слайды 4 и 5</p>
+  <h2>Конкуренты и SWOT</h2>
+
+  <div class="block">
+    <div class="bh"><h3>Слайд 4. Competitive analysis</h3><span>≈ 1,5 мин</span></div>
+    <div class="en">We compared four products: Bitrix24, Kommo, Umai CRM and ours. Bitrix24 is a big universal platform and needs an integrator. Kommo sells through messengers but has no education logic like groups and attendance. Umai CRM is our closest competitor: it is built for education centers and already has WhatsApp, Instagram and a mobile app. Our focus is the whole path from a Telegram inquiry to lessons in a group: the AI drafts a reply in the client’s language with real prices and free seats, the manager decides, and the invoice in the chat adds lessons after the payment is confirmed.</div>
+    <div class="ru"><b>Смысл:</b> Umai ближайший конкурент, и мы не говорим «мы лучше всех». Наш фокус: AI помогает менеджеру, а счёт в чате одним шагом добавляет занятия.</div>
+  </div>
+  <div class="cols">
+    <div class="card"><b style="color:var(--ok)">Можно говорить</b><span>“Umai is our closest competitor.”</span><span>“Our focus is the path from the inquiry to lessons in a group.”</span><span>Цены Umai: 20 000 / 50 000 / 120 000 ₸ в месяц (источник: umaicrm.kz, проверено 2 декабря).</span></div>
+    <div class="card"><b style="color:var(--warn)">Не говорить</b><span>“We are better than Umai.”</span><span>“Only we have Kazakh.” (их приложение тоже заявляет казахский)</span><span>“Our AI is unique.”</span></div>
+  </div>
+
+  <div class="block">
+    <div class="bh"><h3>Слайд 5. SWOT</h3><span>≈ 1 мин</span></div>
+    <div class="en">Strengths: groups, lesson balance and invoices work in one flow with sales, and the AI drafts are reviewed by a person. Weaknesses: it is a new product with no customers yet, and Telegram is the only live channel. Opportunities, as hypotheses: many small centers still work in chats and Excel, and parents already use Telegram. Threats: bigger competitors, dependence on the prices and rules of Telegram, Claude and Supabase, and the law on storing personal data in Kazakhstan.</div>
+    <div class="ru"><b>Смысл:</b> по две-три позиции на квадрант. Возможности называем <b>гипотезами</b>, рынок мы не измеряли. Слабые стороны называйте спокойно и коротко, это требование критериев.</div>
+  </div>
+</section>
+
+<!-- ================= PAGE 4 ================= -->
+<section class="page compact">
+  <p class="eyebrow">Слайд 6 и демо</p>
+  <h2>Use case и демо менеджера</h2>
+
+  <div class="block">
+    <div class="bh"><h3>Слайд 6. Use cases</h3><span>≈ 1 мин</span></div>
+    <div class="en">There are four human roles: the client, the manager, the head of sales and the admin; plus Telegram and the AI service as systems. The client only writes to the bot, they never log in. The manager replies, creates a deal from the chat, moves it along the pipeline, searches, issues the invoice and confirms the payment, and sees the dashboard with their own numbers. The head sees the whole center and can reassign and delete. The admin manages users and roles and sets when the AI may answer by itself. The blue ovals are the AI features, and the AI draft is optional: it extends the reply.</div>
+    <div class="ru"><b>Смысл:</b> клиент не входит в систему; менеджер, руководитель, админ: каждая следующая роль умеет всё, что предыдущая, и шире. Синие овалы это функции AI.</div>
+  </div>
+  <div class="hand"><small>Передача слова</small>“Now my colleague will show how it is built.”</div>
+
+  <h2 style="margin-top:2pt">Демо: вы менеджер (≈ 3 мин)</h2>
+  <p class="lead" style="font-size:10pt">Сайт <code>oqu-crm-gold.vercel.app</code> · аккаунт менеджера <code>aliya@oqu.kz</code> · пароль <code>demo1234</code><br><b style="color:var(--warn)">План Б без интернета:</b> кнопка «Имитировать входящее» вместо телефона, остальное то же.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div class="tx"><b>Дашборд</b><span>Откройте дашборд.</span><div class="sayit">“The manager sees only her own numbers.”</div></div></div>
+    <div class="step"><div class="n">2</div><div class="tx"><b>Сообщение клиента</b><span>С телефона напишите боту про курс английского. В «Входящих» оно появляется само, без перезагрузки.</span></div></div>
+    <div class="step"><div class="n">3</div><div class="tx"><b>AI-ответ</b><span>Нажмите «AI-ответ»: черновик на языке клиента с настоящей ценой. Прочитайте, поправьте, нажмите «Отправить».</span><div class="sayit">“The AI only drafts. I read it and I send it.”</div></div></div>
+    <div class="step"><div class="n">4</div><div class="tx"><b>Сделка из чата</b><span>«Создать сделку»: курс, возраст ребёнка и день уже найдены в переписке.</span></div></div>
+    <div class="step"><div class="n">5</div><div class="tx"><b>Счёт и «Paid»</b><span>Выставьте счёт в чате, нажмите «Paid»: сделка закрыта, клиент в группе, занятия начислены.</span><div class="sayit">“One click: the payment is saved, lessons are added and the deal is won.”</div></div></div>
+    <div class="step"><div class="n">6</div><div class="tx"><b>Поиск</b><span>Нажмите Ctrl+K и введите <code>суббота</code> или <code>сенбі</code>: находятся группы по дню недели.</span></div></div>
+  </div>
+  <div class="hand"><small>Передача слова после демо</small>“Now my colleague will show the head’s view and the admin panel.”</div>
+  
+</section>
+
+<!-- ================= PAGE 5 ================= -->
+<section class="page compact">
+  <p class="eyebrow">Ваши вопросы</p>
+  <h2>Шесть вопросов профессора</h2>
+
+  <div class="q"><div class="qq">1. What is a CRM and how is it different from an ERP?</div><div class="a">CRM manages clients and the sales funnel: leads, deals, tasks, communication. ERP manages internal resources like accounting, warehouse and payroll. Ours is a CRM because it follows a client from the first Telegram message to payment.</div><div class="m">Смысл: CRM про клиентов и продажи, ERP про внутренние ресурсы (бухгалтерия, склад, зарплата).</div></div>
+
+  <div class="q"><div class="qq">2. How are you different from Umai CRM and Bitrix24?</div><div class="a">Bitrix24 is a general platform and needs an integrator. Umai is made for education centers and is ahead of us on channels and customers, so we do not claim our AI is unique. Our difference is that the AI drafts and a person decides, with real prices and free seats, and the invoice flow adds lessons after confirmation.</div><div class="m">Смысл: признать сильные стороны Umai и назвать наше отличие. На прямой вопрос честность лучше.</div></div>
+
+  <div class="q"><div class="qq">3. Who uses the system and what can each role do?</div><div class="a">Three staff roles. A manager sees only their own clients, deals and payments. A head sees the whole center and can reassign and delete. An admin can also manage users, roles and AI settings. The client is not a user; they only write in Telegram.</div></div>
+
+  <div class="q"><div class="qq">4. What does the dashboard show, and how is conversion calculated?</div><div class="a">New leads, deals, conversion, revenue and a funnel. Conversion is the share of deals created in the period that are now in a won stage; for example, 8 won out of 28 deals is 28.6%. Revenue is the sum of payments in the period. A manager sees numbers only for their own clients.</div></div>
+
+  <div class="q"><div class="qq">5. Can you use real clients’ chats with this setup?</div><div class="a">Not for a real launch as it is. The demo database is in Frankfurt, and chat text goes to an AI provider outside Kazakhstan. The law on personal data requires storing citizens’ data in Kazakhstan. A real launch needs a server in Kazakhstan and client consent; in the demo we use synthetic data.</div><div class="m">До защиты сверьте точную формулировку статьи 12 на adilet.zan.kz, в ответе номер статьи лучше не называть, пока не проверили.</div></div>
+
+  <div class="q"><div class="qq">6. What is your limitation or biggest risk?</div><div class="a">Telegram is the only live channel, payments are confirmed by hand, and the product has no real customers yet. The AI auto-reply can send a wrong promise, so it is off by default and the manager reviews everything in working hours.</div><div class="m">Смысл: назвать спокойно и коротко, затем сразу сказать, что делаем дальше (WhatsApp, Instagram, ссылка Kaspi, мобильное приложение).</div></div>
+</section>
+
+<!-- ================= PAGE 6 ================= -->
+<section class="page">
+  <p class="eyebrow">Если вопрос не ваш</p>
+  <h2>Технические вопросы и репетиция</h2>
+
+  <div class="block">
+    <div class="bh"><h3>Если спросили техническое</h3></div>
+    <div class="en">“That is my colleague’s part, but in short: the database itself checks the rights, even if a button is hidden. My colleague will explain.”</div>
+    <div class="ru"><b>Схема ответа:</b> одна фраза «это часть напарника» → одно предложение сути → передача слова. Не пытайтесь объяснять технику сами.</div>
+  </div>
+  <div class="block">
+    <div class="bh"><h3>Для архитектуры одной фразой</h3></div>
+    <div class="en">“Think of a café: the browser is the guest, the app is the waiter, the database is the kitchen, and the kitchen checks who may take what.”</div>
+  </div>
+  <div class="block">
+    <div class="bh"><h3>Если вы не знаете ответа даже по своей части</h3></div>
+    <div class="en">“I am not sure about this detail; I would check it and answer after the defense.”</div>
+    <div class="ru"><b>Главное:</b> не придумывайте цифры и факты. Честное «не уверена» оценивается лучше, чем выдуманный ответ.</div>
+  </div>
+
+  <h2 style="margin-top:4pt">План репетиции</h2>
+  <div class="card">
+    <div class="chk"><span class="box"></span><span>Прочитать PDF-памятку и пересказать каждый слайд 2–6 своими словами, не глядя.</span></div>
+    <div class="chk"><span class="box"></span><span>Три полных прогона с таймером и передачей слова (слайды 2–6, пауза, демо).</span></div>
+    <div class="chk"><span class="box"></span><span>Демо руками на живом сайте минимум 3 раза, включая план Б.</span></div>
+    <div class="chk"><span class="box"></span><span>Ответить вслух на шесть вопросов с карточками из курса «Подготовка к защите».</span></div>
+    <div class="chk"><span class="box"></span><span>Напарник задаёт ваши вопросы вперемешку с техническими, вы отвечаете вслух. Потом меняетесь.</span></div>
+    <div class="chk"><span class="box"></span><span>Записать пробный прогон на телефон и прослушать.</span></div>
+    <div class="chk"><span class="box"></span><span>Проверить логин и пароль демо-аккаунта, интернет и работу бота за день до защиты.</span></div>
+  </div>
+
+  <div class="say"><b>Где потренироваться.</b> Интерактивный курс «Подготовка к защите»: тексты слайдов с таймером, макет демо менеджера, карточки вопросов и полный прогон с таймером по блокам.</div>
+</section>
+
+</body>
+</html>

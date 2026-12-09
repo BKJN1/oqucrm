@@ -1,0 +1,97 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Текст демо: Nurlanzhan</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rubik:wght@500;600&display=swap"><style>
+@page { size: A4; margin: 14mm 15mm 16mm; @bottom-center { content: "OquCRM · сценарий защиты · " counter(page) " / " counter(pages); font: 8pt Inter, Arial, sans-serif; color: #8a8a84; } }
+:root { --ink:#18181b; --soft:#52525b; --faint:#8a8a84; --line:#dcdcd4; --paper:#fafaf7; --tint:#f0f0eb; --accent:#2f5bea; --accent-soft:#e6ecfd; --accent-ink:#1e3a8a; --ok:#15803d; --warn:#b45309; --warn-soft:#fdf1e3; }
+* { box-sizing:border-box; }
+html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body { margin:0; font:10.5pt/1.5 'Inter', Arial, sans-serif; color:var(--ink); background:#fff; }
+h1,h2,h3 { font-family:'Rubik', Arial, sans-serif; font-weight:600; margin:0; line-height:1.2; }
+h1 { font-size:26pt; } h2 { font-size:17pt; } h3 { font-size:12.5pt; }
+p { margin:0; }
+.page { page-break-after:always; display:flex; flex-direction:column; gap:10pt; min-height:0; }
+.page:last-child { page-break-after:auto; }
+.eyebrow { font-size:8.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+.lead { color:var(--soft); font-size:11.5pt; }
+.hero { background:var(--ink); color:#f4f4f0; border-radius:12pt; padding:22pt 24pt; display:flex; flex-direction:column; gap:8pt; }
+.hero .eyebrow { color:#8fa8ff; } .hero p { color:#cfcfc8; }
+table { border-collapse:collapse; width:100%; font-size:10pt; }
+th { text-align:left; font-size:8.5pt; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); padding:6pt 8pt; border-bottom:1.5pt solid var(--ink); }
+td { padding:7pt 8pt; border-bottom:.75pt solid var(--line); vertical-align:top; }
+td.t { white-space:nowrap; font-weight:600; color:var(--accent-ink); }
+.block { border:.75pt solid var(--line); border-radius:10pt; overflow:hidden; page-break-inside:avoid; }
+.bh { background:var(--tint); display:flex; justify-content:space-between; align-items:center; padding:7pt 12pt; }
+.bh h3 { font-size:11.5pt; } .bh span { font-size:8.5pt; font-weight:600; color:var(--accent-ink); background:var(--accent-soft); border-radius:99pt; padding:2pt 9pt; }
+.en { padding:11pt 14pt 6pt; font-size:11.5pt; line-height:1.6; }
+.ru { padding:0 14pt 11pt; font-size:9.5pt; color:var(--soft); }
+.ru b { color:var(--ink); }
+.say { background:var(--accent-soft); color:var(--accent-ink); border-radius:8pt; padding:8pt 12pt; font-size:10pt; }
+.warn { background:var(--warn-soft); color:var(--warn); border-radius:8pt; padding:8pt 12pt; font-size:10pt; }
+.steps { display:flex; flex-direction:column; gap:7pt; }
+.step { display:flex; gap:10pt; align-items:flex-start; border:.75pt solid var(--line); border-radius:9pt; padding:8pt 11pt; page-break-inside:avoid; }
+.step .n { font-family:'Rubik'; font-weight:600; font-size:14pt; color:var(--accent); min-width:16pt; line-height:1.1; }
+.step .tx { flex:1; } .step .tx b { display:block; font-size:10.5pt; }
+.step .tx span { color:var(--soft); font-size:9.5pt; }
+.step .sayit { font-size:9.5pt; color:var(--accent-ink); font-style:italic; }
+.q { border:.75pt solid var(--line); border-radius:10pt; padding:10pt 13pt; display:flex; flex-direction:column; gap:5pt; page-break-inside:avoid; }
+.q .qq { font-weight:600; font-size:11pt; }
+.q .a { font-size:10.5pt; line-height:1.55; }
+.q .m { font-size:9.5pt; color:var(--soft); }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:10pt; }
+.card { border:.75pt solid var(--line); border-radius:10pt; padding:10pt 13pt; display:flex; flex-direction:column; gap:4pt; page-break-inside:avoid; }
+.chk { display:flex; gap:8pt; align-items:flex-start; padding:3pt 0; }
+.box { width:11pt; height:11pt; border:1.25pt solid var(--ink); border-radius:3pt; flex-shrink:0; margin-top:3pt; }
+code { font-family:Consolas, monospace; font-size:9.5pt; background:var(--tint); padding:1pt 5pt; border-radius:4pt; }
+.foot { margin-top:auto; font-size:8.5pt; color:var(--faint); display:flex; justify-content:space-between; border-top:.75pt solid var(--line); padding-top:6pt; }
+.hand { background:var(--ink); color:#f4f4f0; border-radius:9pt; padding:9pt 13pt; font-size:10.5pt; }
+.hand small { display:block; color:#b9b9b2; font-size:8.5pt; letter-spacing:.1em; text-transform:uppercase; margin-bottom:2pt; }
+.compact .en { font-size:10pt; padding:8pt 12pt 4pt; line-height:1.5; }
+.compact .ru { padding:0 12pt 8pt; font-size:9pt; }
+.compact .step { padding:4pt 10pt; gap:8pt; } .compact .steps { gap:4pt; }
+.compact .step .tx span { font-size:9pt; } .compact .step .n { font-size:12pt; }
+.compact .q { padding:7pt 11pt; gap:3pt; } .compact .q .qq { font-size:10.5pt; } .compact .q .a { font-size:10pt; line-height:1.45; } .compact .q .m { font-size:9pt; }
+.compact h2 { font-size:15pt; }
+.compact .hand { padding:7pt 12pt; font-size:10pt; }
+.compact .warn, .compact .say { padding:6pt 11pt; font-size:9.5pt; }
+</style><style>
+body { font-size:9.5pt; line-height:1.4; }
+.tl { display:flex; height:28pt; border-radius:8pt; overflow:hidden; font-size:9pt; font-weight:600; }
+.tl div { display:flex; align-items:center; justify-content:center; color:#fff; }
+.me { background:#2f5bea; } .other { background:#b9b9b2; color:#18181b !important; }
+table { font-size:9pt; } td { padding:3pt 6pt !important; } th { padding:3pt 6pt !important; }
+td.tm { white-space:nowrap; font-weight:600; color:var(--accent-ink); }
+.tag { display:inline-block; font-size:7.5pt; font-weight:600; border-radius:99pt; padding:0 6pt; background:var(--accent-soft); color:var(--accent-ink); margin-right:3pt; }
+.hero { padding:14pt 20pt !important; } .hero h1 { font-size:21pt !important; }
+h2 { font-size:13pt !important; }
+.en { font-size:10.5pt !important; padding:7pt 12pt 3pt !important; line-height:1.55 !important; }
+.ru { font-size:8.5pt !important; padding:0 12pt 6pt !important; }
+.bh { padding:4pt 11pt !important; } .bh h3 { font-size:10.5pt !important; }
+.page > * { margin-bottom:6pt !important; }
+.say, .note, .warn { padding:5pt 10pt !important; font-size:9pt !important; }
+.hand { padding:6pt 11pt !important; font-size:10pt !important; }
+.step { padding:5pt 10pt !important; } .step .tx span { font-size:9pt !important; }
+.q { padding:6pt 11pt !important; gap:3pt !important; } .q .qq { font-size:10pt !important; } .q .a { font-size:10pt !important; line-height:1.45 !important; } .q .m { font-size:8.5pt !important; }
+.cb { display:inline-block; width:10pt; height:10pt; border:1.25pt solid #18181b; border-radius:3pt; }
+.seg { border:.75pt solid var(--line); border-radius:10pt; overflow:hidden; page-break-inside:avoid; margin-bottom:8pt; }
+.sh { background:var(--ink); color:#f4f4f0; padding:5pt 12pt; display:flex; justify-content:space-between; align-items:center; }
+.sh h3 { color:#f4f4f0; font-size:11pt; } .sh span { font-size:8.5pt; color:#8fa8ff; font-weight:600; }
+.two { display:grid; grid-template-columns:38% 62%; }
+.act { background:var(--tint); padding:8pt 11pt; font-size:9pt; }
+.act b.t, .spk b.t { display:block; font-size:7.5pt; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); margin-bottom:3pt; }
+.act ol { margin:0; padding-left:13pt; } .act li { margin-bottom:3pt; }
+.spk { padding:8pt 12pt; } .spk .en { padding:0 !important; } .spk .ru { padding:4pt 0 0 !important; }
+.cue { color:var(--accent-ink); font-style:italic; font-weight:600; }
+kbd { font-family:Consolas, monospace; font-size:8.5pt; background:#fff; border:.75pt solid var(--line); border-radius:3pt; padding:0 3pt; }
+</style></head><body><section class="page compact">
+<div class="hero"><p class="eyebrow">Демо менеджера · текст для показа</p><h1>Nurlanzhan: что делать и что говорить</h1><p>Ваша часть демо в браузере: 3 минуты 20 секунд. Слева что нажимать (названия кнопок как в интерфейсе), справа что говорить. В квадратных скобках <span style="color:#8fa8ff">[действие]</span> нажмите или покажите.</p></div>
+<div class="warn"><b>Перед защитой (5 минут):</b> откройте <code>oqu-crm-gold.vercel.app</code>, войдите менеджером <code>aliya@oqu.kz</code> (пароль <code>demo1234</code>) и оставьте окно на «Дашборде». Рядом телефон с открытым Telegram-ботом <code>@oqucrm_demo_bot</code>. Заранее выберите картинку для отправки (до 4 МБ). Проверьте звук телефона и интернет.</div>
+<div class="seg"><div class="sh"><h3>1. Вход, дашборд, профиль</h3><span>0:00–0:40</span></div><div class="two"><div class="act"><b class="t">Что делаю в браузере</b><ol><li>Вы уже вошли менеджером <code>aliya@oqu.kz</code> (или на странице входа нажмите кнопку «Менеджер», затем «Войти»).</li><li>Слева откройте <b>«Дашборд»</b>: заявки, конверсия, выручка, воронка.</li><li>Слева внизу откройте <b>«Настройки»</b>: блок «Профиль» (полное имя, телефон) и «Язык интерфейса».</li></ol><div style="margin-top:3pt"><span class="tag">Authentication</span><span class="tag">User profile</span></div></div><div class="spk"><b class="t">Что говорю</b><div class="en">Сейчас я покажу систему от лица менеджера. <span class="cue">[Дашборд]</span> Я вошла под своим аккаунтом, это авторизация. Здесь дашборд: новые заявки, конверсия, выручка и воронка продаж. Менеджер видит только свои цифры. <span class="cue">[Настройки]</span> В настройках можно изменить профиль: имя, телефон и язык интерфейса.</div></div></div></div><div class="seg"><div class="sh"><h3>2. Сообщение клиента, AI-ответ, файл, уведомления</h3><span>0:40–1:40</span></div><div class="two"><div class="act"><b class="t">Что делаю в браузере</b><ol><li>С телефона напишите боту: <i>«Здравствуйте, сколько стоит курс английского для ребёнка 10 лет?»</i></li><li>На компьютере откройте <b>«Входящие»</b>: новый чат появился сам, без перезагрузки (вверху «Обновление в реальном времени»). Откройте этот чат.</li><li>Нажмите <b>«AI-ответ»</b>: в поле появится черновик. Прочитайте его вслух, при желании поправьте, нажмите <b>«Отправить»</b>.</li><li>Нажмите <b>«Прикрепить фото или файл»</b>, выберите картинку (до 4 МБ), затем <b>«Отправить»</b>. Покажите телефон: файл пришёл в Telegram.</li><li>Нажмите на <b>колокольчик</b> вверху: список уведомлений.</li></ol><div style="margin-top:3pt"><span class="tag">Messaging</span><span class="tag">AI assistant</span><span class="tag">File upload</span><span class="tag">Notifications</span></div></div><div class="spk"><b class="t">Что говорю</b><div class="en">Теперь клиент пишет в наш Telegram-бот. <span class="cue">[показать телефон]</span> «Здравствуйте, сколько стоит курс английского для ребёнка десяти лет?» <span class="cue">[Входящие]</span> Во входящих сообщение появляется само, без перезагрузки страницы. Я открываю чат. Нажимаю «AI-ответ»: AI пишет черновик на языке клиента, с настоящей ценой и свободными местами из нашей базы. AI только предлагает: я читаю и сама отправляю. <span class="cue">[Отправить]</span> Клиент получает ответ в Telegram. Ещё можно отправить фото или файл: прикрепляю и отправляю. <span class="cue">[показать телефон]</span> А колокольчик показывает мои уведомления, например новое сообщение или назначение.</div></div></div></div></section><section class="page compact"><div class="seg"><div class="sh"><h3>3. Сделка, счёт, «Оплачено», занятия</h3><span>1:40–2:40</span></div><div class="two"><div class="act"><b class="t">Что делаю в браузере</b><ol><li>В правой панели клиента нажмите <b>«Создать сделку»</b>. Откроется форма: выберите <b>«Курс»</b> (цена в «Сумма, ₸» подставится сама), оставьте этап «Новая заявка» (или выберите «Пробное записано» и дату занятия), нажмите <b>«Создать»</b>. Сделка появится в панели клиента и в списке «Сделки».</li><li>В блоке <b>«Счета»</b> нажмите <b>«Счёт»</b>. В окне «Новый счёт» выберите группу (она начислит уроки), заполните «За что», «Сумма, ₸», «Уроков», проверьте, что в поле «Сделка» выбрана эта сделка (после оплаты она сама перейдёт в «Оплачено»), оставьте «Отправить клиенту в чат», нажмите <b>«Выставить счёт»</b>.</li><li>В строке счёта нажмите <b>«Оплачено»</b>, затем <b>«Подтвердить оплату»</b>.</li><li>Слева откройте <b>«Группы»</b>, откройте эту группу: ученик в списке, в колонке «Осталось занятий» уроки начислены.</li></ol><div style="margin-top:3pt"><span class="tag">Payment system</span><span class="tag">Progress tracking</span></div></div><div class="spk"><b class="t">Что говорю</b><div class="en">Справа карточка клиента. Создаю сделку: выбираю курс, и цена подставляется из прайса. <span class="cue">[Создать сделку → Курс → Создать]</span> Теперь счёт, он привязан к этой сделке. Выбираю группу, сумму и количество занятий и отправляю клиенту в чат. <span class="cue">[Выставить счёт]</span> Клиент платит через Kaspi и присылает фото чека. Я проверяю чек и нажимаю «Оплачено». <span class="cue">[Подтвердить оплату]</span> Одним нажатием происходят четыре вещи: платёж записан, ученику начислены занятия, счёт стал оплаченным, сделка выиграна. <span class="cue">[Группы]</span> Вот ученик в группе с остатком занятий. Это учёт прогресса.</div></div></div></div><div class="seg"><div class="sh"><h3>4. Поиск</h3><span>2:40–3:20</span></div><div class="two"><div class="act"><b class="t">Что делаю в браузере</b><ol><li>Нажмите <kbd>Ctrl</kbd> + <kbd>K</kbd> (или поле поиска вверху слева).</li><li>Введите <b>«суббота»</b>: появятся группы по расписанию. Затем <b>«сенбі»</b>: то же на казахском.</li><li>Введите имя клиента: появятся контакт и его сделка. Нажмите Esc.</li></ol><div style="margin-top:3pt"><span class="tag">Search</span></div></div><div class="spk"><b class="t">Что говорю</b><div class="en">И последнее: поиск. Нажимаю Ctrl+K и пишу «суббота». Поиск находит группы по расписанию и понимает день недели и по-русски, и по-казахски. Теперь пишу имя клиента: находятся контакт и сделка. Один поиск работает по семи типам записей: контакты, сделки, курсы, группы, сообщения, задачи и заметки.</div></div></div></div>
+<div class="hand"><small>Конец вашей части: передача слова Argin</small>«Дальше мой коллега покажет языки и админ-панель.»</div>
+<div class="note"><b>Темп:</b> 3:20 это примерно 380 слов. Если не успеваете, сократите шаг 2 (без файла и колокольчика) и скажите: «Ещё можно отправлять файлы, и приходят уведомления». Если остаётся время, не добавляйте новое: повторите «AI только предлагает, решает человек».</div>
+</section><section class="page compact"><p class="eyebrow">Если что-то пошло не так</p><h2>План Б и запасные фразы</h2>
+<div class="warn"><b>Кнопка «Имитировать входящее»</b> видна только руководителю и администратору, и только если на сайте включена соответствующая опция. В окне менеджера её нет. Не рассчитывайте на неё: договоритесь с Argin, что при проблеме он нажмёт её в окне руководителя.</div>
+<table><tr><th>Что случилось</th><th>Что делать</th><th>Что сказать</th></tr>
+<tr><td>Сообщение с телефона не приходит за 10–15 секунд</td><td>Во «Входящих» нажмите <b>«Новый диалог»</b>, выберите существующего клиента с Telegram, продолжайте с шага «AI-ответ». Или Argin нажмёт «Имитировать входящее».</td><td>«Telegram иногда задерживается, открою чат с уже существующим клиентом.»</td></tr>
+<tr><td>AI не отвечает, появилась надпись «AI недоступен, вставлен шаблонный ответ»</td><td>Продолжайте: в поле вставлен шаблон, нажмите «Отправить».</td><td>«Если AI недоступен, система подставляет шаблонный ответ, и менеджер не остаётся без ответа.»</td></tr>
+<tr><td>Файл не отправился</td><td>Не повторяйте больше одного раза, переходите к шагу 3.</td><td>«Файл пропущу, текстовый ответ уже отправлен.»</td></tr>
+<tr><td>Нет интернета совсем</td><td>Скажите Argin: он переходит на локальную копию на своём ноутбуке.</td><td>«На такой случай у нас есть локальная копия системы.»</td></tr>
+<tr><td>Вы забыли, что говорить</td><td>Посмотрите на экран и опишите, что видите: «Здесь я вижу… Теперь нажимаю…».</td><td>—</td></tr></table>
+<h2>Чек-лист репетиции демо</h2><div class="card"><div class="chk"><span class="box"></span><span>Прогнала шаги 1–4 с секундомером: уложилась в 3:20</span></div><div class="chk"><span class="box"></span><span>Знаю, где «Настройки», «AI-ответ», «Прикрепить фото или файл», «Счёт», «Оплачено», «Группы»</span></div><div class="chk"><span class="box"></span><span>Произнесла текст каждого шага без бумажки</span></div><div class="chk"><span class="box"></span><span>Отрепетировала сообщение с телефона и реакцию, если оно не пришло</span></div><div class="chk"><span class="box"></span><span>Репетиция вместе с Argin: передача слова после шага 4</span></div><div class="chk"><span class="box"></span><span>За день до защиты: проверила логин, интернет и бота</span></div></div></section></body></html>

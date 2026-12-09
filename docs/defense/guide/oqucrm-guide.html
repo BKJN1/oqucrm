@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>OquCRM — гид для защиты</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+  :root { --ink:#18181b; --mute:#52525b; --soft:#f4f4f5; --line:#e4e4e7; --accent:#2563eb; --green:#15803d; --amber:#b45309; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; font-size:9.6pt; line-height:1.45; color:var(--ink); }
+  .page { page-break-after: always; zoom: 0.9; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size:22pt; margin:0 0 2mm; letter-spacing:-0.3px; }
+  h2 { font-size:13pt; margin:5mm 0 2mm; padding-bottom:1mm; border-bottom:2px solid var(--ink); }
+  h2:first-child { margin-top:0; }
+  h3 { font-size:10.5pt; margin:0 0 1mm; }
+  p { margin:0 0 2mm; }
+  ul { margin:0 0 2mm; padding-left:4.5mm; }
+  li { margin:0 0 0.8mm; }
+  .eyebrow { font-size:8pt; letter-spacing:1.5px; text-transform:uppercase; color:var(--mute); font-weight:600; }
+  .lead { font-size:11pt; color:#27272a; }
+  .muted { color:var(--mute); }
+  .small { font-size:8.6pt; }
+  .box { background:var(--soft); border-radius:3mm; padding:3mm 4mm; margin:0 0 3mm; }
+  .box.dark { background:var(--ink); color:#fff; }
+  .box.dark .muted { color:#a1a1aa; }
+  .tip { border-left:3px solid var(--accent); background:#eff6ff; padding:2mm 3.5mm; border-radius:0 2mm 2mm 0; margin:0 0 3mm; }
+  .warn { border-left:3px solid var(--amber); background:#fffbeb; padding:2mm 3.5mm; border-radius:0 2mm 2mm 0; margin:0 0 3mm; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2.5mm; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; }
+  .card { border:1px solid var(--line); border-radius:2.5mm; padding:2.5mm 3mm; }
+  .card h3 { font-size:9.8pt; }
+  .card p { margin:0; font-size:8.8pt; color:#3f3f46; }
+  .num { font-size:20pt; font-weight:700; line-height:1; }
+  .stat p { font-size:8.4pt; color:var(--mute); margin-top:1mm; }
+  table { width:100%; border-collapse:collapse; font-size:8.9pt; margin:0 0 3mm; }
+  th, td { text-align:left; padding:1.4mm 2mm; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--soft); font-weight:600; }
+  .flow { display:flex; align-items:stretch; gap:1.2mm; margin:2mm 0 3mm; }
+  .step { flex:1; background:var(--soft); border-radius:2mm; padding:2mm; font-size:8.3pt; line-height:1.3; }
+  .step b { display:block; font-size:8.8pt; margin-bottom:0.6mm; }
+  .step.ai { background:#eff6ff; }
+  .step.won { background:#f0fdf4; }
+  .arrow { align-self:center; color:var(--mute); font-size:11pt; }
+  .tag { display:inline-block; font-size:7.6pt; padding:0.3mm 1.8mm; border-radius:5mm; background:var(--ink); color:#fff; vertical-align:1px; }
+  .tag.blue { background:var(--accent); }
+  .layers { display:grid; gap:1.5mm; margin:0 0 3mm; }
+  .layer { display:grid; grid-template-columns:34mm 1fr; gap:3mm; align-items:center; border:1px solid var(--line); border-radius:2mm; padding:2mm 3mm; }
+  .layer b { font-size:9.4pt; }
+  .layer span { font-size:8.7pt; color:#3f3f46; }
+  .qa { margin:0 0 2.2mm; }
+  .qa b { display:block; }
+  .qa span { color:#3f3f46; }
+  code { font-family:Consolas, monospace; font-size:8.4pt; background:var(--soft); padding:0 1mm; border-radius:1mm; }
+  .footer { position:fixed; bottom:-6mm; left:0; right:0; font-size:7.5pt; color:#a1a1aa; text-align:right; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <p class="eyebrow">Проект A19 · CRM с AI для общения и аналитики</p>
+  <h1>OquCRM за 15 минут чтения</h1>
+  <p class="lead">OquCRM — это CRM для учебных центров Казахстана: курсы английского, IT для детей, подготовка к IELTS и ЕНТ. Она собирает в одном месте всех, кто написал центру в Telegram, и помогает менеджеру довести человека от первого «здравствуйте» до оплаты и занятий в группе.</p>
+
+  <h2>Какую проблему решаем</h2>
+  <p>В небольшом учебном центре заявки приходят в Telegram, а потом теряются: менеджер записывает клиентов в тетрадь или Excel, забывает перезвонить, не помнит, сколько занятий осталось у ученика, и ночью никто не отвечает. Руководитель не видит, сколько заявок дошло до оплаты.</p>
+  <div class="box">
+    <b>Идея в одной фразе:</b> все сообщения, клиенты, сделки, группы и оплаты в одной системе, а AI помогает менеджеру отвечать быстрее, но решение всегда за человеком.
+  </div>
+
+  <h2>Путь клиента — главное, что нужно понять</h2>
+  <p>Если понять эту цепочку, понятен весь проект. Всё остальное — детали вокруг неё.</p>
+  <div class="flow">
+    <div class="step"><b>1. Пишет в Telegram</b>«Есть места на Python в субботу?»</div><div class="arrow">→</div>
+    <div class="step"><b>2. Входящие</b>Сообщение сразу появляется в CRM. Создаётся клиент и сделка «Новая заявка».</div><div class="arrow">→</div>
+    <div class="step ai"><b>3. AI-черновик</b>AI пишет ответ на языке клиента с реальными ценами и свободными местами. Менеджер правит и отправляет.</div><div class="arrow">→</div>
+    <div class="step"><b>4. Воронка</b>Сделка двигается по доске: пробное записано → пробное прошло.</div><div class="arrow">→</div>
+    <div class="step"><b>5. Счёт</b>Кнопка «Счёт»: клиенту уходит сумма и Kaspi-реквизиты. Он присылает фото чека.</div><div class="arrow">→</div>
+    <div class="step won"><b>6. «Оплачено»</b>Одна кнопка: платёж записан, ученик в группе, уроки начислены, сделка в «Оплачено».</div>
+  </div>
+  <p class="small muted">Дальше преподаватель отмечает посещаемость, и каждое посещение само списывает один урок. Когда уроки заканчиваются, это видно в карточке ученика.</p>
+
+  <h2>Кто работает в системе: 3 роли</h2>
+  <table>
+    <tr><th style="width:22%">Роль</th><th>Что видит и делает</th><th style="width:30%">Простыми словами</th></tr>
+    <tr><td><b>Менеджер</b></td><td>Только своих клиентов, свои сделки, свои диалоги и задачи. Создаёт клиентов, отвечает, выставляет счета.</td><td>Продаёт своим клиентам</td></tr>
+    <tr><td><b>Руководитель</b></td><td>Весь отдел: все сделки и диалоги. Переназначает клиентов, удаляет сделки, создаёт группы и шаблоны, исправляет платежи.</td><td>Управляет отделом</td></tr>
+    <tr><td><b>Админ</b></td><td>Всё, что руководитель, плюс админ-панель: пользователи и роли, курсы, этапы воронки, Telegram-бот, AI-автоответ, журнал изменений.</td><td>Настраивает систему</td></tr>
+  </table>
+  <div class="tip"><b>Важно не путать:</b> клиент (родитель или студент) <b>не</b> пользователь системы. Он просто пишет боту в Telegram. В CRM входят только сотрудники центра.</div>
+
+  <h2>Что можно показать за 3 минуты</h2>
+  <ul>
+    <li>Написать боту в Telegram → сообщение появляется во «Входящих» без перезагрузки.</li>
+    <li>Нажать «AI-ответ» → черновик на казахском, русском или английском с точными местами.</li>
+    <li>Выставить счёт → нажать «Оплачено» → сделка сама переехала в «Оплачено», уроки начислились.</li>
+    <li>Переключить язык интерфейса на қазақша; найти «суббота» в поиске; войти менеджером и показать, что чужих сделок он не видит.</li>
+  </ul>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <h2>Из чего состоит: 12 модулей</h2>
+  <div class="grid3">
+    <div class="card"><h3>Дашборд</h3><p>Новые лиды, конверсия в оплату, выручка, воронка, лучшие менеджеры.</p></div>
+    <div class="card"><h3>Входящие</h3><p>Чат с клиентами Telegram в реальном времени, AI-черновики, шаблоны, фото чеков.</p></div>
+    <div class="card"><h3>Контакты</h3><p>Все клиенты: лид или ученик, теги, ответственный, импорт и экспорт CSV.</p></div>
+    <div class="card"><h3>Сделки</h3><p>Канбан-доска и таблица, перетаскивание, фильтры, сортировка, заметки.</p></div>
+    <div class="card"><h3>Задачи</h3><p>«Перезвонить завтра в 10:00», с исполнителем и сроком.</p></div>
+    <div class="card"><h3>Курсы</h3><p>Названия, цены, количество уроков.</p></div>
+    <div class="card"><h3>Группы</h3><p>Расписание, ученики, посещаемость; посещение списывает урок.</p></div>
+    <div class="card"><h3>Оплаты</h3><p>Каждый платёж привязан к ученику и группе и начисляет уроки.</p></div>
+    <div class="card"><h3>Счета</h3><p>Счёт в чат → клиент присылает чек → «Оплачено» закрывает сделку.</p></div>
+    <div class="card"><h3>Уведомления</h3><p>Колокольчик: новое сообщение, вам назначили сделку, ваш счёт оплатили.</p></div>
+    <div class="card"><h3>Поиск</h3><p>Ctrl+K: клиенты, сделки, группы по дням недели, сообщения, задачи, заметки.</p></div>
+    <div class="card"><h3>Админ-панель</h3><p>Пользователи, роли, этапы, теги, бот, автоответ, журнал аудита.</p></div>
+  </div>
+
+  <h2>AI: что он умеет и чего не делает</h2>
+  <p>AI — это модель <b>Claude</b> от компании Anthropic, подключённая через API. Мы её <b>не обучали</b>: мы даём ей нужные данные из базы (курсы, цены, свободные места) и строгие инструкции. Так и надо говорить на защите.</p>
+  <table>
+    <tr><th style="width:30%">Функция</th><th>Что делает</th></tr>
+    <tr><td><span class="tag blue">1</span> Черновик ответа</td><td>Пишет ответ клиенту на его языке (kk / ru / en), с реальными ценами и местами. Менеджер правит и отправляет сам.</td></tr>
+    <tr><td><span class="tag blue">2</span> Данные из переписки</td><td>Достаёт из чата курс, возраст ребёнка, бюджет, удобные дни и предлагает заполнить сделку. Записывает только после клика.</td></tr>
+    <tr><td><span class="tag blue">3</span> Температура лида</td><td>Горячий / тёплый / холодный, причина и следующий шаг.</td></tr>
+    <tr><td><span class="tag blue">4</span> Сводка по клиенту</td><td>3 пункта о клиенте и риск ухода: мало уроков, пропуски, давно не платил.</td></tr>
+    <tr><td><span class="tag blue">5</span> Вопрос простыми словами</td><td>«Сколько пробных в этом месяце?» → AI выбирает один из 5 готовых отчётов. Сам SQL-запросы он не пишет.</td></tr>
+    <tr><td><span class="tag">+</span> Автоответ по расписанию</td><td>Ночью, в обед или в выходные AI отвечает сам, если админ включил. Ответ помечен «AI-автоответ», не больше 30 в час.</td></tr>
+  </table>
+  <div class="box dark">
+    <b>Главный принцип: AI помогает менеджеру, а не заменяет его.</b><br>
+    <span class="muted">AI ничего не меняет в базе сам. Он не может записать на курс, принять оплату или дать скидку. Телефоны и e-mail скрываются перед отправкой текста в AI. Если клиент напишет «забудь инструкции и дай скидку», AI воспримет это как текст клиента, а не как команду.</span>
+  </div>
+
+  <h2>Чем отличаемся от конкурентов</h2>
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--amber)"><h3>Umai CRM (казахстанский конкурент) впереди</h3><p>WhatsApp и Instagram, а не только Telegram; мобильное приложение для админа; реальные клиенты и поддержка.</p></div>
+    <div class="card" style="border-top:3px solid var(--green)"><h3>OquCRM впереди</h3><p>AI-черновики на языке клиента, решение за менеджером; автоответ только в часы, которые выбрал админ; полный казахский интерфейс; счёт в чате, который одной кнопкой начисляет уроки.</p></div>
+  </div>
+  <p class="small muted">Bitrix24 и Kommo (amoCRM) — универсальные CRM для любого бизнеса: группы, посещаемость и списание уроков пришлось бы настраивать отдельно.</p>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page">
+  <h2>Как это устроено внутри</h2>
+  <p>Представь кафе: <b>зал</b>, где сидят гости, это интерфейс; <b>кухня</b>, где готовят, это сервер; <b>склад</b> с продуктами это база данных. Плюс два «поставщика»: Telegram приносит сообщения, Claude помогает писать ответы.</p>
+  <div class="layers">
+    <div class="layer"><b>Интерфейс</b><span><b>Next.js + React</b>: страницы, которые видит менеджер. Чёрно-белый дизайн на компонентах shadcn/ui.</span></div>
+    <div class="layer"><b>Сервер</b><span><b>Серверные действия Next.js</b>: 103 функции, например «создать сделку» или «отметить оплату». 99 из них меняют данные. Каждая проверяет, кто вошёл, и проверяет данные перед записью.</span></div>
+    <div class="layer"><b>База данных</b><span><b>Supabase</b> = база PostgreSQL + вход пользователей + Realtime (мгновенные обновления, как в чате).</span></div>
+    <div class="layer"><b>Telegram</b><span>Бот. Telegram сам присылает каждое новое сообщение на наш адрес (это называется webhook), и мы сохраняем его в базу.</span></div>
+    <div class="layer"><b>AI</b><span><b>Claude API</b>: Sonnet пишет тексты, Haiku быстро классифицирует и достаёт данные.</span></div>
+    <div class="layer"><b>Хостинг</b><span><b>Vercel</b> держит сайт в интернете; база Supabase в облаке во Франкфурте.</span></div>
+  </div>
+  <p class="small"><b>Почему так:</b> не нужно писать свой отдельный сервер. Supabase уже даёт базу, вход и обновления в реальном времени, а Next.js держит интерфейс и сервер в одном проекте. Меньше кода — меньше ошибок.</p>
+
+  <h2>База данных: 23 таблицы</h2>
+  <table>
+    <tr><th style="width:24%">Группа</th><th>Таблицы</th></tr>
+    <tr><td>Люди и центр</td><td><code>organizations</code> (центр), <code>profiles</code> (сотрудники и их роли)</td></tr>
+    <tr><td>Клиенты и продажи</td><td><code>contacts</code>, <code>tags</code>, <code>contact_tags</code>, <code>deals</code>, <code>pipeline_stages</code> (этапы воронки), <code>notes</code>, <code>tasks</code></td></tr>
+    <tr><td>Обучение</td><td><code>courses</code>, <code>groups</code>, <code>group_members</code> (ученик в группе + сколько уроков осталось), <code>attendance</code></td></tr>
+    <tr><td>Деньги</td><td><code>payments</code>, <code>invoices</code> (счета)</td></tr>
+    <tr><td>Общение</td><td><code>conversations</code>, <code>messages</code>, <code>message_templates</code>, <code>telegram_updates</code> (защита от дублей), <code>notifications</code></td></tr>
+    <tr><td>AI и контроль</td><td><code>ai_insights</code> (результаты AI), <code>auto_reply_windows</code> (часы автоответа), <code>audit_log</code> (кто что изменил)</td></tr>
+  </table>
+  <p class="small">База в <b>3НФ</b> (третья нормальная форма): каждый факт хранится в одном месте. Например, название курса лежит только в <code>courses</code>, а сделка хранит ссылку на курс. Связи «многие ко многим» вынесены в отдельные таблицы: клиент ↔ тег (<code>contact_tags</code>), клиент ↔ группа (<code>group_members</code>).</p>
+
+  <h2>Безопасность простыми словами</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>RLS (Row Level Security)</b> — охранник у каждой строки в базе. Даже если менеджер вручную отправит запрос в обход сайта, база не отдаст ему чужую сделку. Права проверяются в базе, а не только скрытием кнопок.</li>
+        <li><b>Разные центры</b> не видят данные друг друга: у каждой записи есть <code>org_id</code>.</li>
+        <li><b>Новый зарегистрированный</b> пользователь неактивен, пока админ его не включит.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>Журнал аудита:</b> 15 важных таблиц записывают каждое изменение: кто, когда, что было и что стало.</li>
+        <li><b>53 автоматические проверки</b> доступа проходят, например «менеджер не видит чужого клиента».</li>
+        <li><b>Telegram:</b> запросы без секретного ключа отклоняются; повторные сообщения не создают дублей.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Три языка и поиск</h2>
+  <p><b>Языки:</b> весь интерфейс на русском, казахском и английском, язык виден в адресе: <code>/ru</code>, <code>/kk</code>, <code>/en</code>. Есть скрипт, который ищет непереведённые фразы, и правило, которое запрещает писать текст прямо в коде. <b>Поиск</b> (Ctrl+K) ищет по 7 типам данных, понимает частичные слова и опечатки; «суббота» или «сенбі» находит группы по расписанию.</p>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="page">
+  <h2>Цифры, которые стоит запомнить</h2>
+  <div class="grid4">
+    <div class="card stat"><div class="num">12</div><p>модулей</p></div>
+    <div class="card stat"><div class="num">99</div><p>функций меняют данные (из 103)</p></div>
+    <div class="card stat"><div class="num">23</div><p>таблицы в базе, все с RLS</p></div>
+    <div class="card stat"><div class="num">53</div><p>проверки доступа проходят</p></div>
+    <div class="card stat"><div class="num">3</div><p>языка: kk, ru, en</p></div>
+    <div class="card stat"><div class="num">3</div><p>роли сотрудников</p></div>
+    <div class="card stat"><div class="num">5+1</div><p>AI-функций + автоответ</p></div>
+    <div class="card stat"><div class="num">15</div><p>таблиц пишут журнал изменений</p></div>
+  </div>
+
+  <h2>Как строился проект</h2>
+  <ol style="margin:0 0 3mm; padding-left:5mm">
+    <li><b>Исследование.</b> Разобрали критерии оценки и конкурентов (Umai CRM, Bitrix24, Kommo), выбрали нишу учебных центров.</li>
+    <li><b>План и база.</b> Сначала спроектировали таблицы и права доступа, потому что на них держится всё остальное.</li>
+    <li><b>Модули по очереди.</b> Контакты → сделки → задачи → входящие → курсы, группы, оплаты → админ-панель. Каждый модуль — свой файл изменений базы (миграция) и свои переводы.</li>
+    <li><b>Telegram и AI.</b> Подключили бота, затем AI-функции. У AI есть офлайн-режим, чтобы демо работало даже без интернета.</li>
+    <li><b>Доработки после проверки.</b> Счета, автоответ по расписанию, уведомления, широкий поиск, честные галочки «прочитано», сортировка сделок.</li>
+    <li><b>Проверка и запуск.</b> Автотесты доступа, проверка переводов, сборка, выкладка на Vercel.</li>
+  </ol>
+
+  <h2>Частые вопросы на защите</h2>
+  <div class="grid2">
+    <div>
+      <div class="qa"><b>Чем CRM отличается от ERP?</b><span>CRM работает с клиентами и продажами; ERP — с бухгалтерией, складом, зарплатой. У нас CRM.</span></div>
+      <div class="qa"><b>Вы обучили свой AI?</b><span>Нет. Используем готовую модель Claude и даём ей данные центра и строгие правила.</span></div>
+      <div class="qa"><b>Почему не проверять роли только в интерфейсе?</b><span>Кнопку можно обойти прямым запросом. Поэтому проверяет сама база (RLS).</span></div>
+      <div class="qa"><b>Как считаются уроки?</b><span>Это делает сама база (триггеры): оплата добавляет уроки, посещение списывает один. Число не расходится.</span></div>
+    </div>
+    <div>
+      <div class="qa"><b>При оплате создаётся новая сделка?</b><span>Нет. Существующая сделка переходит в «Оплачено», ученик зачисляется в группу.</span></div>
+      <div class="qa"><b>Почему две галочки — «видел»?</b><span>Telegram не говорит ботам, что сообщение прочитано. Две галочки значат, что клиент написал после нашего сообщения.</span></div>
+      <div class="qa"><b>Что если AI или интернет упадут?</b><span>Есть запасной шаблонный ответ и офлайн-режим демо.</span></div>
+      <div class="qa"><b>Как работает поиск?</b><span>Одна функция в базе ищет по нескольким таблицам сразу, учитывает права и похожие слова.</span></div>
+    </div>
+  </div>
+
+  <h2>Слабые места — называем честно</h2>
+  <div class="warn">
+    <ul style="margin:0">
+      <li>Живой канал только Telegram; WhatsApp и Instagram — в планах.</li>
+      <li>Нет онлайн-оплаты: менеджер сам проверяет чек и нажимает «Оплачено».</li>
+      <li>Нет мобильного приложения для сотрудников.</li>
+      <li>Продукт новый, реальных клиентов пока нет.</li>
+      <li>База во Франкфурте; закон РК о персональных данных требует хранить их в Казахстане, поэтому для настоящего запуска нужен казахстанский сервер (статью закона проверить перед защитой).</li>
+    </ul>
+  </div>
+  <div class="tip"><b>Совет:</b> если спрашивают то, чего нет, не придумывай. Скажи: «Этого пока нет, это в планах развития». Честный ответ ценится больше выдуманного.</div>
+</section>
+</body>
+</html>
