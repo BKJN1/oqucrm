@@ -27,7 +27,7 @@ const SAME_RU_KK_OK = new Set([
 /** Dotted key paths (ns.path) exempt from the ru==kk check, with reason. */
 const SAME_RU_KK_KEYS = new Set<string>([
   // Loanwords / terms spelled identically in standard Kazakh and Russian:
-  "admin.colors.indigo", "ai.ask.queries.conversion_rate", "ai.days.sat", "ai.days.wed", "ai.extract.fields.budget_kzt",
+  "admin.colors.indigo", "ai.ask.queries.conversion_rate", "ai.ask.columns.course", "ai.days.sat", "ai.days.wed", "ai.extract.fields.budget_kzt",
   "ai.extract.fields.contact_phone", "ai.extract.fields.course", "ai.meta", "ai.tagDemo", "auth.roleManager",
   "common.phone", "common.profile", "contacts.groupsTab.course", "contacts.tag", "deals.course", "enums.channel.web",
   "enums.contactStatus.lead", "enums.paymentMethod.card", "enums.role.manager", "enums.source.website", "groups.course",

@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { loadActorNames } from "@/lib/audit-actors";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -31,7 +32,7 @@ export default async function AdminAuditPage({
   const supabase = await createClient();
   let query = supabase
     .from("audit_log")
-    .select("id, action, entity, entity_id, details, created_at, actor:profiles(full_name)", { count: "exact" })
+    .select("id, action, entity, entity_id, details, created_at, actor_id", { count: "exact" })
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
@@ -39,9 +40,9 @@ export default async function AdminAuditPage({
   if (action && ["INSERT", "UPDATE", "DELETE"].includes(action)) query = query.eq("action", action);
   const { data, count } = await query;
 
+  const actorNames = await loadActorNames(supabase, (data ?? []).map((r) => r.actor_id as string | null));
   const rows: AuditRow[] = (data ?? []).map((r) => {
-    const actor = Array.isArray(r.actor) ? r.actor[0] : r.actor;
-    return { ...r, actor_name: (actor as { full_name?: string } | null)?.full_name ?? null } as AuditRow;
+    return { ...r, actor_name: r.actor_id ? (actorNames.get(r.actor_id as string) ?? null) : null } as AuditRow;
   });
 
   const total = count ?? 0;

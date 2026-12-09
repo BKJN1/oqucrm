@@ -71,6 +71,14 @@
       "revenue_by_course": "revenue by course",
       "churn_list": "churn risk list"
     },
+    "columns": {
+      "course": "Course",
+      "revenue": "Revenue, ₸",
+      "name": "Name",
+      "group": "Group",
+      "lessons_left": "Lessons left",
+      "absences_30d": "Absences in 30 days"
+    },
     "answer": {
       "count_trials": "Trial lessons from {from} to {to}: {value}.",
       "new_leads": "New leads from {from} to {to}: {value}.",

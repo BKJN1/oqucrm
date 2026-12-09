@@ -66,7 +66,9 @@ export function AiAskAnalytics() {
 
   const showTable = answer?.data.result.status === "ok" && answer.data.result.rows.length > 0 && !(answer.data.result.rows.length === 1 && Object.keys(answer.data.result.rows[0]).length === 1);
   const rows = answer?.data.result.status === "ok" ? answer.data.result.rows : [];
-  const columns = rows[0] ? Object.keys(rows[0]) : [];
+  // Technical ids are not shown; the other column names are translated.
+  const columns = rows[0] ? Object.keys(rows[0]).filter((c) => !c.endsWith("_id")) : [];
+  const columnLabel = (c: string) => (t.has(`columns.${c}`) ? t(`columns.${c}`) : c.replaceAll("_", " "));
   const cell = (v: string | number | null) => (typeof v === "number" ? format.number(v, { maximumFractionDigits: 2 }) : (v ?? "-"));
 
   return (
@@ -115,7 +117,7 @@ export function AiAskAnalytics() {
                 <TableHeader>
                   <TableRow>
                     {columns.map((c) => (
-                      <TableHead key={c}>{c.replaceAll("_", " ")}</TableHead>
+                      <TableHead key={c}>{columnLabel(c)}</TableHead>
                     ))}
                   </TableRow>
                 </TableHeader>

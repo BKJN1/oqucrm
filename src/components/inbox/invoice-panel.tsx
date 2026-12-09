@@ -40,6 +40,8 @@ export function InvoicePanel({
   const format = useFormatter();
   const [pending, startTransition] = useTransition();
   const [createOpen, setCreateOpen] = useState(false);
+  // A new key per opening remounts the form, so the default deal is the current open deal, not the one from first render.
+  const [formKey, setFormKey] = useState(0);
   const [paying, setPaying] = useState<InvoiceItem | null>(null);
 
   const fail = (error: string) => toast.error(te.has(error) ? te(error) : te("unknown"));
@@ -68,7 +70,14 @@ export function InvoicePanel({
     <section className="space-y-2">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold">{t("title")}</h3>
-        <Button variant="ghost" size="xs" onClick={() => setCreateOpen(true)}>
+        <Button
+          variant="ghost"
+          size="xs"
+          onClick={() => {
+            setFormKey((k) => k + 1);
+            setCreateOpen(true);
+          }}
+        >
           <Plus /> {t("create")}
         </Button>
       </div>
@@ -112,6 +121,7 @@ export function InvoicePanel({
       )}
 
       <CreateInvoiceDialog
+        key={formKey}
         open={createOpen}
         onOpenChange={setCreateOpen}
         contactId={contactId}

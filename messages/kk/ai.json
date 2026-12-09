@@ -71,6 +71,14 @@
       "revenue_by_course": "курстар бойынша түсім",
       "churn_list": "кетіп қалу қаупі тізімі"
     },
+    "columns": {
+      "course": "Курс",
+      "revenue": "Түсім, ₸",
+      "name": "Аты",
+      "group": "Топ",
+      "lessons_left": "Қалған сабақ",
+      "absences_30d": "30 күндегі қалдырулар"
+    },
     "answer": {
       "count_trials": "{from} – {to} аралығындағы сынақ сабақтар: {value}.",
       "new_leads": "{from} – {to} аралығындағы жаңа лидтер: {value}.",

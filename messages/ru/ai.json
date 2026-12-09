@@ -71,6 +71,14 @@
       "revenue_by_course": "выручка по курсам",
       "churn_list": "список риска оттока"
     },
+    "columns": {
+      "course": "Курс",
+      "revenue": "Выручка, ₸",
+      "name": "Имя",
+      "group": "Группа",
+      "lessons_left": "Осталось занятий",
+      "absences_30d": "Пропусков за 30 дней"
+    },
     "answer": {
       "count_trials": "Пробных занятий с {from} по {to}: {value}.",
       "new_leads": "Новых лидов с {from} по {to}: {value}.",

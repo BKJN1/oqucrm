@@ -2,6 +2,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { ArrowRightIcon, BookOpenIcon, BriefcaseIcon, ContactIcon, MessageSquareIcon, UsersIcon } from "lucide-react";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { loadActorNames } from "@/lib/audit-actors";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -32,10 +33,11 @@ export default async function AdminOverviewPage({ params }: PageProps<"/[locale]
     count("messages"),
     supabase
       .from("audit_log")
-      .select("id, action, entity, entity_id, created_at, actor:profiles(full_name)")
+      .select("id, action, entity, entity_id, created_at, actor_id")
       .order("created_at", { ascending: false })
       .limit(8),
   ]);
+  const actorNames = await loadActorNames(supabase, (audit.data ?? []).map((a) => a.actor_id as string | null));
 
   const byRole = { admin: 0, head: 0, manager: 0 } as Record<string, number>;
   for (const p of profiles.data ?? []) byRole[p.role] = (byRole[p.role] ?? 0) + 1;
@@ -100,7 +102,7 @@ export default async function AdminOverviewPage({ params }: PageProps<"/[locale]
             ) : (
               <ul className="divide-y">
                 {(audit.data ?? []).map((a) => {
-                  const actor = Array.isArray(a.actor) ? a.actor[0] : a.actor;
+                  const actorName = a.actor_id ? actorNames.get(a.actor_id as string) : undefined;
                   return (
                     <li key={a.id} className="flex items-center gap-3 py-2 text-sm">
                       <Badge variant={a.action === "INSERT" ? "default" : a.action === "DELETE" ? "destructive" : "secondary"}>
@@ -108,7 +110,7 @@ export default async function AdminOverviewPage({ params }: PageProps<"/[locale]
                       </Badge>
                       <span className="font-mono text-xs">{a.entity}</span>
                       <span className="min-w-0 flex-1 truncate text-muted-foreground">
-                        {(actor as { full_name?: string } | null)?.full_name ?? t("system")}
+                        {actorName ?? t("system")}
                       </span>
                       <span className="shrink-0 text-xs text-muted-foreground">
                         {format.dateTime(new Date(a.created_at), { dateStyle: "short", timeStyle: "short" })}
