@@ -29,6 +29,9 @@ function refresh() {
   revalidatePath("/[locale]/deals", "page");
   revalidatePath("/[locale]/deals/[id]", "page");
   revalidatePath("/[locale]/dashboard", "page");
+  // The deal form is also opened from the inbox contact panel, and the contact page lists deals.
+  revalidatePath("/[locale]/inbox", "page");
+  revalidatePath("/[locale]/contacts/[id]", "page");
 }
 
 /** Largest `position` in a stage + 1000 = "put the card at the bottom". */
