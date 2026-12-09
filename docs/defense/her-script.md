@@ -30,7 +30,7 @@
 
 ## Слайд 6. Use cases (≈1 мин)
 
-> There are four human roles: the client, the manager, the head of sales and the admin; plus Telegram and the AI service as systems. The client only writes to the bot, they never log in. The manager replies, creates a deal from the chat, moves it along the pipeline, searches, issues the invoice and confirms the payment, and sees the dashboard with their own numbers. The head sees the whole center and can reassign and delete. The admin manages users and roles and sets when the AI may answer by itself. The blue ovals are the AI features, and the AI draft is optional: it extends the reply.
+> There are seven actors: four human roles (the client, the manager, the head of sales and the admin), a new staff user who can sign up, and two systems, Telegram and the AI service. The client only writes to the bot, they never log in. The diagram shows all forty use cases, each in the column of the lowest role that may do it. The manager replies, creates a deal from the chat, moves it along the pipeline, searches, issues the invoice and confirms the payment, and sees the dashboard with their own numbers. The head sees the whole center, can reassign, marks attendance, manages groups and deletes records. The admin manages users and roles and sets when the AI may answer by itself. The blue ovals are the AI features, and the AI draft is optional: it extends the reply.
 
 Передача слова напарнику: «Now my colleague will show how it is built.»
 

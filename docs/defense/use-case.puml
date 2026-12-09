@@ -1,5 +1,5 @@
 @startuml use-case
-title OquCRM: use-case diagram (final build)
+title OquCRM: use-case diagram (final build, 7 actors, 40 use cases)
 
 left to right direction
 skinparam actorStyle awesome
@@ -11,9 +11,9 @@ skinparam usecase {
 actor "Client (Telegram)" as Client
 actor "New staff user" as NewUser
 actor "Manager" as Manager
-actor "Head of Sales" as Head
+actor "Head of sales" as Head
 actor "Admin" as Admin
-actor "AI Service" as AI
+actor "AI service" as AI
 actor "Telegram" as TG
 
 ' Generalization: Head inherits Manager; Admin inherits Head (RLS: is_head_or_admin)
@@ -21,117 +21,106 @@ Manager <|-- Head
 Head <|-- Admin
 
 rectangle "OquCRM" {
-  ' Public
-  usecase "Write to bot" as UC_WriteBot
-  usecase "Sign up (account stays inactive)" as UC_Signup
-  usecase "Log in" as UC_Login
-
-  ' Manager (screens: inbox, contacts, deals, tasks, payments, groups, dashboard, search, settings)
-  usecase "Reply to client (Inbox)" as UC_Reply
-  usecase "Get AI reply suggestion" as UC_AIReply
-  usecase "Extract deal fields from chat (AI)" as UC_Extract
-  usecase "Create deal from chat" as UC_CreateDeal
-  usecase "Manage contacts (CRUD, tags, CSV import/export)" as UC_Contacts
-  usecase "Move deal in pipeline (kanban)" as UC_MoveDeal
-  usecase "Manage deals and notes" as UC_Deals
-  usecase "Manage tasks" as UC_Tasks
-  usecase "Search records (Cmd+K)" as UC_Search
-  usecase "Mark attendance" as UC_Attendance
-  usecase "Register payment" as UC_Payment
-  usecase "Issue invoice in chat, confirm payment" as UC_Invoice
-  usecase "Read notifications" as UC_Notify
-  usecase "View dashboard" as UC_Dashboard
-  usecase "Ask analytics question (AI)" as UC_Ask
-  usecase "See contact summary and churn risk (AI)" as UC_Summary
-  usecase "Edit profile, language, password" as UC_Settings
-
-  ' Head
-  usecase "Assign conversations" as UC_Assign
-  usecase "Manage groups and lessons balance" as UC_Groups
-  usecase "Edit payments, delete contacts and deals" as UC_HeadData
-  usecase "Manage message templates" as UC_Templates
-  usecase "Simulate incoming message (demo)" as UC_Simulate
-
-  ' Admin
-  usecase "Activate self-registered users" as UC_Activate
-  usecase "Manage users and roles" as UC_Users
-  usecase "Manage courses" as UC_Courses
-  usecase "Configure pipeline stages" as UC_Stages
-  usecase "Manage tags" as UC_Tags
-  usecase "Edit organization and AI profile" as UC_Org
-  usecase "Connect Telegram bot (webhook)" as UC_Webhook
-  usecase "View audit log" as UC_Audit
-  usecase "Delete payments" as UC_DelPayment
-  usecase "Set AI auto-reply schedule" as UC_AutoReply
-  usecase "Get AI auto-reply (night, lunch)" as UC_GetAuto
+  usecase "Write to the bot" as UC_write_bot
+  usecase "Sign up (account stays inactive)" as UC_signup
+  usecase "Log in" as UC_login
+  usecase "Reply to client" as UC_reply
+  usecase "Get AI reply draft" as UC_ai_reply
+  usecase "Send photo or file" as UC_send_file
+  usecase "Take an unassigned chat" as UC_take_chat
+  usecase "Create deal from chat" as UC_create_deal
+  usecase "Extract deal fields from chat" as UC_extract
+  usecase "Manage contacts, tags, CSV" as UC_contacts
+  usecase "Move deal in pipeline" as UC_move_deal
+  usecase "Manage deals and notes" as UC_deals
+  usecase "Manage tasks" as UC_tasks
+  usecase "Search records" as UC_search
+  usecase "Issue invoice" as UC_invoice
+  usecase "Confirm payment" as UC_confirm_pay
+  usecase "Cancel or resend invoice" as UC_cancel_inv
+  usecase "Register payment manually" as UC_payment
+  usecase "View dashboard" as UC_dashboard
+  usecase "Ask analytics question" as UC_ask
+  usecase "Contact summary, churn risk" as UC_summary
+  usecase "Edit profile, language, password" as UC_settings
+  usecase "See notifications" as UC_notif
+  usecase "Assign conversations" as UC_assign
+  usecase "Mark attendance" as UC_attendance
+  usecase "Manage groups, lesson balance" as UC_groups
+  usecase "Edit payments" as UC_edit_pay
+  usecase "Delete contacts and deals" as UC_del_data
+  usecase "Manage message templates" as UC_templates
+  usecase "Manage tags" as UC_tags
+  usecase "Simulate incoming message" as UC_simulate
+  usecase "Manage users and roles" as UC_users
+  usecase "Activate self-registered users" as UC_activate
+  usecase "Manage courses" as UC_courses
+  usecase "Configure pipeline stages" as UC_stages
+  usecase "Edit organization, AI profile" as UC_org
+  usecase "Connect Telegram bot" as UC_webhook
+  usecase "View audit log" as UC_audit
+  usecase "Delete payments" as UC_del_pay
+  usecase "Set AI auto-reply schedule" as UC_autoreply
 }
 
-' Primary actors
-Client --> UC_WriteBot
-NewUser --> UC_Signup
-Manager --> UC_Login
+Client --> UC_write_bot
+NewUser --> UC_signup
+Manager --> UC_login
+Manager --> UC_reply
+Manager --> UC_ai_reply
+Manager --> UC_send_file
+Manager --> UC_take_chat
+Manager --> UC_create_deal
+Manager --> UC_extract
+Manager --> UC_contacts
+Manager --> UC_move_deal
+Manager --> UC_deals
+Manager --> UC_tasks
+Manager --> UC_search
+Manager --> UC_invoice
+Manager --> UC_confirm_pay
+Manager --> UC_cancel_inv
+Manager --> UC_payment
+Manager --> UC_dashboard
+Manager --> UC_ask
+Manager --> UC_summary
+Manager --> UC_settings
+Manager --> UC_notif
+Head --> UC_assign
+Head --> UC_attendance
+Head --> UC_groups
+Head --> UC_edit_pay
+Head --> UC_del_data
+Head --> UC_templates
+Head --> UC_tags
+Head --> UC_simulate
+Admin --> UC_users
+Admin --> UC_activate
+Admin --> UC_courses
+Admin --> UC_stages
+Admin --> UC_org
+Admin --> UC_webhook
+Admin --> UC_audit
+Admin --> UC_del_pay
+Admin --> UC_autoreply
 
-Manager --> UC_Reply
-Manager --> UC_CreateDeal
-Manager --> UC_Contacts
-Manager --> UC_MoveDeal
-Manager --> UC_Deals
-Manager --> UC_Tasks
-Manager --> UC_Search
-Manager --> UC_Attendance
-Manager --> UC_Payment
-Manager --> UC_Invoice
-Manager --> UC_Notify
-Manager --> UC_Dashboard
-Manager --> UC_Ask
-Manager --> UC_Summary
-Manager --> UC_Settings
+UC_ai_reply --> AI
+UC_extract --> AI
+UC_ask --> AI
+UC_summary --> AI
+UC_autoreply --> AI
+UC_write_bot --> TG
+UC_reply --> TG
+UC_send_file --> TG
+UC_invoice --> TG
+UC_confirm_pay --> TG
+UC_cancel_inv --> TG
+UC_simulate --> TG
+UC_webhook --> TG
 
-Head --> UC_Assign
-Head --> UC_Groups
-Head --> UC_HeadData
-Head --> UC_Templates
-Head --> UC_Simulate
-
-Admin --> UC_Activate
-Admin --> UC_Users
-Admin --> UC_Courses
-Admin --> UC_Stages
-Admin --> UC_Tags
-Admin --> UC_Org
-Admin --> UC_Webhook
-Admin --> UC_Audit
-Admin --> UC_DelPayment
-Admin --> UC_AutoReply
-Client --> UC_GetAuto
-UC_Invoice .> UC_Payment : <<include>>
-
-' Secondary actors
-UC_WriteBot --> TG
-UC_Reply --> TG
-UC_Webhook --> TG
-UC_AIReply --> AI
-UC_Extract --> AI
-UC_Ask --> AI
-UC_Summary --> AI
-UC_GetAuto --> AI
-UC_GetAuto --> TG
-UC_Invoice --> TG
-
-' Extend: optional behaviour
-UC_AIReply .> UC_Reply : <<extend>>
-UC_Extract .> UC_CreateDeal : <<extend>>
-UC_Simulate .> UC_WriteBot : <<extend>>
-
-' Include: mandatory sub-steps
-UC_Payment .> UC_Search : <<include>>
-UC_Activate .> UC_Users : <<extend>>
-
-note right of UC_Signup
-  Self sign-up creates an INACTIVE manager.
-  The user cannot log in until an Admin
-  activates the account (Admin > Users).
-end note
-UC_Signup .. UC_Activate
+UC_ai_reply .> UC_reply : <<extend>>
+UC_extract .> UC_create_deal : <<extend>>
+UC_activate .> UC_users : <<extend>>
+UC_payment .> UC_search : <<include>>
 
 @enduml
