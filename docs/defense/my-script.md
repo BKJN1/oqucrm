@@ -1,6 +1,6 @@
 # Сценарий для тебя: слайды 7–12, демо руководителя и админа, твои вопросы
 
-Реплики на английском, смысл по-русски. Своими словами, это каркас. Числа, которые можно называть: 23 таблицы, 106 серверных функций (из них 102 меняют данные), 12 модулей, 15 таблиц с журналом изменений, 3 языка, 65 автоматических проверок доступа. Колода из 12 слайдов, они совпадают с этими числами.
+Реплики на английском, смысл по-русски. Своими словами, это каркас. Числа, которые можно называть: 23 таблицы, 106 серверных функций (из них 102 меняют данные), 12 модулей, 15 таблиц с журналом изменений, 3 языка, 67 автоматических проверок доступа. Колода из 12 слайдов, они совпадают с этими числами.
 
 Полный список 102 функций по модулям лежит в `guide/Functions-reference.pdf`.
 
@@ -33,7 +33,7 @@
 
 ## Слайд 12. Security (≈2 мин)
 
-> The key idea: the database enforces roles, not only the interface. All 23 tables have Row Level Security. A script of 65 automated checks runs as admin, head, two managers and anonymous, and passes. 15 tables write every change to an audit log. A manager who opens the admin page is sent back by the server, and cannot read another manager's deal even by calling the API directly. A manager sees only payments of their own clients. Self sign-up creates an inactive account that the admin must activate. Honest limits if asked: names and addresses in free text are not masked before AI calls, and the auto-reply sends without a person reading, so it is off by default.
+> The key idea: the database enforces roles, not only the interface. All 23 tables have Row Level Security. A script of 67 automated checks runs as admin, head, two managers and anonymous, and passes. 15 tables write every change to an audit log. A manager who opens the admin page is sent back by the server, and cannot read another manager's deal even by calling the API directly. A manager sees only payments of their own clients. Self sign-up creates an inactive account that the admin must activate. Honest limits if asked: names and addresses in free text are not masked before AI calls, and the auto-reply sends without a person reading, so it is off by default.
 
 Слайдов про результаты и демо больше нет: демо показываешь на живом сайте.
 

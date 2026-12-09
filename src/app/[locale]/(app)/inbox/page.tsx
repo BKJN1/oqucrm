@@ -3,6 +3,7 @@ import { requireUser, isHeadOrAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { simulateEnabled } from "@/lib/telegram/simulate";
 import { InboxShell } from "@/components/inbox/inbox-shell";
+import type { CourseOption, StageRow } from "@/components/deals/types";
 import type {
   ContactInfo,
   ConversationItem,
@@ -77,8 +78,10 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
   let deals: DealItem[] = [];
   let invoices: InvoiceItem[] = [];
   let groups: GroupOption[] = [];
+  let stages: StageRow[] = [];
+  let courses: CourseOption[] = [];
   if (selectedRow) {
-    const [msgRes, contactRes, dealsRes, invoicesRes, groupsRes] = await Promise.all([
+    const [msgRes, contactRes, dealsRes, invoicesRes, groupsRes, stagesRes, coursesRes] = await Promise.all([
       supabase
         .from("messages")
         .select("id, direction, body, sender_id, status, error, created_at, is_auto, attachment")
@@ -102,7 +105,11 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
         .order("created_at", { ascending: false })
         .limit(20),
       supabase.from("groups").select("id, name, course:courses(name, price_kzt)").eq("is_active", true).order("name"),
+      supabase.from("pipeline_stages").select("id, code, name, position, color, is_won, is_lost").order("position"),
+      supabase.from("courses").select("id, name, price_kzt").eq("is_active", true).order("name"),
     ]);
+    stages = (stagesRes.data ?? []) as StageRow[];
+    courses = (coursesRes.data ?? []).map((c: any): CourseOption => ({ value: c.id, label: c.name, price: c.price_kzt }));
     invoices = (invoicesRes.data ?? []).map((i: any) => ({
       id: i.id,
       number: i.number,
@@ -166,6 +173,8 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
         deals={deals}
         invoices={invoices}
         groups={groups}
+        stages={stages}
+        courses={courses}
         templates={(templatesRes.data ?? []) as TemplateItem[]}
         managers={(managersRes.data ?? []).map((m: any): ManagerOption => ({ id: m.id, fullName: m.full_name }))}
         startable={startable}

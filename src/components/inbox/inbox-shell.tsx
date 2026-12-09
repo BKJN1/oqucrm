@@ -11,6 +11,7 @@ import { markRead } from "@/app/[locale]/(app)/inbox/actions";
 import { ConversationList } from "./conversation-list";
 import { MessageThread } from "./message-thread";
 import { ContactPanel } from "./contact-panel";
+import type { CourseOption, StageRow } from "@/components/deals/types";
 import { SimulateDialog } from "./simulate-dialog";
 import { StartDialog } from "./start-dialog";
 import type {
@@ -63,12 +64,14 @@ export function InboxShell(props: {
   deals: DealItem[];
   invoices: InvoiceItem[];
   groups: GroupOption[];
+  stages: StageRow[];
+  courses: CourseOption[];
   templates: TemplateItem[];
   managers: ManagerOption[];
   startable: StartableContact[];
   canSimulate: boolean;
 }) {
-  const { viewer, conversations, selectedId, contact, deals, invoices, groups, templates, managers, startable, canSimulate } = props;
+  const { viewer, conversations, selectedId, contact, deals, invoices, groups, stages, courses, templates, managers, startable, canSimulate } = props;
   const t = useTranslations("inbox");
   const router = useRouter();
   const wide = useMediaQuery("(min-width: 1280px)");
@@ -172,7 +175,7 @@ export function InboxShell(props: {
     if (selectedId && unread > 0) void markRead({ conversationId: selectedId });
   }, [selectedId, unread]);
 
-  const panel = selected ? <ContactPanel conversation={selected} contact={contact} deals={deals} invoices={invoices} groups={groups} /> : null;
+  const panel = selected ? <ContactPanel conversation={selected} contact={contact} deals={deals} invoices={invoices} groups={groups} stages={stages} courses={courses} /> : null;
 
   return (
     <div className="space-y-2">

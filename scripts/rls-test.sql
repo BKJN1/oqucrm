@@ -175,6 +175,14 @@ begin
     update public.group_members set lessons_left = 999 where group_id = v_member_group and contact_id = v_member_contact;
     get diagnostics n = row_count;
     perform pg_temp.expect(n = 0, 'manager cannot edit the lessons balance directly');
+
+    begin
+      insert into public.attendance (group_id, contact_id, lesson_date, present)
+      values (v_member_group, v_member_contact, date '2000-01-03', true);
+      raise exception 'RLS TEST FAILED: manager marked attendance';
+    exception when insufficient_privilege then
+      perform pg_temp.expect(true, 'manager cannot mark attendance (head/admin only)');
+    end;
   end if;
 
   select count(*) into n from public.ai_insights where kind <> 'nlq' and created_by is distinct from v_aliya
@@ -232,6 +240,13 @@ begin
   update public.deals set title = title where id = v_dias_deal;
   get diagnostics n = row_count;
   perform pg_temp.expect(n = 1, 'head can update any deal in the organization');
+
+  if v_member_group is not null then
+    insert into public.attendance (group_id, contact_id, lesson_date, present)
+    values (v_member_group, v_member_contact, date '2000-01-03', true);
+    select count(*) into n from public.attendance where group_id = v_member_group and lesson_date = date '2000-01-03';
+    perform pg_temp.expect(n = 1, 'head can mark attendance');
+  end if;
 
   -- =========================================================== admin
   perform pg_temp.act(v_admin);

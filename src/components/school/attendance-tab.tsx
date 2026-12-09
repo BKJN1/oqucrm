@@ -19,12 +19,15 @@ export function AttendanceTab({
   members,
   rows,
   today,
+  canEdit,
 }: {
   groupId: string;
   members: { contact_id: string; full_name: string }[];
   /** Recent attendance rows of this group (newest first). */
   rows: AttendanceRow[];
   today: string;
+  /** Head/admin only: attendance changes the lessons balance. Others see the history. */
+  canEdit: boolean;
 }) {
   const t = useTranslations("groups");
   const te = useTranslations("errors");
@@ -74,7 +77,7 @@ export function AttendanceTab({
 
   return (
     <div className="grid gap-4">
-      <Card>
+      {canEdit && <Card>
         <CardHeader>
           <CardTitle>{t("tabs.attendance")}</CardTitle>
           <CardDescription>{t("attendanceHint")}</CardDescription>
@@ -123,7 +126,7 @@ export function AttendanceTab({
             })}
           </ul>
         </CardContent>
-      </Card>
+      </Card>}
 
       <Card>
         <CardHeader>

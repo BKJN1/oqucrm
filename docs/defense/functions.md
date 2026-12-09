@@ -128,7 +128,7 @@ All actions return a uniform result (`ok` or a translatable error code), validat
 | `removeMember` | Deletes a `group_members` row | Any |
 | `setMemberLessons` | Sets `lessons_left` manually | Head+ |
 | `moveMember` | Calls SQL function `move_group_member`: moves a student to another group in one transaction, keeping the lessons balance | Head+ |
-| `saveAttendance` | Upserts `attendance` rows for a lesson date; trigger `apply_attendance_lesson` takes one lesson from the balance for each present student | Any |
+| `saveAttendance` | Upserts `attendance` rows for a lesson date; trigger `apply_attendance_lesson` takes one lesson from the balance for each present student | Head, admin |
 
 ## 9. Payments (3)
 

@@ -14,6 +14,8 @@ import { OptionSelect } from "./option-select";
 import { DEFAULT_DIR, DEFAULT_SORT, SORT_KEYS, type DealSort, type SortKey } from "./sort";
 import type { CourseOption, DealRow, Option, StageRow } from "./types";
 
+const ALL_OWNERS = "__all";
+
 /** /deals page body: Board | Table toggle, "New deal" dialog and the realtime subscription. */
 export function DealsView({
   stages,
@@ -37,6 +39,9 @@ export function DealsView({
   const [view, setView] = useState<"board" | "table">("board");
   const [createOpen, setCreateOpen] = useState(false);
   const [sort, setSortState] = useState<DealSort>(DEFAULT_SORT);
+  // Head/admin only (owners is null for managers, who only ever receive their own deals): narrow the board to one owner.
+  const [boardOwner, setBoardOwner] = useState<string | null>(ALL_OWNERS);
+  const boardDeals = boardOwner && boardOwner !== ALL_OWNERS ? deals.filter((d) => d.owner_id === boardOwner) : deals;
 
   // The chosen sort is a per-browser convenience; storage may be unavailable (private mode), so never rely on it.
   useEffect(() => {
@@ -86,6 +91,15 @@ export function DealsView({
           </TabsList>
         </Tabs>
         <div className="flex flex-wrap items-center gap-2">
+          {owners && view === "board" && (
+            <OptionSelect
+              className="w-52"
+              value={boardOwner}
+              onChange={setBoardOwner}
+              options={[{ value: ALL_OWNERS, label: t("allOwners") }, ...owners]}
+              placeholder={t("allOwners")}
+            />
+          )}
           <span className="text-sm text-muted-foreground">{t("sort.label")}</span>
           <OptionSelect
             className="w-52"
@@ -114,7 +128,7 @@ export function DealsView({
       {view === "board" ? (
         <>
           {sort.key !== "manual" && <p className="-mt-2 text-xs text-muted-foreground">{t("sort.boardHint")}</p>}
-          <DealBoard stages={stages} deals={deals} nowMs={nowMs} sort={sort} />
+          <DealBoard stages={stages} deals={boardDeals} nowMs={nowMs} sort={sort} />
         </>
       ) : (
         <DealsTable

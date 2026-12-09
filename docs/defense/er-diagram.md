@@ -1,6 +1,6 @@
 # OquCRM: ER diagram
 
-Regenerated from all 17 migrations in `supabase/migrations/` (final schema, 2 December 2026): 23 tables (`telegram_updates` and `audit_log` have no relationships drawn) plus 1 view, `member_risk`. Keys: `PK` primary key, `FK` foreign key, `UK` unique. Cardinalities follow the NOT NULL / nullable rules of the migrations: a nullable FK gives `o` (zero or one), a NOT NULL FK gives `|` (exactly one).
+Regenerated from all 18 migrations in `supabase/migrations/` (final schema, 2 December 2026): 23 tables (`telegram_updates` and `audit_log` have no relationships drawn) plus 1 view, `member_risk`. Keys: `PK` primary key, `FK` foreign key, `UK` unique. Cardinalities follow the NOT NULL / nullable rules of the migrations: a nullable FK gives `o` (zero or one), a NOT NULL FK gives `|` (exactly one).
 
 Two notes about the final schema:
 - `audit_log.org_id` and `audit_log.actor_id` are plain `uuid` columns without FK constraints (migration `20261127000002_audit_fix.sql` dropped them, so audit rows survive deletion of the described rows and do not block cascades). They are logical references only, so no relationship lines are drawn.

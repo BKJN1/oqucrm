@@ -104,6 +104,7 @@ export default async function GroupDetailPage({ params }: PageProps<"/[locale]/g
             members={members.map((m) => ({ contact_id: m.contact_id, full_name: m.full_name }))}
             rows={attendance ?? []}
             today={almatyDate()}
+            canEdit={canManage}
           />
         </TabsContent>
       </Tabs>

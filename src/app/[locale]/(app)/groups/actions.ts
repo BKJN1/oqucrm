@@ -143,7 +143,7 @@ const attendanceSchema = z.object({
  */
 export async function saveAttendance(input: z.input<typeof attendanceSchema>) {
   return runAction(async () => {
-    await requireUser();
+    await requireRole(["admin", "head"], { mode: "throw" }); // attendance changes the lessons balance
     const { groupId, lessonDate, marks } = attendanceSchema.parse(input);
     const supabase = await createClient();
     must(

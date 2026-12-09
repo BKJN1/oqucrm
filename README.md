@@ -65,7 +65,7 @@ Details: [docs/AI.md](docs/AI.md).
 | **Admin** | Everything a head can do, plus the admin panel |
 
 - Postgres enforces access with **Row Level Security** on all 23 tables; the app does not rely on hiding buttons.
-  [`scripts/rls-test.sql`](scripts/rls-test.sql) runs **65 access checks**.
+  [`scripts/rls-test.sql`](scripts/rls-test.sql) runs **67 access checks**.
 - Every row has an `org_id`, so one center never sees another center's data.
 - An **audit log** covers 15 tables: who changed what, with the old and new values as JSON.
 - New sign-ups stay inactive until an admin activates them.
@@ -144,7 +144,7 @@ src/app/api/              Telegram webhook and file proxy, AI routes, search, si
 src/components/           UI per feature; src/components/ui holds the shadcn/Base UI primitives
 src/lib/                  Supabase clients, auth helpers, AI (prompts, mock mode), Telegram client
 messages/{en,ru,kk}/      translations, one JSON file per namespace
-supabase/migrations/      schema, RLS policies, triggers, SQL functions (17 migrations)
+supabase/migrations/      schema, RLS policies, triggers, SQL functions (18 migrations)
 scripts/                  seed, RLS test, i18n checker
 docs/                     AI, Telegram, deployment guide, defense materials
 ```
